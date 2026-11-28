@@ -1,12 +1,13 @@
 # Convenção de versionamento
 
 ## 1. Repositório
-- GitHub: [CondoFit](https://github.com/Lucas-Betim/CondoFit); todos os integrantes com permissão de escrita; .
+- Repositório: [CondoFit no GitHub](https://github.com/Lucas-Betim/CondoFit).
+- Todos os integrantes possuem permissão de escrita.
 - `main` é a mainline e deve estar sempre passando no CI.
 
 ## 2. Branches
 - Uma branch por tarefa, saindo da `main` atualizada.
-- Nome: `tipo/id-descricao`, ex.: `feat/HU-ARQ-01-reserva`, `fix/limite-diario`, `docs/adr-001`.
+- Nome: `tipo/id-descricao`, ex.: `feat/HU-01-reserva`, `fix/limite-diario`, `docs/adr-001`.
 - Ninguém faz commit direto na `main`.
 
 ## 3. Fusão

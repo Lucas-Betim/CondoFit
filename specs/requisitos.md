@@ -1,6 +1,6 @@
 # Especificação de Requisitos — CondoFit
 
-Autores: Gabriela, Lucas Claro - Product Owner  
+Autores: Gabriela, Lucas Claro - Product Owner
 Data: 18/11/2026
 
 ---
@@ -59,6 +59,26 @@ O sistema deve permitir que o administrador registre períodos de indisponibilid
   - Exigir data, hora inicial, hora final e descrição do motivo.
   - Impedir novas reservas que coincidam com o intervalo bloqueado.
   - Alertar o administrador caso já existam reservas ativas no período, sem cancelá-las automaticamente.
+
+---
+
+### RF-07: Consultar horários disponíveis
+
+O sistema deve permitir ao morador identificado consultar os horários em que seu apartamento pode agendar em uma data.
+
+- **Critérios de aceitação:**
+  - Retornar horários permitidos, considerando o limite diário do apartamento, o funcionamento e os bloqueios de manutenção.
+  - Não considerar reservas de outros apartamentos como bloqueio nem impor limite de pessoas.
+  - Recusar data inválida, informar ausência de opções quando aplicável e não alterar reservas durante a consulta.
+
+### RF-08: Consultar reservas do meu apartamento
+
+O sistema deve permitir ao morador identificado consultar as reservas futuras e anteriores do apartamento ao qual está vinculado.
+
+- **Critérios de aceitação:**
+  - Retornar somente reservas do apartamento vinculado ao morador, incluindo datas, horários e estados ativa ou cancelada.
+  - Informar quando não houver registros e recusar consultas sem identificação válida.
+  - Não criar, alterar ou cancelar reservas durante a consulta.
 
 ---
 

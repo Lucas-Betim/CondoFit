@@ -1,6 +1,6 @@
 # Entrega parcial 01 - Contribuição do arquiteto técnico
 
-Projeto: **CondoFit**. Autor: **Lucas - Arquiteto técnico**. Versão: **16/11/2026**.
+Projeto: **CondoFit**. Autor: **Lucas - Arquiteto técnico**. Versão: **27/11/2026**.
 
 Apresento nesta contribuição os entregáveis E6 e E10, os requisitos não funcionais de arquitetura e minhas duas histórias de usuário. As decisões estão aprovadas. Elaborei a documentação com apoio de IA (Codex).
 
@@ -11,7 +11,7 @@ Apresento nesta contribuição os entregáveis E6 e E10, os requisitos não func
 | E6 | ADR aceito: contexto, decisão, status, consequências, dois RNF, desvantagem e mitigação, padrão Adapter | [ADR-001](adr/ADR-001-arquitetura.md) |
 | E6 | Diagrama de blocos, responsabilidades e limites do diagrama | [Arquitetura](arquitetura.md) |
 | Apoio a E3/E6 | Dois RNF mensuráveis com critérios de aceitação e verificação | [Requisitos de arquitetura](../specs/requisitos-arquitetura.md) |
-| Contribuição a E5 | Duas histórias com fluxos, critérios e rastreabilidade | [Histórias de usuário](../specs/historias-arquiteto.md) |
+| Contribuição a E5 | Histórias HU-01 e HU-02, consolidadas no catálogo único com autoria preservada | [Catálogo de histórias](../specs/historias.md) |
 | E10 | Instruções gerais, regra arquitetural, comandos e responsabilidade humana | [AGENTS.md](../AGENTS.md) |
 | E10 | Entradas, trabalho, conclusão e limites do implementador | [implementador.toml](../.codex/agents/implementador.toml) |
 | E10 | Checagens, formato do parecer e decisão humana após revisão | [revisor.toml](../.codex/agents/revisor.toml) |

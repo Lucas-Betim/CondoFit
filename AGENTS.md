@@ -4,6 +4,8 @@
 
 Backend de reservas da academia de condomínio com Python, FastAPI e PostgreSQL. Nesta entrega parcial, produzir e revisar planejamento; não iniciar implementação automaticamente. O ADR-001 está aceito desde 16/11/2026. Mudanças nessa decisão exigem nova revisão humana.
 
+Use somente `specs/historias.md` como catálogo de histórias. Os identificadores HU-01 a HU-08 devem coincidir com `specs/backlog.md` e com os testes. Não recrie catálogos por papel.
+
 Leia a história aprovada, a spec, o backlog, `docs/adr/ADR-001-arquitetura.md`, `docs/arquitetura.md` e o plano de testes antes de implementar. Se o documento obrigatório não existir ou a regra estiver ambígua, explique o impedimento; não invente requisitos.
 
 ## Regra arquitetural do ADR-001

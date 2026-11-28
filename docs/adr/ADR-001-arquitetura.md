@@ -16,6 +16,29 @@ Adotamos Python, FastAPI e PostgreSQL, considerando minha familiaridade com essa
 
 Regras confirmadas: cada apartamento pode manter uma reserva ativa por dia, de uma hora; cancelar permite outra reserva no mesmo dia; não há limite de pessoas ou apartamentos no mesmo horário; o agendamento aparece na consulta de calendário e gera confirmação por e-mail. As reservas canceladas permanecem no histórico e não contam para o limite diário.
 
+## Alternativas consideradas para a stack
+
+Complemento de 27/11/2026, após o feedback da entrega parcial. A escolha de Python foi aceita pelo professor. Mantemos a decisão e explicitamos os critérios e as consequências para o projeto final.
+
+| Alternativa | O que oferece para este projeto | Consequência para a equipe e decisão |
+| --- | --- | --- |
+| Python com FastAPI | O FastAPI utiliza anotações de tipo para validação de entradas e oferece documentação da API baseada em OpenAPI. Permite organizar rotas e manter as regras em serviços separados. | Foi a opção adotada pela minha familiaridade com Python/FastAPI e PostgreSQL. Aproveitamos esse conhecimento para reduzir a aprendizagem inicial e concentrar o trabalho nas regras e nos testes. Os demais integrantes também precisam compreender essa implementação para a avaliação individual. |
+| Node.js com JavaScript | É uma alternativa para implementar uma API HTTP; seu runtime utiliza um modelo de execução orientado a eventos. A mesma arquitetura em camadas, o Adapter e as restrições PostgreSQL poderiam ser mantidos. | Exigiria adaptar a implementação, a validação, os testes e as dependências ao ecossistema Node.js. Não identificamos no escopo atual uma necessidade que justifique essa mudança em relação à opção com a qual já tenho familiaridade. |
+| Java | É uma alternativa com tipagem estática e compilação, compatível com uma organização em camadas. Também permitiria manter PostgreSQL e o padrão Adapter. | Exigiria definir e aprender o conjunto de ferramentas de API, build e testes em Java para esta implementação. Não foi descartada por incapacidade técnica: priorizamos o conhecimento disponível em Python e um fluxo que conseguiremos explicar e auditar. |
+
+Essa comparação é uma decisão de adequação ao contexto da equipe; não realizamos benchmarks entre as alternativas e não afirmamos que Python é mais rápido ou que as outras linguagens são inadequadas.
+
+### Consequências da escolha de Python/FastAPI
+
+- A documentação OpenAPI facilita inspecionar e exercitar o contrato da API sem desenvolver um frontend. A validação de tipos e formatos não substitui as regras de negócio, a autorização ou os testes.
+- As anotações de tipo em Python não equivalem à checagem estática de compilação de Java. Usaremos validação de entrada, lint, testes unitários e de integração para detectar erros e verificar comportamento.
+- Precisaremos configurar e documentar o ambiente Python, as dependências, a execução da API, o acesso ao PostgreSQL e o serviço de e-mail, permitindo que todos executem o projeto.
+- A garantia do limite diário permanece no PostgreSQL, apoiada por transações e testes concorrentes. A escolha do framework não elimina a condição de corrida entre solicitações.
+- O requisito de latência será verificado pelos testes de desempenho previstos. O uso de FastAPI, por si só, não comprova o cumprimento desse RNF.
+- Manteremos funções e módulos pequenos e exemplos de uso da API para que todos consigam revisar o fluxo sem IA. Uma troca futura de linguagem exigiria reescrever a implementação e os testes, mas os requisitos, as regras e as responsabilidades arquiteturais continuariam aplicáveis.
+
+Fontes técnicas: [recursos do FastAPI](https://fastapi.tiangolo.com/features/), [visão geral do Node.js](https://nodejs.org/en/about) e [tipagem na especificação da linguagem Java](https://docs.oracle.com/javase/specs/jls/se25/html/jls-4.html). A preferência por Python e a avaliação do custo de aprendizagem são decisões do projeto.
+
 ## Requisitos não funcionais relacionados
 
 Esta decisão atende aos dois requisitos não funcionais especificados em [Requisitos de arquitetura](../../specs/requisitos-arquitetura.md). Utilizamos os mesmos identificadores nas histórias, na arquitetura e nos critérios de teste para manter a rastreabilidade.

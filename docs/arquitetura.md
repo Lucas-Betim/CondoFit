@@ -41,7 +41,7 @@ Planejamos essa estrutura para a implementação. A divisão adicional de módul
 | RN-ARQ-05 | A reserva é consultável por data e gera confirmação por e-mail. |
 | RN-ARQ-06 | A disponibilidade indica se o apartamento pode reservar segundo as regras de agendamento; a ocupação do horário por outros apartamentos não impede a reserva. |
 
-Utilizamos os identificadores RN-ARQ nas [histórias de usuário](../specs/historias-arquiteto.md) para relacionar os fluxos às regras de negócio. Os [requisitos não funcionais de arquitetura](../specs/requisitos-arquitetura.md) possuem identificadores e critérios próprios.
+Utilizamos os identificadores RN-ARQ nas [histórias de usuário](../specs/historias.md) para relacionar os fluxos às regras de negócio. Os [requisitos não funcionais de arquitetura](../specs/requisitos-arquitetura.md) possuem identificadores e critérios próprios.
 
 ## Fluxo de reserva
 
@@ -68,4 +68,4 @@ O diagrama não define tabelas, endpoints, códigos HTTP, política de autentica
 
 ## Rastreabilidade
 
-As [histórias de usuário](../specs/historias-arquiteto.md) descrevem os fluxos de reserva e cancelamento. Os [requisitos de arquitetura](../specs/requisitos-arquitetura.md) definem os critérios de isolamento e concorrência. A regra de responsabilidade pelo código integrado está no [AGENTS.md](../AGENTS.md).
+As [histórias de usuário](../specs/historias.md) descrevem os fluxos de reserva e cancelamento. Os [requisitos de arquitetura](../specs/requisitos-arquitetura.md) definem os critérios de isolamento e concorrência. A regra de responsabilidade pelo código integrado está no [AGENTS.md](../AGENTS.md).
