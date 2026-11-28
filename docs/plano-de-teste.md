@@ -60,3 +60,20 @@ A tabela apresenta critérios selecionados das três histórias funcionais de ma
 | HU-02 | O cancelamento autorizado deve alterar o status para cancelada e manter o registro no histórico. | Unitário/Integração | Sim |
 | HU-02 | Após o cancelamento, o apartamento deve poder realizar uma nova reserva válida na mesma data. | Integração | Sim |
 | HU-02 | O morador não deve conseguir cancelar uma reserva pertencente a outro apartamento. | Unitário | Sim |
+
+## Testes executáveis da base
+
+| História / requisito | Evidência no repositório |
+| --- | --- |
+| HU-01, RNF-ARQ-02 | [test_integracao.py](../tests/test_integracao.py): dez tentativas concorrentes, apartamentos diferentes no mesmo horário e restrições reais do PostgreSQL. |
+| HU-02, RNF-02 | [test_integracao.py](../tests/test_integracao.py): cancelamento, remarcação, preservação do histórico e recusa de outro apartamento. |
+| HU-03 e HU-04 | [test_integracao.py](../tests/test_integracao.py): disponibilidade sem bloqueio de outros apartamentos e consultas isoladas por apartamento. |
+| HU-05 | [test_integracao.py](../tests/test_integracao.py): login, expiração, logout e cadastros restritos ao administrador. |
+| HU-06 | [test_email_adapter.py](../tests/test_email_adapter.py) e [test_integracao.py](../tests/test_integracao.py): Adapter SMTP substituído em teste, arquivo .eml e falha de envio após a operação. |
+| HU-07 e RNF-01 | [test_integracao.py](../tests/test_integracao.py): consulta por data e p95 local de criação e consulta, com vinte requisições sequenciais por operação. |
+| HU-08 | [test_integracao.py](../tests/test_integracao.py): manutenção, intervalos sobrepostos e concorrência com reserva, sem cancelamento automático. |
+| RNF-ARQ-01 | [test_servicos.py](../tests/test_servicos.py): conexão real proibida nos testes unitários e operações externas substituídas. |
+
+O primeiro teste da regra de uma reserva diária falhou antes da implementação porque a segunda reserva chegou à gravação. Após implementar a validação, ele passou. A proteção contra concorrência é verificada separadamente com PostgreSQL.
+
+A medição local não comprova desempenho sob qualquer carga e não inclui SMTP externo real. Os testes de integração exigem TEST_DATABASE_URL e usam schema exclusivo em banco de teste. O [guia de execução](executar-backend.md) explica os comandos e a distinção entre testes executados e testes ignorados por falta de configuração.

@@ -16,9 +16,9 @@ flowchart TD
 
 O cliente representa uma ferramenta que envia requisições HTTP à API. As setas indicam chamadas, e as respostas retornam pelo mesmo caminho. As consultas passam por rotas, serviços e dados, sem envio de e-mail. Esta entrega abrange o planejamento do backend.
 
-## Responsabilidades e organização prevista
+## Responsabilidades e organização da implementação
 
-| Módulo previsto | Responsabilidade |
+| Arquivo | Responsabilidade |
 | --- | --- |
 | `app/main.py` | Criar e configurar a aplicação. |
 | `app/rotas.py` | Receber entradas, identificar solicitante e produzir respostas HTTP. |
@@ -28,7 +28,7 @@ O cliente representa uma ferramenta que envia requisições HTTP à API. As seta
 | `app/email_adapter.py` | Traduzir a confirmação para o provedor de e-mail. |
 | `tests/` | Testes unitários e de integração. |
 
-Planejamos essa estrutura para a implementação. A divisão adicional de módulos ocorrerá somente quando melhorar a leitura ou a manutenção. Conexões com banco de dados e provedor de e-mail não serão abertas durante a importação dos módulos.
+Essa estrutura está implementada no backend básico. A divisão adicional de módulos ocorrerá somente quando melhorar a leitura ou a manutenção. Conexões com banco de dados e provedor de e-mail não serão abertas durante a importação dos módulos.
 
 ## Regras confirmadas para orientar a implementação
 
@@ -60,7 +60,7 @@ No cancelamento, verificar a autorização antes de alterar a reserva: um morado
 - Morador: identificador, vínculo com apartamento e e-mail para confirmação. O cadastro e a autenticação são responsabilidades da aplicação e seguem os requisitos de acesso.
 - Reserva: identificador, apartamento, morador solicitante, data local, início, fim e estado ativa/cancelada.
 
-Os exemplos e testes utilizarão dados fictícios. O esquema físico e as migrações pertencem à etapa de implementação.
+Os exemplos e testes utilizarão dados fictícios. O esquema inicial está em [tabelas.sql](../tabelas.sql), aplicado pelo comando python -m app.iniciar_banco.
 
 ## O que o diagrama não diz
 
@@ -69,3 +69,15 @@ O diagrama não define tabelas, endpoints, códigos HTTP, política de autentica
 ## Rastreabilidade
 
 As [histórias de usuário](../specs/historias.md) descrevem os fluxos de reserva e cancelamento. Os [requisitos de arquitetura](../specs/requisitos-arquitetura.md) definem os critérios de isolamento e concorrência. A regra de responsabilidade pelo código integrado está no [AGENTS.md](../AGENTS.md).
+
+## Identidade e operação da base
+
+A implementação usa login por e-mail e senha com sessão Bearer expirada no banco. Administradores cadastram apartamentos e moradores; o vínculo do morador determina o apartamento utilizado nas reservas. O cliente não escolhe outro apartamento na criação de reserva.
+
+Os módulos auxiliares app/seguranca.py, app/config.py e app/erros.py concentram, respectivamente, proteção de credenciais, configuração e erros de negócio. O script app/criar_admin.py cria o primeiro administrador por entrada interativa, sem senha padrão. Nenhum desses módulos realiza SQL fora da camada de dados.
+
+Reserva e bloqueio de manutenção usam um bloqueio transacional por data para impedir que as duas operações concorrentes confirmem estados incompatíveis. O índice único parcial continua protegendo o limite diário por apartamento. Cancelamentos mantêm o registro.
+
+Horários, fuso e envio de e-mail são configuráveis. O envio em desenvolvimento gera arquivo .eml; SMTP só é utilizado quando configurado. O Adapter é chamado após a transação e falha de notificação não desfaz a reserva.
+
+Para execução e limites da verificação, consulte [Executar o backend](executar-backend.md). Esta implementação não contém o histórico de alterações da mudança surpresa.

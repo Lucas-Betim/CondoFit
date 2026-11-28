@@ -2,7 +2,7 @@
 
 ## Objetivo e fase
 
-Backend de reservas da academia de condomínio com Python, FastAPI e PostgreSQL. Nesta entrega parcial, produzir e revisar planejamento; não iniciar implementação automaticamente. O ADR-001 está aceito desde 16/11/2026. Mudanças nessa decisão exigem nova revisão humana.
+Backend de reservas da academia de condomínio com Python, FastAPI e PostgreSQL. Nesta branch, a implementação básica das histórias HU-01 a HU-08 foi solicitada pelo responsável. O histórico de alterações é uma mudança separada, que depende da decisão do ADR-002 e da spec atualizada. O ADR-001 está aceito desde 16/11/2026. Mudanças nessa decisão exigem nova revisão humana.
 
 Use somente `specs/historias.md` como catálogo de histórias. Os identificadores HU-01 a HU-08 devem coincidir com `specs/backlog.md` e com os testes. Não recrie catálogos por papel.
 
@@ -26,11 +26,11 @@ Usar funções curtas, nomes claros em `snake_case`, módulos com uma responsabi
 
 Não expor credenciais, dados pessoais ou segredos em arquivos, mensagens, logs e testes. Usar variáveis de ambiente para configuração sensível. Não usar o banco de produção em testes. Não alterar requisitos, remover testes, suprimir verificações ou enfraquecer critérios para obter aprovação. Não instalar dependências ou acessar serviços externos sem a autorização aplicável ao ambiente.
 
-## Comandos previstos para a implementação
+## Comandos de verificação e execução
 
-Ainda não há aplicação, configuração de dependências ou CI: os comandos abaixo são a convenção adotada para a futura implementação. Não afirmar que funcionam ou que passaram nesta entrega de documentação.
+As dependências estão em requirements.txt e requirements-dev.txt. A aplicação usa app/main.py, o SQL está em tabelas.sql e o CI está em .github/workflows/testes.yml. Consulte docs/executar-backend.md para preparar o ambiente.
 
-| Finalidade | Comando previsto |
+| Finalidade | Comando |
 | --- | --- |
 | Verificação de compilação Python | `python -m compileall -q app` |
 | Testes | `python -m pytest` |

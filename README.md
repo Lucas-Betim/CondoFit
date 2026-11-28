@@ -2,6 +2,10 @@
 
 Projeto final de Engenharia de Software.
 
+## Executar o backend
+
+A implementação básica está disponível nesta branch. Veja o [passo a passo de instalação, banco, administrador e uso da API](docs/executar-backend.md). O histórico de alterações da mudança surpresa será desenvolvido separadamente.
+
 ## Documentação
 
 - [Plano de Testes](docs/plano-de-teste.md)
