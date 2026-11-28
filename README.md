@@ -6,6 +6,8 @@ Projeto final de Engenharia de Software.
 
 - [Plano de Testes](docs/plano-de-teste.md)
 - [Backlog do Projeto](specs/backlog.md)
+- [Análise da mudança surpresa](docs/mudanca-historico.md)
+- [ADR-002 - Histórico de alterações](docs/adr/ADR-002-historico-alteracoes.md)
 - [Registro de revisão humana da entrega](docs/registro-revisao-humana.md)
 
 ## Equipe

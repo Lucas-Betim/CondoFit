@@ -69,3 +69,11 @@ O diagrama não define tabelas, endpoints, códigos HTTP, política de autentica
 ## Rastreabilidade
 
 As [histórias de usuário](../specs/historias.md) descrevem os fluxos de reserva e cancelamento. Os [requisitos de arquitetura](../specs/requisitos-arquitetura.md) definem os critérios de isolamento e concorrência. A regra de responsabilidade pelo código integrado está no [AGENTS.md](../AGENTS.md).
+
+## Evolução proposta - Histórico de alterações
+
+Status desta evolução: **Proposto em 28/11/2026**. A arquitetura base descrita acima permanece aceita; o acréscimo de histórico está documentado no [ADR-002](adr/ADR-002-historico-alteracoes.md) e depende de revisão do grupo e da atualização da spec.
+
+Propomos um componente central de registro e consulta na camada de dados, chamado pelas mutações na mesma transação PostgreSQL. Rotas e serviços mantêm as responsabilidades de identidade e autorização; o evento não abre uma transação independente. O Adapter de e-mail continua sendo acionado somente após a confirmação da operação.
+
+O caminho `app/historico.py` e a tabela de eventos são componentes planejados, não uma implementação existente. A [análise de impacto](mudanca-historico.md) separa arquivos reais de caminhos futuros e registra as lacunas de código e testes. A consulta do histórico não substitui a agenda nem a consulta das reservas do apartamento.
