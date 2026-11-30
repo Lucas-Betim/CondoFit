@@ -16,10 +16,12 @@ Projeto final de Engenharia de Software.
 | Rafael Schultz Drzevieski | @Schultz126 | Scrum Master | Facilita o processo, acompanha os prazos e organiza a entrega |
 | Lucas Betim Nobre de Oliveira | @Lucas-Betim | Arquiteto técnico | Familiaridade com agentes de IA e banco de dados; assinatura Plus do Codex |
 | Lavínia Borges da Silva | @Lavinia-tech | Qualidade / testes | Responsável pelos critérios de aceitação, pelos testes e pela revisão da qualidade |
+| Lucas Claro de Melo Almeida | @Lucasclaro267 | Product Owner | Já conviveu com um problema semelhante e conhece as dificuldades enfrentadas pelos moradores|
 
 ### Justificativa dos papéis
 
-- **Product Owner:** Gabriela convive com as consequências do problema, então é a mais capaz de definir o que o projeto precisa entregar e em que ordem. Lucas Claro contribui nessa função, apoiando a definição e a priorização dos requisitos; a decisão final de ordem do backlog fica com a Gabriela.
+- **Product Owner:** Gabriela convive com as consequências do problema, então é a mais capaz de definir o que o projeto precisa entregar e em que ordem.
+- **Product Owner:** Lucas auxilia na organização dos requisitos e na priorização das funcionalidades, contribuindo para que o sistema atenda às necessidades dos moradores.
 - **Scrum Master:** Facilita o processo do grupo e remove obstáculos, mantendo as entregas e o índice organizados.
 - **Arquiteto técnico:** Lucas Betim é o membro mais familiarizado com agentes de IA e banco de dados e tem assinatura Plus do Codex, o que o torna a melhor escolha para as decisões técnicas críticas.
 - **Qualidade e testes:** Cuida de que os critérios de aceitação sejam verificáveis e de que os testes validem as regras de reserva e cancelamento.
@@ -38,7 +40,7 @@ Antes de integrar, o autor deve conseguir explicar a mudança e os testes sem aj
 
 ### Cobertura das habilidades
 
-O grupo cobre as quatro frentes: negociar com o cliente (Gabriela e Lucas Claro), programar e decidir a arquitetura (Lucas Betim), testar (Lavínia) e documentar (Rafael).
+O grupo cobre as quatro frentes: negociar com o cliente (Gabriela, Lucas Claro), programar e decidir a arquitetura (Lucas), testar (Lavínia) e documentar (Rafael).
 
 ## Tema e escopo
 
