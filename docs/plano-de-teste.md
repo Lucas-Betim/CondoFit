@@ -8,7 +8,7 @@ Definir como serão verificados os requisitos funcionais e não funcionais do Co
 
 Serão testadas as funcionalidades de reserva, cancelamento e consulta de reservas por data, incluindo as regras de identificação do morador, limite de reservas por apartamento, duração das sessões, persistência dos dados e simultaneidade.
 
-Também será verificada a latência das operações, conforme o requisito não funcional definido na mini-spec.
+Também será testado o histórico de alterações dos registros de negócio, como funcionalidade independente, verificando o registro de eventos de criação, edição e exclusão lógica, a identificação do responsável, a data e hora da operação, a descrição das alterações e os valores anteriores e posteriores quando aplicável. Também serão verificadas as consultas ao histórico e as permissões de acesso, incluindo a geração de eventos decorrentes da edição de bloqueios de manutenção (RF-09).
 
 ## 3. Níveis de teste
 
@@ -60,3 +60,11 @@ A tabela apresenta critérios selecionados das três histórias funcionais de ma
 | HU-PO-02 | O cancelamento autorizado deve alterar o status para cancelada e manter o registro no histórico. | Unitário/Integração | Sim |
 | HU-PO-02 | Após o cancelamento, o apartamento deve poder realizar uma nova reserva válida na mesma data. | Integração | Sim |
 | HU-PO-02 | O morador não deve conseguir cancelar uma reserva pertencente a outro apartamento. | Unitário | Sim |
+| Novo RF — Registrar alterações | A criação de um registro de negócio deve gerar um evento de histórico contendo o responsável pela operação e a data/hora do evento. | Integração | Sim |
+| Novo RF — Registrar alterações | A edição de um registro de negócio deve gerar um evento contendo o que foi alterado e os valores anteriores e posteriores, quando aplicável. | Integração | Sim |
+| Novo RF — Registrar alterações | A exclusão lógica de um registro de negócio deve gerar um evento de histórico correspondente à operação. | Integração | Sim |
+| Novo RF — Registrar alterações | O evento de histórico deve identificar corretamente quem realizou a alteração. | Integração | Sim |
+| Novo RF — Registrar alterações | O evento de histórico deve conter a data e hora em que a alteração ocorreu. | Integração | Sim |
+| Novo RF — Consultar alterações | A consulta deve retornar os eventos registrados com as informações correspondentes das alterações realizadas. | Integração/Sistema | Sim |
+| Novo RF — Consultar alterações | O acesso à consulta do histórico deve respeitar as permissões do usuário. | Sistema | Sim |
+| RF-09 | A edição de um bloqueio de manutenção deve gerar um evento de histórico contendo as informações da alteração. | Integração | Sim |
