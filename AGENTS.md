@@ -2,7 +2,7 @@
 
 ## Objetivo e fase
 
-Backend de reservas da academia de condomínio com Python, FastAPI e PostgreSQL. Nesta branch, a implementação básica das histórias HU-01 a HU-08 foi solicitada pelo responsável. O histórico de alterações é uma mudança separada, que depende da decisão do ADR-002 e da spec atualizada. O ADR-001 está aceito desde 16/11/2026. Mudanças nessa decisão exigem nova revisão humana.
+Backend de reservas da academia de condomínio com Python, FastAPI e PostgreSQL. Nesta branch, a implementação básica das histórias HU-01 a HU-08 foi solicitada pelo responsável. O ADR-002 do histórico foi aceito em 30/11/2026. A análise está em docs/mudanca-historico.md; a feature ainda exige critérios formais na spec, esforço no backlog e testes específicos. Não interpretar testes da base como prova de auditoria implementada. O ADR-001 está aceito desde 16/11/2026. Mudanças nessa decisão exigem nova revisão humana.
 
 Use somente `specs/historias.md` como catálogo de histórias. Os identificadores HU-01 a HU-08 devem coincidir com `specs/backlog.md` e com os testes. Não recrie catálogos por papel.
 

@@ -36,3 +36,9 @@ O formato de envio da atividade é o link da branch `entrega-parcial-01` no Clas
 ## Verificação documental
 
 Revisei a redação, os links internos, os identificadores, a consistência das regras arquiteturais e a sintaxe TOML dos agentes. Esta é uma entrega de planejamento: a execução dos agentes, os testes do backend e o CI pertencem à etapa de implementação.
+
+## Atualização técnica - B02E05 em 30/11/2026
+
+Concluí a [análise de impacto](mudanca-historico.md) com arquivos e testes reais, atualizei a [arquitetura](arquitetura.md) e registrei o [ADR-002 aceito](adr/ADR-002-historico-alteracoes.md), com a aprovação da equipe informada nesta data. A implementação básica está documentada no [guia do backend](executar-backend.md) e seus resultados no [registro de testes](resultados-teste.md).
+
+A spec e a estimativa do histórico ainda precisam do complemento dos POs; a feature não está implementada. O [parecer do PR #10](revisao-pr-10.md) registra os pontos encontrados, sem aprovar conteúdo com regressões ou simular revisão humana anterior.

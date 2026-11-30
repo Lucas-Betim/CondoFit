@@ -64,3 +64,10 @@ Uma funcionalidade será considerada pronta quando atender a todos os seguintes 
 5. A implementação respeita a arquitetura e os padrões definidos no ADR.
 6. A documentação, as especificações e os testes relacionados à funcionalidade foram atualizados, quando necessário.
 7. O uso de ferramentas de IA durante o desenvolvimento foi registrado no documento de registro de uso de IA e, quando aplicável, na descrição do Pull Request.
+## Mudança surpresa - histórico de alterações
+
+- [Análise de impacto com arquivos e testes reais](docs/mudanca-historico.md).
+- [ADR-002 aceito em 30/11/2026](docs/adr/ADR-002-historico-alteracoes.md).
+- [Parecer técnico sobre o PR #10](docs/revisao-pr-10.md).
+
+A decisão arquitetural está aceita. O registro e a consulta de eventos ainda não estão implementados; os testes do backend básico não comprovam essa feature.
