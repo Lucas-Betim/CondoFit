@@ -10,16 +10,16 @@ Implementar o fluxo central de agendamento de horários da academia do condomín
 
 ## 2. Público-Alvo
 
-- **Moradores do condomínio:** identificados pelo número do apartamento, utilizam o sistema para agendar sessões de 1 hora, remarcar após cancelamento e receber confirmações por e-mail.
-- **Administrador do condomínio / Síndico:** utiliza o sistema para acompanhar as reservas diárias e registrar bloqueios preventivos ou corretivos de manutenção.
+- **Moradores do condomínio:** identificados pelo número e bloco do apartamento, utilizam o sistema para consultar disponibilidade, agendar sessões de 1 hora, consultar suas reservas, remarcar após cancelamento e receber confirmações por e-mail.
+- **Administrador do condomínio / Síndico:** utiliza o sistema para acompanhar as reservas diárias e registrar, consultar ou editar/encerrar bloqueios preventivos ou corretivos de manutenção.
 
 ## 3. Critérios Verificáveis de Sucesso
 
-1. **Regra de agendamento (1h / 1 por dia / simultaneidade):** O sistema permite que apartamentos diferentes reservem o mesmo horário, sem limite de pessoas por período, mas bloqueia 100% das tentativas de um mesmo apartamento possuir mais de 1 reserva `ativa` no mesmo dia, garantindo duração fixa de 1 hora por reserva.
-2. **Ciclo de vida e remarcação:** Uma reserva criada nasce como `ativa`; ao ser cancelada, muda para `cancelada`, permanece no histórico e libera imediatamente o direito para que aquele apartamento faça uma nova reserva no mesmo dia.
-3. **Vínculo e confirmação:** Toda reserva exige vínculo válido com um apartamento e dispara e-mail de confirmação na criação e no cancelamento.
-4. **Gestão de manutenção:** O administrador consegue cadastrar um bloqueio (data, início, fim, motivo) e recebe alerta explícito caso já existam reservas ativas naquele intervalo, sem cancelá-las automaticamente.
-5. **Consulta diária:** Ao informar uma data válida (`AAAA-MM-DD`), o administrador visualiza todas as reservas daquele dia com apartamento, horário e status.
+1. **Criação e regra de agendamento (1h / 1 por dia / simultaneidade):** O sistema permite que apartamentos diferentes reservem o mesmo horário, sem limite de pessoas por período, mas bloqueia 100% das tentativas de um mesmo apartamento possuir mais de 1 reserva `ativa` no mesmo dia, garantindo duração fixa de 1 hora por reserva.
+2. **Exclusão lógica e remarcação (sem edição direta de reserva):** Uma reserva criada nasce como `ativa`; ao ser cancelada, muda para `cancelada`, permanece no histórico sem exclusão física e libera imediatamente o direito para que aquele apartamento faça uma nova reserva no mesmo dia. Não há edição direta de reserva.
+3. **Vínculo e confirmação:** Toda reserva exige vínculo válido com um apartamento (bloco e número) e dispara e-mail de confirmação na criação e no cancelamento (falhas no envio não invalidam a operação persistida).
+4. **Gestão e edição de manutenção:** O administrador consegue cadastrar um bloqueio (data, início, fim, motivo), recebe alerta explícito caso já existam reservas ativas naquele intervalo sem cancelá-las automaticamente, e pode editar o motivo ou encerrar antecipadamente o bloqueio ativo.
+5. **Consultas (Administrativa e Morador):** Ao informar uma data válida (`AAAA-MM-DD`), o administrador visualiza todas as reservas daquele dia com apartamento, horário e status; o morador identificado consulta os horários disponíveis e o histórico de reservas apenas do seu próprio apartamento.
 
 ## 4. Requisito Não Funcional (RNF) Mensurável
 
@@ -27,9 +27,9 @@ Implementar o fluxo central de agendamento de horários da academia do condomín
 
 ## 5. Contexto Arquitetural
 
-- **Camada de Serviços e Dados (ADR-001):** As regras de reserva (duração de 1 hora, limite de 1 reserva ativa por apartamento/dia, cancelamento e simultaneidade sem limite de pessoas por período) são aplicadas na camada de serviços e protegidas pela camada de dados, conforme ADR-001. As regras específicas de bloqueio para manutenção são definidas no RF-06, mas ainda não estão detalhadas no ADR-001. O fluxo de serviço, a persistência e a integração dos bloqueios com as reservas deverão ser especificados na arquitetura antes da implementação da Sprint 2.
-- **Integridade de Histórico:** Reservas e bloqueios de manutenção não devem ser excluídos fisicamente, preservando os registros para rastreabilidade. Reservas canceladas são identificadas pelo status `cancelada`. O mecanismo de encerramento ou cancelamento dos bloqueios deverá ser definido no detalhamento arquitetural da funcionalidade.
-- **Modelo Conceitual:** Uma `Reserva` vincula `apartamento`, `data`, `hora_inicio`, `hora_fim` (sempre +1h), `email_contato` e `status`. Um `BloqueioManutencao` vincula `data`, `hora_inicio`, `hora_fim` e `motivo`.
+- **Camada de Serviços e Dados (ADR-001):** As regras de reserva (duração de 1 hora, limite de 1 reserva ativa por apartamento/dia, cancelamento e simultaneidade sem limite de pessoas por período) são aplicadas na camada de serviços e protegidas pela camada de dados, conforme ADR-001. As regras específicas de bloqueio e edição/encerramento de manutenção são definidas nos `RF-06` e `RF-09` e deverão ser detalhadas na arquitetura antes da implementação da Sprint 2.
+- **Integridade de Histórico:** Reservas e bloqueios de manutenção não devem ser excluídos fisicamente, preservando os registros para rastreabilidade. Reservas canceladas são identificadas pelo status `cancelada`.
+- **Modelo Conceitual:** Uma `Reserva` vincula `apartamento` (bloco e número), `morador`, `data`, `hora_inicio`, `hora_fim` (sempre +1h), `email_contato` e `status`. Um `BloqueioManutencao` vincula `data`, `hora_inicio`, `hora_fim`, `motivo` e `status`.
 
 ## 6. Armadilha (Risco Técnico / Regra de Negócio)
 
