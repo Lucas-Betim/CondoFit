@@ -14,7 +14,7 @@ flowchart TD
     A --> E[Provedor de e-mail]
 ```
 
-O cliente representa uma ferramenta que envia requisições HTTP à API. As setas indicam chamadas, e as respostas retornam pelo mesmo caminho. As consultas passam por rotas, serviços e dados, sem envio de e-mail. Esta entrega abrange o planejamento do backend.
+O cliente representa uma ferramenta que envia requisições HTTP à API. As setas indicam chamadas, e as respostas retornam pelo mesmo caminho. As consultas passam por rotas, serviços e dados, sem envio de e-mail. O backend básico está implementado nesta branch; a extensão de histórico está aprovada para implementação.
 
 ## Responsabilidades e organização da implementação
 
@@ -81,3 +81,25 @@ Reserva e bloqueio de manutenção usam um bloqueio transacional por data para i
 Horários, fuso e envio de e-mail são configuráveis. O envio em desenvolvimento gera arquivo .eml; SMTP só é utilizado quando configurado. O Adapter é chamado após a transação e falha de notificação não desfaz a reserva.
 
 Para execução e limites da verificação, consulte [Executar o backend](executar-backend.md). Esta implementação não contém o histórico de alterações da mudança surpresa.
+
+## Histórico de alterações - decisão aceita
+
+O [ADR-002](adr/ADR-002-historico-alteracoes.md) foi aceito em 30/11/2026, com a aprovação da equipe informada por Lucas Betim. A [análise de impacto](mudanca-historico.md) identifica os pontos reais de alteração e distingue testes de regressão dos testes de auditoria ainda a desenvolver.
+
+```mermaid
+flowchart TD
+    R[Rotas: identidade e filtros] --> S[Serviços: autorização e regras]
+    S --> D[Dados: transação PostgreSQL]
+    D --> B[Mutação de negócio]
+    B --> H[Registro central de evento na mesma conexão]
+    H --> C[Commit conjunto ou rollback]
+    C --> E[E-mail após commit quando aplicável]
+```
+
+O componente futuro `app/historico.py` pertence à camada de dados: centraliza formato, inserção e consulta; recebe a conexão de `app/dados.py` e não abre transação independente. Serviços autorizam a consulta antes de acessar os eventos. Nenhum endpoint poderá editar ou apagar eventos.
+
+O RF-09 dos POs acrescenta edição de motivo e término de manutenção. Essa operação deverá usar o bloqueio transacional por data já existente, verificar intervalos, preservar reservas e registrar antes/depois. Reduzir o término libera somente os horários descobertos. Não haverá edição direta de reserva: cancelar e criar outra produz dois eventos distintos.
+
+O inventário inclui cadastros de apartamentos e moradores, criação/cancelamento de reserva e criação/edição/encerramento de manutenção. Segredos de autenticação são excluídos do conteúdo dos eventos; a identidade do bootstrap precisa estar definida na spec. Login/logout e limpeza de sessões são infraestrutura, sem cópia de tokens para auditoria de negócio.
+
+A base utiliza `tabelas.sql`; o histórico precisa tanto de instalação nova quanto de migração preservando dados existentes. O contrato de consulta e o esforço da feature ainda precisam constar da spec e do backlog. A aceitação do ADR não representa implementação do componente nem execução dos novos testes.
