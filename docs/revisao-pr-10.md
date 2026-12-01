@@ -19,3 +19,10 @@ O RF-09 define uma edição concreta, sem edição direta de reserva; explicita 
 Não executei testes de uma feature que esse PR não implementa. Os 44 testes do backend c2f794b são evidência separada, sem cobertura do histórico ou do RF-09. O comportamento de administração consultar disponibilidade descrito na matriz também precisa ser alinhado à API atual, que exige apartamento para esse caso.
 
 Conclusão: **correções necessárias; não aprovar este conteúdo como concluído**. Não registrei aprovação no GitHub. A integração já realizada não elimina os achados. As correções pertencem a um novo PR de documentação, preservando o trabalho publicado do grupo e a versão consolidada da entrega anterior.
+
+
+## Correções consolidadas em 01/12/2026
+
+Na branch existente `feat/backend-base`, incorporei a base dos POs da main e preservei as correções da entrega parcial: catálogo único HU-01 a HU-10, backlog com IDs alinhados, alternativas Python/Node.js/Java e consequências no ADR-001, responsabilidade do autor humano e registro retrospectivo de revisão. A convenção não contém a pontuação solta. RF-10/RF-11 e RNF-05/06 formalizam o histórico; os casos da Lavínia foram incorporados e complementados, sem afirmar execução. A consulta administrativa de disponibilidade deixou de ser prometida sem implementação: RF-07 se aplica ao morador vinculado; administrador usa a agenda RF-05 e consulta de bloqueios RF-06.
+
+Os achados anteriores são o registro da revisão do conteúdo original, não uma descrição de lacunas ainda presentes nesta consolidação. Permanecem pendentes a decisão final de sprint/estimativa com os POs e a implementação/testes da feature. Não houve aprovação retroativa do PR #10 nem registro de revisão humana dos novos arquivos em nome de colegas.

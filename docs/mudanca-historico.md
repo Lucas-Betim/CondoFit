@@ -1,6 +1,6 @@
 # Mudança surpresa - Histórico de alterações
 
-Autor: Lucas Betim Nobre de Oliveira - Arquiteto técnico. Análise inicial: 28/11/2026. Atualização: **30/11/2026**. Elaborei e conferi esta contribuição com apoio de IA (Codex).
+Autor: Lucas Betim Nobre de Oliveira - Arquiteto técnico. Análise inicial: 28/11/2026. Atualização: **01/12/2026**. Elaborei e conferi esta contribuição com apoio de IA (Codex).
 
 ## A1. Solicitação de mudança
 
@@ -10,7 +10,7 @@ Classificação: **aperfeiçoamento**. Acrescenta rastreabilidade às operaçõe
 
 ## A2. Análise de impacto com arquivos reais
 
-A base documental é a entrega consolidada [13cfacb](https://github.com/Lucas-Betim/CondoFit/tree/13cfacb8e3a0688d3a0371ba9e912d22536ad54a). A implementação examinada é o backend [c2f794b](https://github.com/Lucas-Betim/CondoFit/tree/c2f794b6e284bd25ab7787cb32ae006dd0e5b27e), presente nesta branch. A atualização de produto está no [PR #10](https://github.com/Lucas-Betim/CondoFit/pull/10), head `1b986c3`, integrado à main. Esse PR não contém o backend nem o registro de alterações. Consulte o [parecer](revisao-pr-10.md) sobre suas inconsistências documentais.
+A base documental é a entrega consolidada [13cfacb](https://github.com/Lucas-Betim/CondoFit/tree/13cfacb8e3a0688d3a0371ba9e912d22536ad54a). A implementação examinada é o backend [c2f794b](https://github.com/Lucas-Betim/CondoFit/tree/c2f794b6e284bd25ab7787cb32ae006dd0e5b27e), presente nesta branch. A base da atualização de produto está no [PR #10](https://github.com/Lucas-Betim/CondoFit/pull/10), head `1b986c3`, integrado à main. Esse PR não contém o backend nem o registro de alterações. Consulte o [parecer](revisao-pr-10.md) sobre suas inconsistências documentais e a atualização de correções em 01/12. Esta consolidação incorpora os RF dos POs e os casos de qualidade, preservando o catálogo único e a justificativa do ADR-001.
 
 Os links abaixo apontam arquivos existentes. Os testes citados verificam o comportamento atual que deve ser preservado e ampliado; **não demonstram que a auditoria já funciona**. Os cenários TH são novos testes planejados.
 
@@ -30,7 +30,7 @@ Os links abaixo apontam arquivos existentes. Os testes citados verificam o compo
 
 O **RF-09**, definido no [arquivo oficial dos POs](https://github.com/Lucas-Betim/CondoFit/blob/1b986c389fbd571a4d84aba5aec610bfd6e316e5/specs/requisitos.md), acrescenta edição de motivo e término de bloqueio. Não há função de edição, rota PATCH ou teste desse caso no backend atual. Os mesmos módulos de manutenção acima serão ampliados; TH-02/11 cobrem a lacuna. Reservas continuam sendo remarcadas por cancelar e criar, com dois eventos, sem edição direta.
 
-As mutações reais de negócio em `app/dados.py` são `criar_apartamento`, `criar_usuario`, `criar_reserva`, `cancelar_reserva` e `criar_bloqueio`. A implementação do histórico deve cobrir também os cadastros, sem senha/hash/token nos eventos. `app/criar_admin.py` chama `criar_usuario` para o primeiro administrador: a spec deve explicitar como identificar essa operação local de bootstrap, sem inventar um usuário autenticado que ainda não existe. TH-12 deve verificar esses caminhos. Inserção/limpeza de sessões é infraestrutura de autenticação; eventos de negócio não devem copiar tokens nem auditar recursivamente a própria tabela de histórico.
+As mutações reais de negócio em `app/dados.py` são `criar_apartamento`, `criar_usuario`, `criar_reserva`, `cancelar_reserva` e `criar_bloqueio`. A implementação do histórico deve cobrir também os cadastros, sem senha/hash/token nos eventos. `app/criar_admin.py` chama `criar_usuario` para o primeiro administrador: o RF-10.3 define o ID da conta recém-criada e origem `bootstrap_local`, sem inventar sessão anterior ou identificação do operador físico. TH-12 deve verificar esses caminhos. Inserção/limpeza de sessões é infraestrutura de autenticação; eventos de negócio não devem copiar tokens nem auditar recursivamente a própria tabela de histórico.
 
 ### O que não muda
 
@@ -86,11 +86,23 @@ São critérios técnicos de verificação a transformar em testes; não resulta
 | TH-11 | Reduzir término de manutenção libera apenas intervalos descobertos. Edição concorrente com reserva/criação de outro bloqueio não confirma conflito; preservar o lock por data. |
 | TH-12 | Cadastro de apartamento/morador e bootstrap administrativo possuem eventos com autoria definida, sem segredos. Aplicar migração a base preexistente sem perda de dados ou auditoria retroativa inventada. |
 
-## A3. Situação da spec de produto
+## A3. Spec consolidada
 
-O PR #10 formalizou o RF-09 e a ausência de edição direta de reservas. **Ainda não definiu os RF próprios de registrar e consultar eventos de alterações**, seus critérios de criação/edição/exclusão/consulta, política de acesso, tratamento de bootstrap e meta mensurável da consulta. Preservar reservas canceladas e listar reservas anteriores não cobre esse contrato.
+A [spec](../specs/requisitos.md) preserva o RF-09 e acrescenta **RF-10 (registrar alterações)** e **RF-11 (consultar alterações)**, com critérios para criação, edição, exclusão lógica e consulta. Define escopo, autoria/instante, bootstrap, campos seguros, acesso por apartamento/perfil, filtros, paginação e recusas. RNF-05 exige atomicidade e evento único em concorrência; RNF-06 define p95 inferior a 2.000 ms para 100 consultas de páginas de 20 em 10.000 eventos sintéticos.
 
-Forneci os campos e garantias no ADR-002 e os cenários TH-01 a TH-12. Não registrei como concluídos requisitos ou decisões de produto que não constam dos arquivos publicados. A aprovação da equipe informada nesta sessão refere-se à decisão arquitetural; não cria documentos ausentes.
+O catálogo único [historias.md](../specs/historias.md) tem HU-01 a HU-10, sem repetição por papel; o [backlog](../specs/backlog.md) usa os mesmos IDs. Os [casos CT-HIS](casos-de-testes-historico.md) preservam o trabalho da Lavínia e acrescentam rollback, autorização, concorrência, migração e desempenho. São critérios de implementação, não evidência de feature pronta.
+
+### Novos requisitos e lacunas específicas
+
+| Novo requisito | Alteração/arquivos | Verificação planejada | Situação |
+| --- | --- | --- | --- |
+| RF-09 | Editar/encerrar manutenção em rotas, schemas, serviços, dados e esquema existentes. | CT-HIS-02/08/13; TH-02/11. | Edição e testes específicos ausentes. |
+| RF-10 | Acrescentar módulo central de histórico e migração; integrar as cinco mutações atuais de `app/dados.py`, bootstrap e os incrementos de manutenção. | CT-HIS-01 a 05, 09 a 15; TH-01/02/03/05/06/07/09/11/12. | Registro de eventos ausente. |
+| RF-11 | Consulta autorizada em rotas, schemas, serviços e dados; acrescentar consulta no módulo central. | CT-HIS-06/07; TH-04/08. | Consulta de eventos ausente. |
+| RNF-05 | Mesma conexão/commit e índice único diário; evitar eventos de mutações rejeitadas. | CT-HIS-09/10/11/12; TH-06/07/09. | Garantias do histórico ainda sem teste executável. |
+| RNF-06 | Índices e consulta paginada com carga sintética registrada. | CT-HIS-16; TH-10. | Medição específica ainda não executada. |
+
+São cinco requisitos novos sem verificação executável da mudança. Essa contagem é separada dos 12 requisitos originais, para não misturar melhora de rastreabilidade com implementação aprovada.
 
 ## A4. Decisão arquitetural
 
@@ -98,11 +110,15 @@ Forneci os campos e garantias no ADR-002 e os cenários TH-01 a TH-12. Não regi
 
 ## A5. Estimativa e efeito na sprint
 
-O [backlog publicado pelos POs](https://github.com/Lucas-Betim/CondoFit/blob/1b986c389fbd571a4d84aba5aec610bfd6e316e5/specs/backlog.md) soma **25 SP na Sprint 1 e 7 SP na Sprint 2**, para as funcionalidades existentes e a edição de manutenção. Os totais conferem, mas não há item para implementar/consultar o histórico de alterações. Portanto esses 7 SP não podem ser apresentados como estimativa da mudança surpresa.
+O [backlog consolidado](../specs/backlog.md) mantém a estimativa básica dos POs: 25 SP na Sprint 1 e 7 SP na Sprint 2. Separa o que já existe do esforço restante, evitando contar novamente a base implementada.
 
-Entreguei o inventário técnico para estimar: esquema e migração; propagação de autoria aos cadastros/cancelamento; registro transacional das mutações; edição de manutenção; consulta autorizada; TH-01 a TH-12 e regressão; documentação. O PO e a equipe devem incluir esses itens, estimativa e capacidade disponível, registrando o que entra, sai ou é adiado. Não atribuí horas, velocidade ou orçamento de IA fictícios à equipe.
+A estimativa técnica inicial do complemento é **16 SP**: migração/índices 3, registro transacional 5, conclusão da edição/encerramento de manutenção 2, consulta autorizada 3 e validação/regressão 3. Os 2 SP de manutenção correspondem ao trabalho restante de uma história já estimada; não são somados novamente aos 5 SP originais. Os 14 SP dos novos itens e os 2 SP restantes são uma proposta técnica, não capacidade ou prioridade aprovada pelos POs.
 
-Marco do enunciado: implementação na `main` até **03/12/2026 às 12h**. Em 30/11, backend e histórico ainda não estão integrados à main. O encaixe na sprint deve considerar esse estado real; o ADR não promete cumprir o prazo por si só.
+Entram migração, registro e consulta de eventos e validação específica. As funcionalidades básicas são mantidas; frontend, pagamentos, controle físico, calendário externo e edição direta de reserva permanecem fora do escopo. Nenhum adiamento foi decidido em nome dos POs.
+
+Rafael consolida com a equipe a estimativa acordada, disponibilidade real, responsáveis e datas; Gabriela confirma prioridade e o que entra/sai/é adiado. O marco do enunciado é implementação na `main` até **03/12/2026 às 12h**. O histórico permanece sem implementação e o backend aguarda revisão/integração; a decisão de sprint deve considerar esse estado real.
+
+Uso de IA: Codex, sem consumo por tarefa mensurado e sem cota do Copilot. Não foi atribuído um orçamento numérico fictício. Se o grupo usar limite de créditos/tempo, Rafael deve registrar o limite efetivamente combinado e sua fonte.
 
 ## Fechamento da contribuição técnica
 
@@ -111,7 +127,7 @@ Marco do enunciado: implementação na `main` até **03/12/2026 às 12h**. Em 30
 | Solicitação e classificação (A1) | Concluídas. |
 | Impacto e rastreabilidade (A2) | Atualizados com funções, esquema e testes reais; lacunas específicas do histórico explicitadas. |
 | Arquitetura e ADR (A4) | Decisão aceita, contrato transacional, custos e edição de manutenção detalhados. |
-| Insumos para A3/A5 | Entregues; lacunas de spec e estimativa apontadas aos POs no parecer do PR #10. |
+| A3 e proposta técnica de A5 | Spec/casos/backlog corrigidos; estimativa técnica de 16 SP explícita. Capacidade, datas e prioridade final da sprint ainda dependem do fechamento de Rafael e POs. |
 | Implementação da feature | Pendente: esta contribuição não implementa o histórico nem declara TH aprovado. |
 
 O registro do apoio de IA está em [registro-ia.md](registro-ia.md). A branch reúne o backend já existente e esta atualização técnica, preservando as correções do professor na entrega anterior.

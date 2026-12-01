@@ -1,26 +1,47 @@
 # Backlog do produto - CondoFit
 
-Autores: Gabriela Slonik da Silva e Lucas Claro de Melo Almeida. Consolidação editorial com apoio de IA (Codex).
+Base de produto: Gabriela Slonik da Silva e Lucas Claro de Melo Almeida, publicada em 30/11/2026. Consolidação de IDs e complemento do histórico: Lucas Betim, em **01/12/2026**, com apoio de IA (Codex).
 
-Atualização: **27/11/2026**.
+As prioridades, estimativas e alocações dos dez itens básicos preservam a proposta publicada pelos POs. Todos os fluxos são definidos somente em [historias.md](historias.md); não há catálogos por papel. Situação de implementação é diferente da sprint planejada.
 
-Os itens estão ordenados por prioridade, sem estimativa em horas nesta etapa. Todas as histórias são definidas exclusivamente em [historias.md](historias.md); esta tabela resume o planejamento, sem repetir suas especificações.
+## Backlog básico
 
-| Prioridade | ID | Tipo | Item | Contribuições de origem | Sprint |
+| Prioridade | ID | Item | Estimativa original | Sprint planejada pelos POs | Estado no backend |
 | --- | --- | --- | --- | --- | --- |
-| 1 | ITEM-ARQ-01 | Arquitetura | Estruturar o backend, o modelo de reserva e as camadas conforme ADR-001. | Lucas Betim | Sprint 1 |
-| 2 | HU-01 | História | [Reservar a academia](historias.md#hu-01-reservar-a-academia). | Gabriela, Lucas Claro e Lucas Betim | Sprint 1 |
-| 3 | HU-07 | História | [Consultar reservas por data](historias.md#hu-07-consultar-reservas-por-data). | Gabriela e Lucas Claro | Sprint 1 |
-| 4 | HU-02 | História | [Cancelar e remarcar](historias.md#hu-02-cancelar-e-remarcar). | Gabriela, Lucas Claro e Lucas Betim | Sprint 1 |
-| 5 | HU-05 | História | [Identificar meu apartamento](historias.md#hu-05-identificar-meu-apartamento). | Rafael | Sprint 1 |
-| 6 | HU-03 | História | [Consultar horários disponíveis](historias.md#hu-03-consultar-horários-disponíveis). | Lavínia | Sprint 1 |
-| 7 | HU-04 | História | [Consultar minhas reservas](historias.md#hu-04-consultar-minhas-reservas). | Lavínia | Sprint 1 |
-| 8 | HU-06 | História | [Receber confirmação por e-mail](historias.md#hu-06-receber-confirmação-por-e-mail). | Rafael | Sprint 1 |
-| 9 | HU-08 | História | [Bloquear horários para manutenção](historias.md#hu-08-bloquear-horários-para-manutenção). | Gabriela e Lucas Claro | Sprint 2 |
-| 10 | ITEM-DOC-01 | Documentação | Manter requisitos, histórias, contratos de API e guia de uso alinhados à implementação. | Equipe | Sprint 1 |
+| 1 | ITEM-ARQ-01 | Backend em camadas, persistência e índice único diário. | 5 SP | 1 | Implementado em branch; integração na main pendente. |
+| 2 | HU-05 | Identificar meu apartamento (RF-01). | 3 SP | 1 | Implementado e testado. |
+| 3 | HU-01 | Reservar a academia (RF-02). | 5 SP | 1 | Implementado e testado. |
+| 4 | HU-06 | Receber confirmação por e-mail (RF-04). | 3 SP | 1 | Arquivo local e SMTP configurável; sem envio externo real na verificação. |
+| 5 | HU-03 | Consultar horários disponíveis (RF-07). | 2 SP | 1 | Implementado e testado. |
+| 6 | HU-02 | Cancelar e remarcar (RF-03). | 3 SP | 1 | Implementado e testado. |
+| 7 | HU-07 | Consultar reservas por data (RF-05). | 2 SP | 1 | Implementado e testado. |
+| 8 | ITEM-DOC-01 | Manter spec, arquitetura, testes e guia de execução alinhados. | 2 SP | 1 | Atualização documental realizada; revisão da consolidação pendente. |
+| 9 | HU-04 | Consultar minhas reservas (RF-08). | 2 SP | 2 | Já implementado/testado na base; não contar como trabalho ainda não iniciado. |
+| 10 | HU-08 | Criar, consultar e editar/encerrar manutenção (RF-06/RF-09). | 5 SP | 2 | Criação/consulta implementadas; edição/encerramento pendentes. |
 
-## Dependências e critérios prioritários
+Total original: **25 SP na Sprint 1 e 7 SP na Sprint 2**. Esses valores não representam esforço restante nem incluem o histórico de alterações. As três histórias básicas de maior prioridade são **HU-05, HU-01 e HU-06**; o [plano de testes](../docs/plano-de-teste.md) está alinhado a elas e mantém as regressões de HU-02/HU-07.
 
-A ordem representa prioridade de valor, não dispensa pré-requisitos técnicos: HU-05 fornece a identificação necessária para HU-01 e HU-02, e HU-06 fornece suas notificações. A implementação dessas histórias é coordenada dentro da Sprint 1.
+## Acréscimos da mudança surpresa
 
-As três histórias de maior prioridade são HU-01, HU-07 e HU-02. Seus critérios selecionados estão no [plano de testes](../docs/plano-de-teste.md), que também define TDD para HU-01. Cada história possui uma única entrada nesta tabela e uma única definição no catálogo.
+Os SP abaixo são **estimativa técnica inicial de Lucas Betim para discussão**, elaborada nesta consolidação; não são capacidade medida nem decisão de sprint atribuída aos POs. Pontos são relativos, sem conversão automática em horas. Cada história possui uma única definição no catálogo.
+
+| Ordem de dependência | ID | Trabalho | Estimativa técnica | Dependência | Situação |
+| --- | --- | --- | --- | --- | --- |
+| 1 | ITEM-MIG-01 | Tabela/índices de eventos e migração para banco existente, sem perda ou auditoria retroativa fictícia. | 3 SP | ADR-002 e RF-10 | Pendente. |
+| 2 | HU-09 | Registro central e transacional em cadastros, reserva, cancelamento e manutenção (RF-10/RNF-05), incluindo autoria do bootstrap. | 5 SP | ITEM-MIG-01 e identidade existente | Pendente. |
+| 3 | HU-08 (incremento) | Concluir apenas edição/encerramento de manutenção e registrar seus eventos (RF-09). | 2 SP restantes, hipótese técnica | HU-09 e manutenção existente | Pendente; não somar novamente os 5 SP originais. |
+| 4 | HU-10 | Consulta autorizada, filtros, paginação e campos seguros (RF-11/RNF-06). | 3 SP | HU-09 | Pendente. |
+| 5 | ITEM-QUAL-01 | Automatizar casos do histórico e verificar migração, rollback, autorização, concorrência, p95 e regressão completa; registrar resultados. | 3 SP | RF-09/10/11 implementados | Pendente; executar junto às histórias, não só no fim. |
+
+**Esforço adicional proposto: 16 SP**, incluindo 2 SP restantes da edição de manutenção já prevista, sem reaplicar o total antigo à base já implementada. São 14 SP de novos itens e 2 SP da conclusão técnica da HU-08. Não somar 16 aos 7 SP antigos como se fossem demandas independentes.
+
+## Efeito no backlog e decisão de sprint
+
+- **Entra:** registro e consulta de eventos, migração e validação específica do histórico.
+- **Mantém:** regras de reserva, cancelamento/remarcação, consulta e notificações; edição de manutenção continua na HU-08, sem história duplicada.
+- **Fora do escopo:** frontend, pagamentos, controle físico, calendário externo, edição direta de reserva e exclusão física de registros de negócio.
+- **Situação de adiamento:** nenhuma funcionalidade foi retirada ou adiada nesta consolidação em nome dos POs. A proposta técnica ainda precisa de decisão registrada para a sprint.
+- **Fechamento por Rafa e POs:** confrontar os 16 SP propostos com disponibilidade real e prazo; registrar estimativa acordada, responsáveis, datas, o que entra/sai/é adiado e confirmação de prioridade por Gabriela. Se não couber na sprint, justificar, considerando o marco de integração na main em **03/12/2026 às 12h**.
+- **Uso de IA:** Codex; consumo por tarefa não medido e sem uso da cota do Copilot. Não há orçamento numérico de créditos acordado registrado; não inventar esse valor.
+
+O histórico ainda não está implementado. A presença de requisitos, estimativas e casos de teste não representa conclusão da feature.

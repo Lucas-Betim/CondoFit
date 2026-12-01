@@ -36,3 +36,14 @@ Antes de implementar a regra diária, o teste `test_apartamento_nao_pode_reserva
 - `python -m pytest -q` com `TEST_DATABASE_URL` definido: 44 aprovados, zero ignorados.
 
 O workflow de CI está configurado em `.github/workflows/testes.yml`; o resultado de uma execução remota deve ser consultado no GitHub Actions. Este registro descreve a execução local e não substitui revisão humana do PR.
+
+
+## Regressão após consolidação documental - 01/12/2026
+
+Após incorporar a main e conciliar os documentos na branch existente `feat/backend-base`, executei novamente a suíte completa: **44 testes aprovados, zero falhas, zero testes ignorados, em 21,32 s**. PostgreSQL 18 de teste isolado em 127.0.0.1:55439, banco `condofit_teste`, schemas temporários; sem uso do banco da aplicação ou envio de e-mail externo. `ruff check app tests` e `compileall -q app` passaram.
+
+Permanece o aviso de depreciação da dependência Starlette/TestClient sobre httpx; ele não causou falha. Nenhuma dependência foi alterada nesta consolidação.
+
+A conferência documental validou links e âncoras locais, TOML, referências a funções/testes existentes, os IDs das dez histórias, backlog e três prioridades, RF-01 a RF-11, RNF-01 a RNF-06, os 12 cenários TH e os 16 casos CT-HIS. As alternativas Python/Node.js/Java, o catálogo único e a regra de responsabilidade foram preservados. `git diff --check` passou.
+
+Os 16 casos do histórico continuam **não executados**: os 44 testes são regressão do backend básico. Não comprovam RF-09 (edição/encerramento), RF-10/RF-11 ou RNF-05/RNF-06 implementados. Os arquivos de aplicação, SQL e testes executáveis não foram alterados neste trabalho.

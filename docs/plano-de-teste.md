@@ -43,23 +43,22 @@ O cronograma será organizado conforme as sprints definidas no backlog do projet
 | Sprint 1 | Desenvolver a reserva utilizando TDD e executar testes unitários e de integração, incluindo concorrência. |
 | Sprint 1 | Executar testes de sistema e aceitação para reserva, consulta por data e cancelamento. |
 | Sprint 1 | Registrar os resultados, corrigir falhas e atualizar a documentação. |
-| Sprint 2 | Após o detalhamento arquitetural dos bloqueios de manutenção, elaborar e executar os testes correspondentes à HU-08. |
+| Sprint 2 | Verificar os incrementos da HU-08 (edição/encerramento) e HU-09/HU-10 (histórico); capacidade e datas dependem do fechamento do planejamento. |
 
 ## 7. Critérios de aceitação prioritários
 
-A tabela apresenta critérios selecionados das três histórias funcionais de maior prioridade no backlog.
+A tabela apresenta critérios das três histórias básicas de maior prioridade no backlog consolidado: HU-05, HU-01 e HU-06. A regra de reserva da HU-01 permanece o item escolhido para TDD.
 
 | História | Critério de aceitação | Tipo de teste | Automatizável? |
-|---|---|---|---|
-| HU-01 | Uma reserva válida deve ser criada com duração de uma hora e vinculada ao apartamento identificado. | Unitário/Integração | Sim |
-| HU-01 | Dez tentativas simultâneas para o mesmo apartamento e data devem resultar em exatamente uma reserva persistida. | Integração | Sim |
-| HU-01 | Uma reserva de outro apartamento no mesmo horário não deve impedir a criação da reserva. | Unitário/Integração | Sim |
-| HU-07 | Uma consulta por data válida deve apresentar as reservas daquele dia, com apartamento, horário e status. | Integração/Sistema | Sim |
-| HU-07 | A consulta deve apresentar somente reservas da data informada, sem incluir registros de outras datas. | Integração | Sim |
-| HU-07 | O tempo de resposta da consulta por data deve ser inferior a 2.000 ms no percentil 95 (p95). | Desempenho | Sim |
-| HU-02 | O cancelamento autorizado deve alterar o status para cancelada e manter o registro no histórico. | Unitário/Integração | Sim |
-| HU-02 | Após o cancelamento, o apartamento deve poder realizar uma nova reserva válida na mesma data. | Integração | Sim |
-| HU-02 | O morador não deve conseguir cancelar uma reserva pertencente a outro apartamento. | Unitário | Sim |
+| --- | --- | --- | --- |
+| HU-05 | Validar login, expiração e logout; usar o vínculo do morador sem aceitar apartamento arbitrário. | Unitário/Integração | Sim |
+| HU-05 | Impedir cadastro administrativo por morador e acesso a reservas de outro apartamento. | Integração | Sim |
+| HU-01 | Criar uma reserva de uma hora e recusar outra ativa do mesmo apartamento/dia. | Unitário/Integração | Sim |
+| HU-01 | Dez tentativas simultâneas geram uma reserva; apartamentos diferentes podem reservar o mesmo horário. | Integração | Sim |
+| HU-06 | Solicitar e-mail após commit, com dados da reserva; falha do provedor não desfaz negócio nem afirma sucesso de envio. | Unitário/Integração | Sim |
+| HU-06 | Substituir o Adapter em testes unitários sem envio externo real. | Unitário | Sim |
+
+HU-02 continua na regressão de cancelamento/remarcação e isolamento por apartamento; HU-07 continua na regressão de filtro por data e p95 inferior a 2.000 ms. Os testes existentes dessas histórias são preservados.
 
 ## Testes executáveis da base
 
@@ -77,3 +76,10 @@ A tabela apresenta critérios selecionados das três histórias funcionais de ma
 O primeiro teste da regra de uma reserva diária falhou antes da implementação porque a segunda reserva chegou à gravação. Após implementar a validação, ele passou. A proteção contra concorrência é verificada separadamente com PostgreSQL.
 
 A medição local não comprova desempenho sob qualquer carga e não inclui SMTP externo real. Os testes de integração exigem TEST_DATABASE_URL e usam schema exclusivo em banco de teste. O [guia de execução](executar-backend.md) explica os comandos e a distinção entre testes executados e testes ignorados por falta de configuração.
+
+
+## Histórico de alterações - HU-09/HU-10 e incremento da HU-08
+
+Os [16 casos CT-HIS](casos-de-testes-historico.md) cobrem RF-09/10/11, RNF-05/06 e os cenários TH-01 a TH-12. Incluem criação, edição de manutenção, exclusão lógica, consulta, isolamento entre apartamentos, campos seguros, recusas sem evento, rollback, concorrência, falha de e-mail, migração e medição p95.
+
+São casos documentados **não executados**. Os futuros `tests/test_historico.py` e `tests/test_historico_integracao.py` devem reaproveitar o banco isolado de `tests/conftest.py`; esses dois arquivos ainda não existem. O CI da base não comprova auditoria. Resultados devem distinguir teste aprovado, reprovado e não executado, com ambiente e referência do código.

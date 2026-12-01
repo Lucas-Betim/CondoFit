@@ -1,8 +1,8 @@
 # Histórias de usuário - CondoFit
 
-Atualização: **27/11/2026**.
+Atualização: **01/12/2026**.
 
-Consolidamos as histórias em um único documento, eliminando a sobreposição entre reserva e cancelamento e preservando as contribuições dos integrantes. Os identificadores HU-01 a HU-08 são usados no [backlog](backlog.md) e no [plano de testes](../docs/plano-de-teste.md). A revisão editorial contou com apoio de IA (Codex).
+Consolidamos as histórias em um único documento, eliminando a sobreposição entre reserva e cancelamento e preservando as contribuições dos integrantes. Os identificadores HU-01 a HU-10 são usados no [backlog](backlog.md) e no [plano de testes](../docs/plano-de-teste.md). A revisão editorial contou com apoio de IA (Codex).
 
 ## Autoria e rastreabilidade
 
@@ -15,9 +15,16 @@ Consolidamos as histórias em um único documento, eliminando a sobreposição e
 | HU-05 - Identificar meu apartamento | Rafael Schultz Drzevieski | RF-01 |
 | HU-06 - Receber confirmação por e-mail | Rafael Schultz Drzevieski | RF-04, RNF-ARQ-01 |
 | HU-07 - Consultar reservas por data | Gabriela Slonik da Silva e Lucas Claro de Melo Almeida | RF-05, RNF-01 |
-| HU-08 - Bloquear horários para manutenção | Gabriela Slonik da Silva e Lucas Claro de Melo Almeida | RF-06, RNF-02 |
+| HU-08 - Bloquear horários para manutenção | Gabriela Slonik da Silva e Lucas Claro de Melo Almeida | RF-06, RF-09, RF-10, RNF-02 |
 
-Os RF e RNF-01/RNF-02 estão na [especificação de requisitos](requisitos.md). Os RNF-ARQ estão nos [requisitos de arquitetura](requisitos-arquitetura.md). As regras RN-ARQ e as responsabilidades das camadas estão no [documento de arquitetura](../docs/arquitetura.md) e no [ADR-001](../docs/adr/ADR-001-arquitetura.md).
+Os RF e RNF estão na [especificação de requisitos](requisitos.md). Os RNF-ARQ estão nos [requisitos de arquitetura](requisitos-arquitetura.md). As regras RN-ARQ e as responsabilidades das camadas estão no [documento de arquitetura](../docs/arquitetura.md) e no [ADR-001](../docs/adr/ADR-001-arquitetura.md).
+
+As HU-09/HU-10 foram acrescentadas em 01/12 por Lucas Betim, com apoio do Codex e a partir da mudança solicitada pelo professor. Isso não atribui sua autoria original a colegas nem altera as contribuições preservadas acima.
+
+| Acréscimo | Requisitos relacionados |
+| --- | --- |
+| HU-09 - Registrar alterações | RF-10, RNF-05 |
+| HU-10 - Consultar alterações | RF-11, RNF-06 |
 
 ## HU-01: Reservar a academia
 
@@ -157,4 +164,32 @@ Como administrador do condomínio, quero bloquear horários ou datas da academia
 3. Informar reservas ativas existentes no período sem cancelá-las automaticamente.
 4. Permitir consultar os bloqueios e seus dados, mantendo o histórico sem exclusão física.
 
-**Referências:** RF-06 e RNF-02. Funcionalidade prevista para a Sprint 2; o detalhamento de serviço e persistência dos bloqueios integra a preparação dessa implementação, mantendo a arquitetura em camadas do ADR-001.
+5. Permitir ao administrador editar o motivo, reduzir o término ou encerrar logicamente bloqueio ainda ativo, conforme RF-09, preservando os dados e gerando o evento do RF-10.
+6. Recusar edição por morador, bloqueio inexistente ou encerrado, motivo vazio, intervalo inválido ou ampliação do período; liberar somente os horários descobertos e preservar a consistência em concorrência.
+
+**Referências:** RF-06, RF-09, RF-10 e RNF-02. Criação/consulta já estão no backend; edição/encerramento e auditoria permanecem pendentes, conforme backlog.
+
+
+## HU-09: Registrar alterações
+
+Como administrador, quero que as criações, edições e exclusões lógicas dos registros de negócio guardem quem, quando e o que mudou para rastrear as operações do sistema.
+
+**Fluxo principal:** a operação validada altera o registro e insere o evento na mesma transação; somente após o commit há confirmação e eventual e-mail.
+
+**Fluxos alternativos:** falha no evento reverte a operação; recusas, repetição sem alteração e consultas não geram evento. Segredos não entram no histórico. O bootstrap local segue a autoria explícita do RF-10.
+
+**Critérios de aceitação:** cumprir RF-10.1 a RF-10.8 e RNF-05; criação tem anterior vazio, edição conserva antes/depois e exclusão lógica conserva transição e registro. Provar atomicidade e evento único também em concorrência.
+
+**Referências:** RF-10, RNF-05 e ADR-002. Implementação pendente.
+
+## HU-10: Consultar alterações
+
+Como usuário identificado, quero consultar as alterações dos registros que posso acessar para acompanhar seu histórico sem ver dados de outros apartamentos.
+
+**Fluxo principal:** informar filtros e página; o sistema aplica autorização, consulta eventos e apresenta autor, instante, ação e estados permitidos em ordem estável.
+
+**Fluxos alternativos:** recusar sessão ausente, acesso fora do escopo e filtros inválidos; retornar lista vazia quando não houver eventos; nenhuma consulta gera evento.
+
+**Critérios de aceitação:** cumprir RF-11.1 a RF-11.6 e RNF-06, com isolamento por apartamento em todas as páginas, acesso administrativo e exclusão dos campos sensíveis.
+
+**Referências:** RF-11, RNF-06 e ADR-002. Implementação pendente.

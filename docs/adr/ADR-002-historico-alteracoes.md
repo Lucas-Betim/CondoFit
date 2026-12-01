@@ -6,7 +6,7 @@ Data: **28/11/2026**. Autor: Lucas Betim Nobre de Oliveira - Arquiteto técnico.
 
 A mudança surpresa exige registrar quem, quando e o que mudou em cada criação, edição e exclusão, permitindo consulta posterior. A base do CondoFit define reservas, cancelamento como exclusão lógica, identificação por apartamento e bloqueios de manutenção; possuía somente documentação em 28/11. Na atualização de 30/11/2026, a base funcional existe em `feat/backend-base`, commit `c2f794b`, com esquema SQL e testes executáveis. O histórico de alterações ainda será implementado.
 
-O [ADR-001](ADR-001-arquitetura.md) adota monólito Python/FastAPI/PostgreSQL em camadas. A [análise de impacto](../mudanca-historico.md) relaciona os nove requisitos afetados da base aos módulos e testes reais. O RF-09 publicado pelos POs no PR #10 define edição de motivo e término de manutenção; reservas são remarcadas por cancelamento e nova criação. A spec ainda precisa definir o contrato próprio de registro e consulta de eventos, as permissões e as metas da consulta.
+O [ADR-001](ADR-001-arquitetura.md) adota monólito Python/FastAPI/PostgreSQL em camadas. A [análise de impacto](../mudanca-historico.md) relaciona os nove requisitos afetados da base aos módulos e testes reais. O RF-09 publicado pelos POs no PR #10 define edição de motivo e término de manutenção; reservas são remarcadas por cancelamento e nova criação. A consolidação de 01/12 formaliza registro e consulta nos RF-10/RF-11 e as garantias mensuráveis nos RNF-05/RNF-06; esses requisitos ainda precisam ser implementados e verificados.
 
 O requisito que mais pesa nesta decisão é **RNF-02 - integridade histórica**: o histórico deve ser preservado e não pode depender de formatos diferentes ou de uma gravação desacoplada que falhe depois da operação. **RNF-ARQ-01** também orienta a separação para testes; **RNF-ARQ-02** continua exigindo consistência do limite diário em concorrência.
 
@@ -38,11 +38,11 @@ O serviço coordena a autorização e o caso de uso; a camada de dados controla 
 
 O histórico não será apagado nem editado por endpoints da aplicação. Não haverá evento recursivo para a própria inserção no histórico. Operações rejeitadas e consultas não produzem eventos de mutação; logs operacionais de erro são distintos desse registro.
 
-Não introduzimos exclusão física de reservas ou bloqueios, pois RNF-02 a proíbe. A edição concreta é a alteração administrativa de motivo ou término de bloqueio definida no RF-09 dos POs. A implementação deve manter o bloqueio por data já usado em `app/dados.py`, validar o intervalo e preservar a proteção contra sobreposição e reservas incompatíveis. O encerramento deve preservar o registro; a forma de representar seu estado deve ser alinhada ao contrato da spec. Não haverá edição direta de data ou horário de reserva. Cancelar e criar outra reserva produz dois eventos referentes a dois registros, sem fingir uma edição do registro original.
+Não introduzimos exclusão física de reservas ou bloqueios, pois RNF-02 a proíbe. A edição concreta é a alteração administrativa de motivo ou término de bloqueio definida no RF-09 dos POs. A implementação deve manter o bloqueio por data já usado em `app/dados.py`, validar o intervalo e preservar a proteção contra sobreposição e reservas incompatíveis. O encerramento deve preservar o registro; o estado `encerrado` deve seguir RF-09; reduzir o término não amplia o intervalo original. Não haverá edição direta de data ou horário de reserva. Cancelar e criar outra reserva produz dois eventos referentes a dois registros, sem fingir uma edição do registro original.
 
 ### Consulta
 
-A API de histórico utiliza rotas e serviços para validar identidade, filtros e autorização e chama a consulta da camada de dados. O morador consulta somente eventos do seu apartamento; o escopo administrativo é definido na spec. A ordenação usa instante e identificador do evento. A seleção e a limitação de resultados devem evitar retorno irrestrito; o contrato e as metas mensuráveis da consulta pertencem à spec atualizada.
+A API de histórico utiliza rotas e serviços para validar identidade, filtros e autorização e chama a consulta da camada de dados. O morador consulta somente eventos de reservas do seu apartamento; o administrador consulta eventos de todos os registros de negócio, conforme RF-11. A ordenação usa instante e identificador do evento. RF-11 define filtros e páginas de 20 com máximo de 100; RNF-06 define a carga e a meta mensurável da consulta. Esses critérios ainda não foram executados.
 
 ## Status
 
@@ -65,3 +65,5 @@ A API de histórico utiliza rotas e serviços para validar identidade, filtros e
 - [Requisitos funcionais e não funcionais](../../specs/requisitos.md) e [RNF de arquitetura](../../specs/requisitos-arquitetura.md).
 - [PostgreSQL - transações](https://www.postgresql.org/docs/current/tutorial-transactions.html): operações agrupadas em uma transação são confirmadas ou revertidas em conjunto; a aplicação precisa incluir a mutação e o evento nesse mesmo bloco.
 - Exercício B02E05: análise de impacto, spec, ADR, estimativa e decisão sobre a sprint.
+
+Atualização documental em 01/12/2026: RF-10 cobre também cadastros e bootstrap, excluindo segredos e dados pessoais desnecessários; RF-11 limita moradores aos eventos de suas reservas. O componente central usa uma lista explícita dos campos permitidos por entidade. Não serializar indiscriminadamente a linha do banco, mesmo que o retorno atual não contenha senha. A decisão central × espalhado e o custo transacional permanecem aceitos.

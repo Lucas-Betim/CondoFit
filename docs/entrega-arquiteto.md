@@ -41,4 +41,4 @@ Revisei a redação, os links internos, os identificadores, a consistência das 
 
 Concluí a [análise de impacto](mudanca-historico.md) com arquivos e testes reais, atualizei a [arquitetura](arquitetura.md) e registrei o [ADR-002 aceito](adr/ADR-002-historico-alteracoes.md), com a aprovação da equipe informada nesta data. A implementação básica está documentada no [guia do backend](executar-backend.md) e seus resultados no [registro de testes](resultados-teste.md).
 
-A spec e a estimativa do histórico ainda precisam do complemento dos POs; a feature não está implementada. O [parecer do PR #10](revisao-pr-10.md) registra os pontos encontrados, sem aprovar conteúdo com regressões ou simular revisão humana anterior.
+Em 01/12, consolidei a spec e os casos do histórico e registrei a proposta técnica de esforço no backlog; capacidade e prioridade final da sprint ainda precisam do fechamento da equipe. A feature não está implementada. O [parecer do PR #10](revisao-pr-10.md) registra os pontos encontrados, sem aprovar conteúdo com regressões ou simular revisão humana anterior.

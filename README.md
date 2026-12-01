@@ -24,7 +24,7 @@ A implementação básica está disponível nesta branch. Veja o [passo a passo 
 
 ### Justificativa dos papéis
 
-- **Product Owner:** Gabriela convive com as consequências do problema, então é a mais capaz de definir o que o projeto precisa entregar e em que ordem. Lucas Claro contribui nessa função, apoiando a definição e a priorização dos requisitos; a decisão final de ordem do backlog fica com a Gabriela.
+- **Product Owner:** Gabriela convive com as consequências do problema e confirma a ordem final do backlog. Lucas Claro contribui na definição, organização e priorização dos requisitos.
 - **Scrum Master:** Facilita o processo do grupo e remove obstáculos, mantendo as entregas e o índice organizados.
 - **Arquiteto técnico:** Lucas Betim é o membro mais familiarizado com agentes de IA e banco de dados e tem assinatura Plus do Codex, o que o torna a melhor escolha para as decisões técnicas críticas.
 - **Qualidade e testes:** Cuida de que os critérios de aceitação sejam verificáveis e de que os testes validem as regras de reserva e cancelamento.
@@ -64,6 +64,7 @@ Uma funcionalidade será considerada pronta quando atender a todos os seguintes 
 5. A implementação respeita a arquitetura e os padrões definidos no ADR.
 6. A documentação, as especificações e os testes relacionados à funcionalidade foram atualizados, quando necessário.
 7. O uso de ferramentas de IA durante o desenvolvimento foi registrado no documento de registro de uso de IA e, quando aplicável, na descrição do Pull Request.
+
 ## Mudança surpresa - histórico de alterações
 
 - [Análise de impacto com arquivos e testes reais](docs/mudanca-historico.md).
@@ -71,3 +72,5 @@ Uma funcionalidade será considerada pronta quando atender a todos os seguintes 
 - [Parecer técnico sobre o PR #10](docs/revisao-pr-10.md).
 
 A decisão arquitetural está aceita. O registro e a consulta de eventos ainda não estão implementados; os testes do backend básico não comprovam essa feature.
+
+A consolidação documental de 01/12 preserva as contribuições de produto e qualidade: [RF-10/RF-11 e RNF-05/06](specs/requisitos.md), [catálogo único](specs/historias.md), [backlog com proposta técnica de esforço](specs/backlog.md) e [casos de teste do histórico](docs/casos-de-testes-historico.md). O fechamento da sprint e a implementação/testes do histórico permanecem pendentes.
