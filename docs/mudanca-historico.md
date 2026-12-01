@@ -112,11 +112,11 @@ São cinco requisitos novos sem verificação executável da mudança. Essa cont
 
 O [backlog consolidado](../specs/backlog.md) mantém a estimativa básica dos POs: 25 SP na Sprint 1 e 7 SP na Sprint 2. Separa o que já existe do esforço restante, evitando contar novamente a base implementada.
 
-A estimativa técnica inicial do complemento é **16 SP**: migração/índices 3, registro transacional 5, conclusão da edição/encerramento de manutenção 2, consulta autorizada 3 e validação/regressão 3. Os 2 SP de manutenção correspondem ao trabalho restante de uma história já estimada; não são somados novamente aos 5 SP originais. Os 14 SP dos novos itens e os 2 SP restantes são uma proposta técnica, não capacidade ou prioridade aprovada pelos POs.
+A estimativa técnica inicial do complemento é **16 SP**: migração/índices 3, registro transacional 5, conclusão da edição/encerramento de manutenção 2, consulta autorizada 3 e validação/regressão 3. Os 2 SP de manutenção correspondem ao trabalho restante de uma história já estimada; não são somados novamente aos 5 SP originais. Os 14 SP dos novos itens e os 2 SP restantes totalizam 16 SP. Em 01/12/2026, confirmei nesta conversa que a equipe aceitou essa estimativa e considerou a mudança viável na sprint atual. Aprovei também a divisão de tarefas e os prazos registrados no backlog; essa confirmação não é uma aprovação formal de PR em nome dos demais integrantes.
 
-Entram migração, registro e consulta de eventos e validação específica. As funcionalidades básicas são mantidas; frontend, pagamentos, controle físico, calendário externo e edição direta de reserva permanecem fora do escopo. Nenhum adiamento foi decidido em nome dos POs.
+Entram migração, registro e consulta de eventos e validação específica. As funcionalidades básicas são mantidas; frontend, pagamentos, controle físico, calendário externo e edição direta de reserva permanecem fora do escopo. A decisão confirmada inclui a mudança na sprint atual, sem retirar ou adiar outra funcionalidade aprovada; os itens fora do escopo permanecem fora.
 
-Rafael consolida com a equipe a estimativa acordada, disponibilidade real, responsáveis e datas; Gabriela confirma prioridade e o que entra/sai/é adiado. O marco do enunciado é implementação na `main` até **03/12/2026 às 12h**. O histórico permanece sem implementação e o backend aguarda revisão/integração; a decisão de sprint deve considerar esse estado real.
+Os [responsáveis e prazos acordados](../specs/backlog.md#responsáveis-e-prazos-acordados-em-01122026) são: Lucas Betim implementa até o fim da tarde de 02/12; Gabriela confere regras/prioridade pela manhã e valida após implementação; Lucas Claro confere documentos e fluxos em 02/12; Lavínia prepara os testes durante o desenvolvimento e conclui a verificação até 03/12 às 9h; Rafael acompanha pendências e revisões e fecha a entrega até 03/12 às 11h. O marco do enunciado é implementação na `main` até **03/12/2026 às 12h**. O histórico permanece sem implementação e o backend aguarda revisão/integração; o plano aceito não equivale a implementação, testes ou revisão já concluídos.
 
 Uso de IA: Codex, sem consumo por tarefa mensurado e sem cota do Copilot. Não foi atribuído um orçamento numérico fictício. Se o grupo usar limite de créditos/tempo, Rafael deve registrar o limite efetivamente combinado e sua fonte.
 
@@ -127,7 +127,7 @@ Uso de IA: Codex, sem consumo por tarefa mensurado e sem cota do Copilot. Não f
 | Solicitação e classificação (A1) | Concluídas. |
 | Impacto e rastreabilidade (A2) | Atualizados com funções, esquema e testes reais; lacunas específicas do histórico explicitadas. |
 | Arquitetura e ADR (A4) | Decisão aceita, contrato transacional, custos e edição de manutenção detalhados. |
-| A3 e proposta técnica de A5 | Spec/casos/backlog corrigidos; estimativa técnica de 16 SP explícita. Capacidade, datas e prioridade final da sprint ainda dependem do fechamento de Rafael e POs. |
+| A3 e A5 | Spec/casos/backlog corrigidos; 16 SP e inclusão na sprint confirmados por Lucas Betim em 01/12, com responsáveis e prazos registrados. A execução e o acompanhamento permanecem em andamento. |
 | Implementação da feature | Pendente: esta contribuição não implementa o histórico nem declara TH aprovado. |
 
 O registro do apoio de IA está em [registro-ia.md](registro-ia.md). A branch reúne o backend já existente e esta atualização técnica, preservando as correções do professor na entrega anterior.

@@ -73,4 +73,4 @@ Uma funcionalidade será considerada pronta quando atender a todos os seguintes 
 
 A decisão arquitetural está aceita. O registro e a consulta de eventos ainda não estão implementados; os testes do backend básico não comprovam essa feature.
 
-A consolidação documental de 01/12 preserva as contribuições de produto e qualidade: [RF-10/RF-11 e RNF-05/06](specs/requisitos.md), [catálogo único](specs/historias.md), [backlog com proposta técnica de esforço](specs/backlog.md) e [casos de teste do histórico](docs/casos-de-testes-historico.md). O fechamento da sprint e a implementação/testes do histórico permanecem pendentes.
+A consolidação documental de 01/12 preserva as contribuições de produto e qualidade: [RF-10/RF-11 e RNF-05/06](specs/requisitos.md), [catálogo único](specs/historias.md), [backlog com proposta técnica de esforço](specs/backlog.md) e [casos de teste do histórico](docs/casos-de-testes-historico.md). O plano de 16 SP, responsáveis e prazos está registrado no backlog conforme confirmação de Lucas Betim em 01/12. A implementação, os testes e a revisão do histórico permanecem pendentes.

@@ -43,7 +43,7 @@ O cronograma será organizado conforme as sprints definidas no backlog do projet
 | Sprint 1 | Desenvolver a reserva utilizando TDD e executar testes unitários e de integração, incluindo concorrência. |
 | Sprint 1 | Executar testes de sistema e aceitação para reserva, consulta por data e cancelamento. |
 | Sprint 1 | Registrar os resultados, corrigir falhas e atualizar a documentação. |
-| Sprint 2 | Verificar os incrementos da HU-08 (edição/encerramento) e HU-09/HU-10 (histórico); capacidade e datas dependem do fechamento do planejamento. |
+| Sprint 2 | Verificar os incrementos da HU-08 (edição/encerramento) e HU-09/HU-10 (histórico); seguir o plano aceito em 01/12: preparação com desenvolvimento em 02/12 e verificação final até 03/12 às 9h, conforme backlog. |
 
 ## 7. Critérios de aceitação prioritários
 
