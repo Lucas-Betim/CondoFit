@@ -1,0 +1,47 @@
+# Resumo do Plano de Testes — CondoFit
+
+## Objetivo
+
+Verificar se as funcionalidades do CondoFit atendem aos critérios de aceitação e aos requisitos funcionais e não funcionais, garantindo a integridade das reservas, a segurança dos dados e o funcionamento do histórico de alterações.
+
+## Escopo
+
+Foram contemplados:
+- Reserva, cancelamento e consulta por data.
+- Identificação e autorização de moradores e administradores.
+- Limite de uma reserva ativa por apartamento e data.
+- Concorrência entre solicitações.
+- Edição e encerramento de manutenção.
+- Registro, consulta e integridade do histórico de alterações.
+- Envio de e-mail por Adapter e tratamento de falhas.
+- Isolamento de dados e desempenho das consultas.
+
+## Estratégia e níveis de teste
+
+- **Unitários:** verificam regras de negócio isoladamente, com substituição de dependências externas.
+- **Integração:** verificam operações com PostgreSQL de teste, incluindo transações, restrições e concorrência.
+- **Sistema e aceitação:** verificam os fluxos da aplicação e os critérios das histórias priorizadas.
+- **Regressão:** verifica se novas alterações preservam o funcionamento das funcionalidades anteriores.
+
+## TDD
+
+O TDD foi aplicado à regra de uma reserva ativa por apartamento na mesma data (HU-01) e à consulta inicial do histórico (RF-11/HU-10). Em ambos os registros, o teste falhou antes da implementação e passou após a correção.
+
+## Resultados registrados
+
+- **44 testes aprovados:** regressão da base funcional.
+- **94 testes aprovados:** execução posterior, incluindo histórico e manutenção.
+- Nenhuma falha ou teste ignorado na execução de 94 testes documentada.
+- Ruff e compilação aprovados nas verificações registradas.
+- Medições locais de latência registradas nos relatórios técnicos.
+
+Os resultados são provenientes das execuções locais documentadas. A confirmação da execução remota deve ser consultada no GitHub Actions, no commit correspondente à versão integrada.
+
+## Evidências
+
+- `docs/plano-de-teste.md` — plano completo.
+- `docs/resultados-teste.md` — resultados da base funcional.
+- `docs/resultados-historico.md` — resultados do histórico e manutenção.
+- `docs/casos-de-testes-historico.md` — detalhamento dos casos CT-HIS.
+- `tests/` — testes automatizados.
+- `.github/workflows/testes.yml` — execução automatizada no GitHub Actions.
