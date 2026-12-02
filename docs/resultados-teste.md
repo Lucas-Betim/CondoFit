@@ -51,3 +51,18 @@ Os 16 casos do histórico continuam **não executados**: os 44 testes são regre
 ## Atualização técnica de 02/12/2026
 
 O histórico e a manutenção auditada foram implementados. A nova execução tem 94 testes aprovados, sem ignorados; os resultados anteriores de 44 testes permanecem como registro histórico. Consulte [resultados-historico.md](resultados-historico.md) para casos CT-HIS, TDD, desempenho, rollback e refatoração. A conferência final independente da qualidade continua pendente.
+
+## Correções de RF-04 e RF-05 - 02/12/2026
+
+Corrigi a identificação do apartamento nos e-mails de criação/cancelamento e na consulta administrativa por data. As mensagens agora apresentam bloco e número. A resposta de `GET /reservas` acrescenta `bloco` e `numero`, preservando o identificador e os demais campos existentes. Elaborei a correção e os testes com apoio do Codex.
+
+**Resultado local:** 97 testes aprovados, zero falhas e zero ignorados, em 73,72 s. Ambiente: Python 3.12, PostgreSQL 18 local exclusivo de teste em 127.0.0.1:55439, schemas temporários e e-mails em arquivos temporários ou SMTP simulado. Não usei o Neon da demonstração nem enviei e-mails reais. Ruff e compilação Python também passaram. Permanece o aviso de depreciação de Starlette/TestClient, sem falha da suíte.
+
+| Critério | Evidência | Resultado |
+| --- | --- | --- |
+| RF-04: bloco/número, data, início, término e situação na criação e no cancelamento | `test_rf04_email_identifica_bloco_numero_na_criacao_e_cancelamento`, em [test_integracao.py](../tests/test_integracao.py), com A/101 e B/101 | Aprovado para os dois apartamentos e as duas operações. |
+| RF-04: transporte SMTP com conteúdo completo, remetente, destinatário e TLS | `test_smtp_usa_tls_e_enviador_configurado`, em [test_email_adapter.py](../tests/test_email_adapter.py), parametrizado para ativa/cancelada | Aprovado com SMTP simulado; não comprova entrega externa. |
+| RF-05: consulta administrativa distingue apartamentos de mesmo número em blocos diferentes e conserva ativa/cancelada | `test_consulta_admin_filtra_data_sem_alterar_registros`, em [test_integracao.py](../tests/test_integracao.py) | Aprovado; morador recebe 403 e outra data sem reservas retorna lista vazia. |
+| Regressão: histórico, rollback, concorrência e falha de notificação | Suíte completa em `tests/` | 97 aprovados. |
+
+O envio real depende da configuração de um provedor SMTP. Esta correção não configura provedor, não modifica a publicação na Vercel e não representa aceite ou revisão humana independente. Os relatórios anteriores permanecem como evidência das versões que foram verificadas.

@@ -85,6 +85,11 @@ class ReservaResposta(Modelo):
     notificacao: Literal['enviado', 'registrado_em_arquivo', 'falha'] | None = None
 
 
+class ReservaAdministrativaResposta(ReservaResposta):
+    bloco: str
+    numero: str
+
+
 class Cancelamento(Modelo):
     confirmar: Literal[True]
 

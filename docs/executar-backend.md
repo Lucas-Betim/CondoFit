@@ -79,6 +79,8 @@ Cada apartamento pode manter uma reserva ativa por dia, inclusive quando há vá
 
 Por padrão `EMAIL_MODO=arquivo`: o Adapter cria arquivos `.eml` no diretório local `emails/`, que não é enviado ao Git. Essa opção é para desenvolvimento; a resposta informa `registrado_em_arquivo` e não afirma que uma mensagem foi entregue pela internet.
 
+A confirmação de criação ou cancelamento identifica o apartamento por bloco e número, além da data, início, término e situação. O serviço consulta o apartamento vinculado ao morador antes da gravação e chama o Adapter somente depois da confirmação da operação no banco.
+
 Para envio real, configure `EMAIL_MODO=smtp`, `EMAIL_REMETENTE`, `SMTP_HOST`, `SMTP_PORT`, `SMTP_USUARIO`, `SMTP_SENHA` e `SMTP_TLS`. O modo SMTP utiliza STARTTLS quando habilitado; o exemplo está preparado para a porta 587. Nenhum envio externo real foi realizado na verificação desta implementação.
 
 Se o envio falhar, a operação já confirmada no banco permanece válida e a resposta traz `notificacao: "falha"`. O código registra a ocorrência pelo ID da reserva, sem senha ou conteúdo do e-mail. Não há fila persistente ou reenvio automático nesta base.
@@ -105,6 +107,8 @@ O fuso padrão é `America/Sao_Paulo`. Abertura às 6h e fechamento às 22h são
 | `GET /historico` | Usuário identificado | Consultar eventos autorizados com filtros e paginação. |
 
 Datas inválidas e campos não aceitos retornam 422. Operações não autorizadas retornam 401/403; itens inexistentes retornam 404; limite diário e conflitos retornam 409. Consultas sem registros retornam lista vazia.
+
+A consulta administrativa `GET /reservas?data=AAAA-MM-DD` inclui os campos `bloco` e `numero`, além de `apartamento_id`, horários e situação. Assim, apartamentos de mesmo número em blocos diferentes ficam identificados na resposta. A consulta continua restrita ao administrador, filtrada pela data e somente de leitura; reservas canceladas permanecem na listagem.
 
 ## 7. Verificar a implementação
 

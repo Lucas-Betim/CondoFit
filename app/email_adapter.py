@@ -9,13 +9,14 @@ from app import config
 logger = logging.getLogger(__name__)
 
 
-def enviar_confirmacao(reserva, usuario):
+def enviar_confirmacao(reserva, usuario, apartamento):
     mensagem = EmailMessage()
     mensagem['From'] = config.EMAIL_REMETENTE
     mensagem['To'] = usuario['email']
     mensagem['Subject'] = f"CondoFit - Reserva {reserva['situacao']}"
     mensagem.set_content(
-        f"Reserva: {reserva['id']}\nApartamento: {reserva['apartamento_id']}\n"
+        f"Reserva: {reserva['id']}\n"
+        f"Apartamento: Bloco {apartamento['bloco']}, número {apartamento['numero']}\n"
         f"Data: {reserva['data']}\nHorário: {reserva['hora_inicio']} às {reserva['hora_fim']}\n"
         f"Situação: {reserva['situacao']}\n"
     )
@@ -34,9 +35,9 @@ def enviar_confirmacao(reserva, usuario):
     return 'enviado'
 
 
-def notificar(reserva, usuario):
+def notificar(reserva, usuario, apartamento):
     try:
-        return enviar_confirmacao(reserva, usuario)
+        return enviar_confirmacao(reserva, usuario, apartamento)
     except (OSError, smtplib.SMTPException, ValueError):
         logger.warning('Falha na notificação da reserva %s', reserva['id'])
         return 'falha'
