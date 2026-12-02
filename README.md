@@ -4,7 +4,12 @@ Projeto final de Engenharia de Software.
 
 ## Executar o backend
 
-A implementação básica está disponível nesta branch. Veja o [passo a passo de instalação, banco, administrador e uso da API](docs/executar-backend.md). O histórico e a edição/encerramento de manutenção estão implementados e testados nesta branch; aguardam revisão e integração na main.
+A implementação básica está disponível nesta branch. Veja o [passo a passo de instalação, banco, administrador e uso da API](docs/executar-backend.md). A implementação do backend está disponível na branch main.
+O histórico de alterações e a edição/encerramento de
+manutenção foram integrados pelo PR #12 em 02/12/2026.
+
+Consulte o passo a passo de instalação, configuração
+do banco de dados, administrador e utilização da API.
 
 ## Documentação
 
