@@ -15,7 +15,19 @@ Este registro foi elaborado após as integrações na branch `entrega-parcial-01
 | Equipe, índice e convenção de versionamento | [PR #8](https://github.com/Lucas-Betim/CondoFit/pull/8) | Lucas Claro de Melo Almeida |
 | Requisitos, mini-spec, histórias e backlog | [PR #9](https://github.com/Lucas-Betim/CondoFit/pull/9) | Lavínia Borges da Silva |
 
-As referências identificam as contribuições revisadas e seus PRs de integração; não atribuem a revisão a pessoas ou datas específicas.
+As referências identificam as contribuições e os revisores informados pela equipe. As datas individuais dessas revisões não foram registradas; a data deste documento não deve ser usada como data retroativa de aprovação dos PRs.
+
+## Revisões recentes informadas por Lucas Betim - 02/12/2026
+
+Eu, Lucas Betim, confirmei nesta conversa que revisei os últimos PRs discutidos para a entrega final. Registro essa confirmação em 02/12/2026, sem criar aprovações retroativas no GitHub nem atribuir comentários que não foram publicados.
+
+| Referência | Escopo da alteração | Natureza do registro |
+| --- | --- | --- |
+| [PR #13](https://github.com/Lucas-Betim/CondoFit/pull/13), aberto por Lavínia | Plano resumido/detalhado, registro de qualidade e conciliação dos documentos com a `main` | Revisão informada por Lucas Betim. A correção documental contou também com sua participação e apoio do Codex; isso fica explícito. |
+| [PR #16](https://github.com/Lucas-Betim/CondoFit/pull/16), aberto por Gabriela | Relatório de testes da API e limites do aceite | Revisão informada por Lucas Betim, integrante diferente da autora do PR. |
+| [PR #17](https://github.com/Lucas-Betim/CondoFit/pull/17), aberto por Lucas Betim | Bloco/número no e-mail e na consulta administrativa; testes relacionados | Conferência do próprio autor. Não equivale à revisão independente de outro integrante exigida pela convenção. |
+
+Esse registro documenta o relato humano recebido agora. A análise e os testes executados pelo Codex são evidências técnicas separadas e não são aprovações humanas. O PR #17 ainda precisa de conferência registrada por outro integrante para completar essa evidência; não é necessário fingir que ela ocorreu antes do merge.
 
 ## Responsabilidade
 

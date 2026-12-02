@@ -2,11 +2,11 @@
 
 Verificação de produto e qualidade realizada em 2 de dezembro de 2026.
 
-## Parecer para o aceite
+## Parecer da verificação inicial na API publicada
 
 A API permitiu reservar, cancelar e remarcar no mesmo dia. A consulta de reservas preservou as duas marcações canceladas, e o histórico identificou quem fez cada alteração. As 20 verificações do roteiro com perfil de morador passaram. [API de demonstração](https://condofit-six.vercel.app/docs)
 
-O aceite integral ainda depende de três pontos. A API informou falha na notificação por e-mail. A listagem administrativa documentada omite bloco e número do apartamento. Para manutenção, o ciclo de criação, edição e encerramento passou no CI e aguarda conferência com administrador na versão publicada.
+Na versão pública daquela verificação, a API informou falha na notificação por e-mail e a listagem administrativa documentada omitia bloco e número do apartamento. O ciclo administrativo de manutenção havia passado no CI, sem conferência nessa versão publicada. Esses resultados permanecem como registro da verificação inicial; o complemento abaixo trata a versão atual da `main` em ambiente local isolado.
 
 ## Evidências e limites
 
@@ -47,3 +47,31 @@ A conta de demonstração fornecida é de morador. Para verificar os critérios 
 | **CT-HIS-15/16** | A migração preserva o acervo anterior sem criar autoria retroativa. O teste do histórico mede 100 consultas sobre 10.000 eventos e verifica p95 inferior a 2.000 ms. |
 
 Testes executáveis. [Integração da base](https://github.com/Lucas-Betim/CondoFit/blob/aa26b36f297927d6296230e8cc9a421b39455288/tests/test_integracao.py) e [integração do histórico](https://github.com/Lucas-Betim/CondoFit/blob/aa26b36f297927d6296230e8cc9a421b39455288/tests/test_historico_integracao.py).
+
+## Fechamento da conferência de produto - 02/12/2026
+
+Eu, Lucas Betim, solicitei a conclusão das verificações de produto e da consistência documental, com apoio do Codex. Preservei a autoria da verificação inicial de Gabriela e o trabalho de requisitos/backlog de Gabriela e Lucas Claro. Esta atualização registra a validação técnica complementar solicitada por mim; não atribui aos dois uma nova execução ou aprovação que não registraram.
+
+**Versão conferida:** [main 590320e](https://github.com/Lucas-Betim/CondoFit/commit/590320e422098948a9c56f454ed70e2e56016f04), que inclui RF-04/RF-05 do PR #17 e a documentação de qualidade do PR #13. O [CI dessa referência](https://github.com/Lucas-Betim/CondoFit/actions/runs/46979409764) passou, com a suíte de 97 testes, Ruff e compilação. Não confundir essa referência com o commit publicado na Vercel.
+
+### Verificação complementar executada
+
+Executei 25 chamadas HTTP a um Uvicorn real em loopback, com Python 3.12, PostgreSQL 18 exclusivo de teste e schema temporário. Usei um administrador e moradores fictícios de A/101 e B/101. Ao concluir, encerrei o servidor e removi o schema; não alterei o Neon nem a API pública. O transporte de e-mail permaneceu em arquivo local, sem entrega externa.
+
+| Critério | Resultado observado |
+| --- | --- |
+| RF-02/03: reserva compartilhada, cancelamento e remarcação | A/101 e B/101 reservaram 10h no mesmo dia. A unidade A cancelou e remarcou 12h. As três reservas terminaram canceladas e preservadas. |
+| RF-04: identificação na confirmação | Seis arquivos de e-mail, referentes a três criações e três cancelamentos, identificaram corretamente bloco/número, data e situação. A confirmação ativa/cancelada foi verificada para as duas unidades. |
+| RF-05: agenda administrativa | `GET /reservas` retornou bloco e número para A/101 e B/101 e manteve as três reservas canceladas identificadas. |
+| RF-06/09: manutenção administrativa | O administrador criou bloqueio 10h–12h, reduziu para 11h e alterou o motivo. A consulta mostrou 10h indisponível e 11h livre. Depois do encerramento, 10h ficou livre e o bloqueio continuou consultável como encerrado. |
+| RF-10/11: rastreabilidade | O histórico administrativo apresentou eventos de criação, edição e exclusão lógica do bloqueio. A consulta do morador continuou limitada ao seu escopo; o conteúdo consultado não continha a senha de teste. |
+
+### Consistência de produto
+
+O catálogo único [historias.md](../specs/historias.md) mantém HU-01 a HU-10. Os requisitos e critérios estão em [requisitos.md](../specs/requisitos.md); o [backlog](../specs/backlog.md) usa esses IDs e prioriza HU-05, HU-01 e HU-06, também presentes no [plano resumido](plano-de-teste.md). As correções RF-04/RF-05 implementam os critérios existentes, sem trocar os requisitos para acomodar o defeito. Os casos CT-HIS e seus testes permanecem nas evidências de qualidade.
+
+### Resultado e pendência de aceite integral
+
+A conferência técnica complementar dos fluxos de morador, agenda e manutenção administrativa foi concluída com sucesso em ambiente local. As pendências de bloco/número e de verificação administrativa foram verificadas nessa referência. A implantação na Vercel não foi atualizada nesta tarefa; os resultados locais não devem ser apresentados como novos testes da API pública.
+
+O **envio real de e-mail continua pendente de configuração e validação de SMTP**. Por isso, não declaro aceite integral de entrega externa do RF-04. O registro encerra a conferência documental e técnica solicitada, com essa ressalva explícita, sem simular aprovação humana de PR ou de outra pessoa.
