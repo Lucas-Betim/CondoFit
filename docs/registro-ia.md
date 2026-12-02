@@ -1,0 +1,45 @@
+# Registro de uso de IA
+
+| Data | Responsável pela solicitação | Tarefa | Ferramenta e decisão | Consumo |
+| --- | --- | --- | --- | --- |
+| 28/11/2026 | Lucas Betim | Implementar o backend básico das histórias HU-01 a HU-08, usando os exemplos pessoais de FastAPI como referência de estilo. | Codex apoiou código, testes e documentação. Foram mantidas funções em português, schemas e SQL direto, acrescentando persistência, autorização e proteção de concorrência. A aceitação e a integração na main dependem de revisão humana. | Não mensurado por tarefa; não foi utilizada cota do Copilot. |
+
+O histórico de alterações não foi implementado nesta tarefa. O código da base foi verificado por testes automatizados locais; isso não substitui a revisão dos integrantes nem demonstra aprovação humana de um PR ainda não revisado.
+
+## Atualização de arquitetura e revisão
+
+Em 30/11/2026, usei Codex para concluir a contribuição arquitetural do B02E05 e revisar o PR #10 de Lucas Claro. O apoio abrangeu rastreabilidade até código/testes reais, atualização do ADR-002 para aceito conforme aprovação da equipe e parecer de correções necessárias no PR #10. Não houve aprovação retroativa de PR nem implementação do histórico. O consumo não foi mensurado por tarefa; não usei cota do Copilot.
+
+## Consolidação em 01/12/2026
+
+A pedido de Lucas Betim, usei Codex para consolidar os documentos na branch existente `feat/backend-base`, incorporar a base dos POs e os casos da Lavínia, completar RF-10/RF-11 e RNF-05/06, alinhar histórias/backlog/testes e preservar as correções do professor. A estimativa de 16 SP é proposta técnica, sem atribuir capacidade ou aprovação de sprint aos POs. Não implementei o histórico nem registrei aprovação humana em nome de outro integrante. Consumo por tarefa não mensurado; sem cota do Copilot.
+
+
+## Registro do plano aceito - 01/12/2026
+
+Confirmei nesta conversa que a equipe aceitou os 16 SP e que a mudança cabe na sprint atual. Em seguida, aprovei a divisão de tarefas e os prazos sugeridos. Usei Codex para registrar essa decisão no backlog/A5 e alinhar as referências documentais, na branch existente `feat/backend-base`. Não houve implementação do histórico, aprovação formal de PR ou registro de trabalho concluído pelos colegas nesta atualização. Consumo por tarefa não mensurado; sem cota do Copilot.
+
+
+## Implementação e refatoração - 02/12/2026
+
+**Pedido:** realizar a contribuição técnica de Lucas Betim para a entrega final: histórico, manutenção auditada, migração, testes e refatoração, mantendo a branch existente e o estilo simples do backend. Usei Codex, sem iniciar subagentes nem executar os dois papéis como se fossem revisores humanos.
+
+| Saída/decisão | Aceitação ou correção e motivo |
+| --- | --- |
+| Componente central na camada de dados, mesma conexão da mutação | Aceitei: atende ADR-002 e evita sucesso sem evento. A falha real no INSERT é verificada em sete operações. |
+| Copiar a linha completa para o evento ou gravar o evento depois do commit | Rejeitei como abordagem: copiaria segredos e permitiria perda de rastreabilidade. Implementei lista explícita de campos e commit conjunto; não afirmo que uma versão insegura foi integrada. |
+| Filtro gerado incorretamente na primeira implementação de manutenção | Corrigi: o teste existente recebeu 201 em vez de 409. Separei os estados `ativa` da reserva e `ativo` do bloqueio; mantive o teste e seu resultado esperado. |
+| Duplicação da consulta de manutenção em dois pontos | Refatorei para `obter_bloqueio_sobreposto`; 94 testes passaram antes e depois, sem adicionar dependência ou abstração genérica. |
+| Autoria informada pelo cliente ou consulta de todos os eventos pelo morador | Não adotadas: autor vem da sessão, bootstrap tem origem explícita e o serviço restringe moradores aos eventos das próprias reservas. Testes verificam forjamento e acesso indevido. |
+| Evidência de TDD e resultados | Registrei a falha 404 != 200 antes da implementação no commit eb3503f e o teste passando depois. Resultados reais em resultados-historico.md; não inventei revisão humana nem execução de SMTP externo. |
+
+**Consumo aproximado verificável:** uma sessão de implementação, aproximadamente 13 minutos desde o primeiro teste até este registro, com cinco execuções locais do pytest (red, green e três verificações completas, incluindo a primeira com defeito). Isso descreve trabalho observado, não cobrança de tokens. A sessão não fornece consumo por tarefa em tokens/créditos; não atribuí um número fictício. Não usei cota do Copilot nem contratei créditos ou dependências adicionais. Foram usadas as dependências já instaladas.
+
+**Responsabilidade e revisão:** eu, Lucas Betim, sou o responsável humano pela alteração; aceitação deste código pelo grupo ainda depende da revisão registrada no PR e da validação final de produto/qualidade. Esta execução automatizada não substitui a revisão dos integrantes.
+
+
+## Simplificação didática - 02/12/2026
+
+**Pedido:** aproximar a leitura dos exemplos pessoais de Lucas Betim, usando nomes didáticos e testar novamente. Usei Codex para expandir compreensões, lambda, expressões condicionais, geradores e passagem compacta de argumentos em quatro módulos existentes. Aceitei passos explícitos com `if`/`for` e nomes que descrevem o conteúdo das variáveis, mesmo aumentando o número de linhas. Mantive os mecanismos de segurança e consistência, pois removê-los mudaria os requisitos.
+
+**Resultado:** 94 testes aprovados sem alterar seus critérios, lint/compilação aprovados e 13 chamadas HTTP reais verificadas. A revisão está em relatorio-smells.md e resultados-historico.md. Consumo observável: uma sessão de simplificação, uma execução local da suíte completa e um fluxo HTTP; tokens/créditos por tarefa não são informados pela sessão. Sem dependências novas, cota do Copilot, aprovação humana simulada ou merge na main.
