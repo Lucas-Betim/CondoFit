@@ -70,5 +70,3 @@ Testes executáveis. [Integração da base](https://github.com/Lucas-Betim/Condo
 3. **Medir o cancelamento (RNF-01).** A medição atual cobre criação e consulta. Cronometrar também cancelamentos confirmados de reservas independentes, registrar amostra e p95 e aplicar a meta de menos de 2.000 ms.
 
 4. **Conciliar o plano de qualidade.** O plano no PR #13, revisão b6005eb, descreve os testes de histórico como futuros e também registra 94 aprovações. Atualizar o texto com o commit e o CI corretos. Completar o roteiro da Vercel com administrador e dois apartamentos de teste. [PR de qualidade](https://github.com/Lucas-Betim/CondoFit/pull/13)
-
-Registro da verificação e acompanhamento dos retestes. [Issue #15 no GitHub](https://github.com/Lucas-Betim/CondoFit/issues/15)
