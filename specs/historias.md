@@ -167,7 +167,7 @@ Como administrador do condomínio, quero bloquear horários ou datas da academia
 5. Permitir ao administrador editar o motivo, reduzir o término ou encerrar logicamente bloqueio ainda ativo, conforme RF-09, preservando os dados e gerando o evento do RF-10.
 6. Recusar edição por morador, bloqueio inexistente ou encerrado, motivo vazio, intervalo inválido ou ampliação do período; liberar somente os horários descobertos e preservar a consistência em concorrência.
 
-**Referências:** RF-06, RF-09, RF-10 e RNF-02. Criação/consulta já estão no backend; edição/encerramento e auditoria permanecem pendentes, conforme backlog.
+**Referências:** RF-06, RF-09, RF-10 e RNF-02. Criação/consulta, edição/encerramento e auditoria estão implementados e verificados localmente em 02/12; revisão humana e integração permanecem pendentes, conforme backlog.
 
 
 ## HU-09: Registrar alterações
@@ -180,7 +180,7 @@ Como administrador, quero que as criações, edições e exclusões lógicas dos
 
 **Critérios de aceitação:** cumprir RF-10.1 a RF-10.8 e RNF-05; criação tem anterior vazio, edição conserva antes/depois e exclusão lógica conserva transição e registro. Provar atomicidade e evento único também em concorrência.
 
-**Referências:** RF-10, RNF-05 e ADR-002. Implementação pendente.
+**Referências:** RF-10, RNF-05 e ADR-002. Implementada e verificada localmente em 02/12; revisão humana e integração pendentes. Resultados em [resultados-historico.md](../docs/resultados-historico.md).
 
 ## HU-10: Consultar alterações
 
@@ -192,4 +192,4 @@ Como usuário identificado, quero consultar as alterações dos registros que po
 
 **Critérios de aceitação:** cumprir RF-11.1 a RF-11.6 e RNF-06, com isolamento por apartamento em todas as páginas, acesso administrativo e exclusão dos campos sensíveis.
 
-**Referências:** RF-11, RNF-06 e ADR-002. Implementação pendente.
+**Referências:** RF-11, RNF-06 e ADR-002. Implementada e verificada localmente em 02/12; revisão humana e integração pendentes. Resultados em [resultados-historico.md](../docs/resultados-historico.md).

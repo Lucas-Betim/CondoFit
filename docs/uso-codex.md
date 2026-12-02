@@ -32,7 +32,7 @@ Além da configuração dos agentes de código, a equipe prevê o uso controlado
 3. O revisor analisa o diff e as evidências, apontando desvios sem alterar arquivos.
 4. O revisor humano do PR avalia o parecer, solicita correções e decide sobre a aprovação. Após a aprovação, o autor humano do PR realiza a integração e responde pelo código integrado. O revisor responde pela qualidade da revisão. O agente não faz merge.
 
-Executar os papéis em etapas separadas. Não iniciar subagentes automaticamente. A existência das configurações não autoriza gerar funcionalidades sem solicitação: cada tarefa deve indicar história, critérios e limites. A base já foi implementada a pedido do responsável; o histórico ainda não foi implementado.
+Executar os papéis em etapas separadas. Não iniciar subagentes automaticamente. A existência das configurações não autoriza gerar funcionalidades sem solicitação: cada tarefa deve indicar história, critérios e limites. A base e o histórico foram implementados a pedido do responsável; a execução técnica está em [resultados-historico.md](resultados-historico.md). A existência das configurações não comprova que os dois agentes foram executados como subagentes.
 
 ## Exemplos de solicitação
 

@@ -174,4 +174,4 @@ Em ambiente de teste com PostgreSQL e configuração registrada, carregar **10.0
 
 Use somente [historias.md](historias.md) como catálogo e [backlog.md](backlog.md) como planejamento. RNF-03 e RNF-04 alinham-se a RNF-ARQ-01/02, detalhados em [requisitos-arquitetura.md](requisitos-arquitetura.md); não são somados novamente como comportamentos independentes na métrica da base original.
 
-RF-01 a RF-08 possuem implementação básica e testes; RF-09 (edição/encerramento), RF-10, RF-11 e RNF-05/06 **ainda não estão implementados/verificados**. Os [casos de teste do histórico](../docs/casos-de-testes-historico.md) são planejamento, não resultados aprovados.
+RF-01 a RF-08 possuem implementação básica e testes. RF-09 (edição/encerramento), RF-10, RF-11 e RNF-05/06 foram implementados e verificados tecnicamente em 02/12, conforme [resultados-historico.md](../docs/resultados-historico.md). A execução dos [casos do histórico](../docs/casos-de-testes-historico.md) está mapeada aos testes automatizados nesse registro. A revisão humana e a integração na main continuam pendentes; resultado técnico não simula aceite dos POs.

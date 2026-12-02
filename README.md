@@ -4,7 +4,7 @@ Projeto final de Engenharia de Software.
 
 ## Executar o backend
 
-A implementação básica está disponível nesta branch. Veja o [passo a passo de instalação, banco, administrador e uso da API](docs/executar-backend.md). O histórico de alterações da mudança surpresa será desenvolvido separadamente.
+A implementação básica está disponível nesta branch. Veja o [passo a passo de instalação, banco, administrador e uso da API](docs/executar-backend.md). O histórico e a edição/encerramento de manutenção estão implementados e testados nesta branch; aguardam revisão e integração na main.
 
 ## Documentação
 
@@ -71,6 +71,6 @@ Uma funcionalidade será considerada pronta quando atender a todos os seguintes 
 - [ADR-002 aceito em 30/11/2026](docs/adr/ADR-002-historico-alteracoes.md).
 - [Parecer técnico sobre o PR #10](docs/revisao-pr-10.md).
 
-A decisão arquitetural está aceita. O registro e a consulta de eventos ainda não estão implementados; os testes do backend básico não comprovam essa feature.
+A decisão arquitetural está aceita. Registro/consulta de eventos e edição/encerramento de manutenção foram implementados em 02/12. Consulte os [resultados técnicos e o TDD](docs/resultados-historico.md) e o [relatório da refatoração](docs/relatorio-smells.md). A implementação aguarda revisão humana antes da integração.
 
-A consolidação documental de 01/12 preserva as contribuições de produto e qualidade: [RF-10/RF-11 e RNF-05/06](specs/requisitos.md), [catálogo único](specs/historias.md), [backlog com proposta técnica de esforço](specs/backlog.md) e [casos de teste do histórico](docs/casos-de-testes-historico.md). O plano de 16 SP, responsáveis e prazos está registrado no backlog conforme confirmação de Lucas Betim em 01/12. A implementação, os testes e a revisão do histórico permanecem pendentes.
+A consolidação documental de 01/12 preserva as contribuições de produto e qualidade: [RF-10/RF-11 e RNF-05/06](specs/requisitos.md), [catálogo único](specs/historias.md), [backlog com proposta técnica de esforço](specs/backlog.md) e [casos de teste do histórico](docs/casos-de-testes-historico.md). O plano de 16 SP, responsáveis e prazos está registrado no backlog conforme confirmação de Lucas Betim em 01/12. Implementação e verificação técnica local concluídas em 02/12; revisão humana, validação final de qualidade/produto e integração na main permanecem pendentes.

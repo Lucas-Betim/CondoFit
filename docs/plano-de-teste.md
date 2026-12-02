@@ -82,4 +82,4 @@ A medição local não comprova desempenho sob qualquer carga e não inclui SMTP
 
 Os [16 casos CT-HIS](casos-de-testes-historico.md) cobrem RF-09/10/11, RNF-05/06 e os cenários TH-01 a TH-12. Incluem criação, edição de manutenção, exclusão lógica, consulta, isolamento entre apartamentos, campos seguros, recusas sem evento, rollback, concorrência, falha de e-mail, migração e medição p95.
 
-São casos documentados **não executados**. Os futuros `tests/test_historico.py` e `tests/test_historico_integracao.py` devem reaproveitar o banco isolado de `tests/conftest.py`; esses dois arquivos ainda não existem. O CI da base não comprova auditoria. Resultados devem distinguir teste aprovado, reprovado e não executado, com ambiente e referência do código.
+Os casos foram automatizados em `tests/test_historico.py` e `tests/test_historico_integracao.py`, reaproveitando o banco isolado de `tests/conftest.py`. A execução técnica de 02/12 e o mapeamento CT-HIS estão em [resultados-historico.md](resultados-historico.md). A conferência final independente da qualidade permanece pendente; somente o CI do commit atual comprova sua execução remota.

@@ -18,3 +18,21 @@ A pedido de Lucas Betim, usei Codex para consolidar os documentos na branch exis
 ## Registro do plano aceito - 01/12/2026
 
 Confirmei nesta conversa que a equipe aceitou os 16 SP e que a mudança cabe na sprint atual. Em seguida, aprovei a divisão de tarefas e os prazos sugeridos. Usei Codex para registrar essa decisão no backlog/A5 e alinhar as referências documentais, na branch existente `feat/backend-base`. Não houve implementação do histórico, aprovação formal de PR ou registro de trabalho concluído pelos colegas nesta atualização. Consumo por tarefa não mensurado; sem cota do Copilot.
+
+
+## Implementação e refatoração - 02/12/2026
+
+**Pedido:** realizar a contribuição técnica de Lucas Betim para a entrega final: histórico, manutenção auditada, migração, testes e refatoração, mantendo a branch existente e o estilo simples do backend. Usei Codex, sem iniciar subagentes nem executar os dois papéis como se fossem revisores humanos.
+
+| Saída/decisão | Aceitação ou correção e motivo |
+| --- | --- |
+| Componente central na camada de dados, mesma conexão da mutação | Aceitei: atende ADR-002 e evita sucesso sem evento. A falha real no INSERT é verificada em sete operações. |
+| Copiar a linha completa para o evento ou gravar o evento depois do commit | Rejeitei como abordagem: copiaria segredos e permitiria perda de rastreabilidade. Implementei lista explícita de campos e commit conjunto; não afirmo que uma versão insegura foi integrada. |
+| Filtro gerado incorretamente na primeira implementação de manutenção | Corrigi: o teste existente recebeu 201 em vez de 409. Separei os estados `ativa` da reserva e `ativo` do bloqueio; mantive o teste e seu resultado esperado. |
+| Duplicação da consulta de manutenção em dois pontos | Refatorei para `obter_bloqueio_sobreposto`; 94 testes passaram antes e depois, sem adicionar dependência ou abstração genérica. |
+| Autoria informada pelo cliente ou consulta de todos os eventos pelo morador | Não adotadas: autor vem da sessão, bootstrap tem origem explícita e o serviço restringe moradores aos eventos das próprias reservas. Testes verificam forjamento e acesso indevido. |
+| Evidência de TDD e resultados | Registrei a falha 404 != 200 antes da implementação no commit eb3503f e o teste passando depois. Resultados reais em resultados-historico.md; não inventei revisão humana nem execução de SMTP externo. |
+
+**Consumo aproximado verificável:** uma sessão de implementação, aproximadamente 13 minutos desde o primeiro teste até este registro, com cinco execuções locais do pytest (red, green e três verificações completas, incluindo a primeira com defeito). Isso descreve trabalho observado, não cobrança de tokens. A sessão não fornece consumo por tarefa em tokens/créditos; não atribuí um número fictício. Não usei cota do Copilot nem contratei créditos ou dependências adicionais. Foram usadas as dependências já instaladas.
+
+**Responsabilidade e revisão:** eu, Lucas Betim, sou o responsável humano pela alteração; aceitação deste código pelo grupo ainda depende da revisão registrada no PR e da validação final de produto/qualidade. Esta execução automatizada não substitui a revisão dos integrantes.

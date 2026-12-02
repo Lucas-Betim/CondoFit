@@ -2,7 +2,7 @@
 
 Esta branch implementa a base das histórias HU-01 a HU-08. A aplicação utiliza funções em português, schemas Pydantic e SQL direto: rotas → serviços → dados → PostgreSQL. O envio de e-mail passa pelo Adapter.
 
-O histórico de alterações da mudança surpresa não está implementado aqui. A base permite executar e testar as operações reais para completar a análise de impacto antes de acrescentar o histórico.
+A mudança surpresa está implementada nesta branch: histórico transacional, consulta autorizada e edição/encerramento de manutenção. A integração na main depende de revisão humana. Veja os [resultados técnicos](resultados-historico.md).
 
 ## 1. Preparar o Python
 
@@ -40,14 +40,14 @@ TEST_DATABASE_URL=postgresql://condofit:SUA_SENHA@127.0.0.1:5432/condofit_teste
 
 Use a senha codificada para URL se ela contiver caracteres especiais. O `.env` é ignorado pelo Git. Os testes de integração recusam usar o mesmo endereço do banco da aplicação e exigem um nome de banco terminado em `_teste` ou `_test`.
 
-Crie as tabelas e o primeiro administrador:
+Crie/atualize as tabelas e o primeiro administrador:
 
 ```powershell
 .\.venv\Scripts\python.exe -m app.iniciar_banco
 .\.venv\Scripts\python.exe -m app.criar_admin
 ```
 
-O segundo comando solicita nome, e-mail e senha sem exibir a senha. Não existe senha administrativa padrão. Somente administradores podem cadastrar apartamentos e vincular moradores a eles; isso evita que uma pessoa escolha o apartamento de outra para reservar.
+O primeiro comando aplica `tabelas.sql` e as migrações idempotentes em `migrations/`, na mesma transação. Em um banco já instalado, execute-o antes de iniciar a versão nova; não recrie o banco nem apague dados. A migração acrescenta a situação dos bloqueios e a tabela/índices do histórico, sem inventar eventos das operações antigas. O segundo comando solicita nome, e-mail e senha sem exibir a senha. Não existe senha administrativa padrão. Somente administradores podem cadastrar apartamentos e vincular moradores a eles; isso evita que uma pessoa escolha o apartamento de outra para reservar.
 
 ## 3. Iniciar a API
 
@@ -99,7 +99,10 @@ O fuso padrão é `America/Sao_Paulo`. Abertura às 6h e fechamento às 22h são
 | `GET /reservas?data=...` | Administrador | Consultar a agenda de uma data. |
 | `GET /horarios?data=...` | Morador | Consultar disponibilidade do seu apartamento. |
 | `POST /bloqueios` | Administrador | Bloquear manutenção; conflito com reserva ativa retorna 409 e não cancela nada. |
-| `GET /bloqueios?data=...` | Usuário identificado | Consultar os períodos bloqueados. |
+| `GET /bloqueios?data=...` | Usuário identificado | Consultar períodos, inclusive os encerrados, identificados pela situação. |
+| `PATCH /bloqueios/{id}` | Administrador | Alterar motivo ou reduzir término de bloqueio ativo. |
+| `POST /bloqueios/{id}/encerrar` | Administrador | Encerrar logicamente com `{"confirmar": true}`. |
+| `GET /historico` | Usuário identificado | Consultar eventos autorizados com filtros e paginação. |
 
 Datas inválidas e campos não aceitos retornam 422. Operações não autorizadas retornam 401/403; itens inexistentes retornam 404; limite diário e conflitos retornam 409. Consultas sem registros retornam lista vazia.
 
@@ -125,3 +128,22 @@ Comece por `app/rotas.py`, acompanhe a função chamada em `app/servicos.py` e e
 As senhas usam PBKDF2-HMAC-SHA256 com sal aleatório e 600.000 iterações. Tokens de sessão são aleatórios e somente seus hashes são persistidos. O script inicial é o único meio de criar o primeiro administrador; a API não aceita elevar o próprio perfil por um campo extra.
 
 Referências: [FastAPI - testes](https://fastapi.tiangolo.com/tutorial/testing/), [Psycopg - conexões e transações](https://www.psycopg.org/psycopg3/docs/basic/usage.html) e [OWASP - armazenamento de senhas](https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html).
+
+
+## 8. Usar o histórico e editar manutenção
+
+No Swagger (`/docs`), mantenha a sessão do administrador para criar um bloqueio futuro com `POST /bloqueios`. Use o ID retornado em `PATCH /bloqueios/{id}`:
+
+```json
+{"motivo": "Manutenção corretiva", "hora_fim": "11:00"}
+```
+
+O novo fim deve ser posterior ao início e não ampliar o período original. Não há edição de data/início ou edição direta de reserva. Para encerrar manutenção, `POST /bloqueios/{id}/encerrar` recebe `{"confirmar": true}`; mantém o registro com `situacao: "encerrado"` e libera os intervalos descobertos. A disponibilidade ainda respeita outros bloqueios e a reserva diária do apartamento.
+
+Consulte `GET /historico` após criar/alterar/cancelar. Os filtros são `entidade` (`apartamento`, `usuario`, `reserva`, `bloqueio`), `registro_id`, `apartamento_id`, `acao` (`CRIACAO`, `EDICAO`, `EXCLUSAO_LOGICA`), `inicio`/`fim` com fuso UTC, `pagina` e `limite`. Padrão: primeira página com 20 eventos; máximo: 100 por página. Ordem: instante crescente e ID.
+
+Administrador consulta todos os eventos de negócio. Morador consulta somente eventos de reservas do próprio apartamento, em todas as páginas; não recebe eventos de cadastros ou de manutenção. Tentativa de acesso a outro apartamento retorna 403; sessão ausente/expirada retorna 401; filtro inválido retorna 422; ausência autorizada de eventos retorna lista vazia. A consulta é somente leitura.
+
+Cada evento tem autor por ID, instante UTC, origem, ação e campos permitidos antes/depois. Senhas, hashes, tokens e nome/e-mail do morador não entram nos estados. O cadastro do administrador pelo script registra origem `bootstrap_local` e usa o ID da conta criada, sem inventar uma sessão anterior. Falha ao gravar o evento desfaz a operação; o e-mail só é solicitado após commit. Operação rejeitada ou edição sem diferença não gera evento. Não existem endpoints de edição/exclusão de eventos.
+
+Para revisar a implementação, acompanhe `rotas.py` → `servicos.py` → `dados.py` → `historico.py`. O último módulo também pertence à camada de dados e recebe a conexão da transação; não abre banco nem envia e-mail por conta própria.

@@ -17,7 +17,7 @@ As prioridades, estimativas e alocações dos dez itens básicos preservam a pro
 | 7 | HU-07 | Consultar reservas por data (RF-05). | 2 SP | 1 | Implementado e testado. |
 | 8 | ITEM-DOC-01 | Manter spec, arquitetura, testes e guia de execução alinhados. | 2 SP | 1 | Atualização documental realizada; revisão da consolidação pendente. |
 | 9 | HU-04 | Consultar minhas reservas (RF-08). | 2 SP | 2 | Já implementado/testado na base; não contar como trabalho ainda não iniciado. |
-| 10 | HU-08 | Criar, consultar e editar/encerrar manutenção (RF-06/RF-09). | 5 SP | 2 | Criação/consulta implementadas; edição/encerramento pendentes. |
+| 10 | HU-08 | Criar, consultar e editar/encerrar manutenção (RF-06/RF-09). | 5 SP | 2 | Criação/consulta e edição/encerramento implementados/testados; revisão humana e integração pendentes. |
 
 Total original: **25 SP na Sprint 1 e 7 SP na Sprint 2**. Esses valores não representam esforço restante nem incluem o histórico de alterações. As três histórias básicas de maior prioridade são **HU-05, HU-01 e HU-06**; o [plano de testes](../docs/plano-de-teste.md) está alinhado a elas e mantém as regressões de HU-02/HU-07.
 
@@ -27,11 +27,11 @@ Os SP abaixo partiram da **estimativa técnica inicial de Lucas Betim para discu
 
 | Ordem de dependência | ID | Trabalho | Estimativa técnica | Dependência | Situação |
 | --- | --- | --- | --- | --- | --- |
-| 1 | ITEM-MIG-01 | Tabela/índices de eventos e migração para banco existente, sem perda ou auditoria retroativa fictícia. | 3 SP | ADR-002 e RF-10 | Pendente. |
-| 2 | HU-09 | Registro central e transacional em cadastros, reserva, cancelamento e manutenção (RF-10/RNF-05), incluindo autoria do bootstrap. | 5 SP | ITEM-MIG-01 e identidade existente | Pendente. |
-| 3 | HU-08 (incremento) | Concluir apenas edição/encerramento de manutenção e registrar seus eventos (RF-09). | 2 SP restantes, aceitos no plano | HU-09 e manutenção existente | Pendente; não somar novamente os 5 SP originais. |
-| 4 | HU-10 | Consulta autorizada, filtros, paginação e campos seguros (RF-11/RNF-06). | 3 SP | HU-09 | Pendente. |
-| 5 | ITEM-QUAL-01 | Automatizar casos do histórico e verificar migração, rollback, autorização, concorrência, p95 e regressão completa; registrar resultados. | 3 SP | RF-09/10/11 implementados | Pendente; executar junto às histórias, não só no fim. |
+| 1 | ITEM-MIG-01 | Tabela/índices de eventos e migração para banco existente, sem perda ou auditoria retroativa fictícia. | 3 SP | ADR-002 e RF-10 | Implementado e verificado localmente em 02/12; revisão humana pendente. |
+| 2 | HU-09 | Registro central e transacional em cadastros, reserva, cancelamento e manutenção (RF-10/RNF-05), incluindo autoria do bootstrap. | 5 SP | ITEM-MIG-01 e identidade existente | Implementado e verificado localmente em 02/12; revisão humana pendente. |
+| 3 | HU-08 (incremento) | Concluir apenas edição/encerramento de manutenção e registrar seus eventos (RF-09). | 2 SP restantes, aceitos no plano | HU-09 e manutenção existente | Implementado e verificado localmente em 02/12; revisão humana pendente. Não somar novamente os 5 SP originais. |
+| 4 | HU-10 | Consulta autorizada, filtros, paginação e campos seguros (RF-11/RNF-06). | 3 SP | HU-09 | Implementado e verificado localmente em 02/12; revisão humana pendente. |
+| 5 | ITEM-QUAL-01 | Automatizar casos do histórico e verificar migração, rollback, autorização, concorrência, p95 e regressão completa; registrar resultados. | 3 SP | RF-09/10/11 implementados | Testes técnicos locais executados em 02/12; conferência final independente de qualidade pendente. |
 
 **Esforço adicional aceito: 16 SP**, incluindo 2 SP restantes da edição de manutenção já prevista, sem reaplicar o total antigo à base já implementada. São 14 SP de novos itens e 2 SP da conclusão técnica da HU-08. Não somar 16 aos 7 SP antigos como se fossem demandas independentes.
 
@@ -44,7 +44,7 @@ Os SP abaixo partiram da **estimativa técnica inicial de Lucas Betim para discu
 - **Acompanhamento:** Rafael acompanha tarefas, impedimentos e revisões; Gabriela confirma a prioridade de execução com os POs. Se houver atraso ou mudança de escopo, registrar a nova decisão e seu efeito no prazo, sem marcar trabalho pendente como concluído. Marco de integração na main: **03/12/2026 às 12h**.
 - **Uso de IA:** Codex; consumo por tarefa não medido e sem uso da cota do Copilot. Não há orçamento numérico de créditos acordado registrado; não inventar esse valor.
 
-O histórico ainda não está implementado. A presença de requisitos, estimativas e casos de teste não representa conclusão da feature.
+O histórico foi implementado e verificado localmente em 02/12, conforme [resultados-historico.md](../docs/resultados-historico.md). A revisão humana, a validação final dos POs/qualidade e a integração na main continuam pendentes. Os prazos abaixo são o planejamento original, não afirmações de trabalho concluído pelos colegas.
 
 
 ## Responsáveis e prazos acordados em 01/12/2026

@@ -8,6 +8,10 @@ Solicitação do B02E05, apresentada em 27/11/2026: toda criação, edição ou 
 
 Classificação: **aperfeiçoamento**. Acrescenta rastreabilidade às operações de negócio; não é correção de defeito nem adaptação de plataforma.
 
+## Estado após implementação em 02/12/2026
+
+O levantamento abaixo registra o estado anterior da análise, preservado para rastreabilidade. Desde 02/12, `app/historico.py`, `migrations/001_historico.sql` e os testes específicos existem. RF-09/10/11 e RNF-05/06 foram verificados tecnicamente; o mapeamento requisito → teste → código e os resultados estão em [resultados-historico.md](resultados-historico.md). As antigas indicações de ausência de código/teste nas tabelas descrevem a base inicial, não a situação atual. Integração e revisão humana permanecem pendentes.
+
 ## A2. Análise de impacto com arquivos reais
 
 A base documental é a entrega consolidada [13cfacb](https://github.com/Lucas-Betim/CondoFit/tree/13cfacb8e3a0688d3a0371ba9e912d22536ad54a). A implementação examinada é o backend [c2f794b](https://github.com/Lucas-Betim/CondoFit/tree/c2f794b6e284bd25ab7787cb32ae006dd0e5b27e), presente nesta branch. A base da atualização de produto está no [PR #10](https://github.com/Lucas-Betim/CondoFit/pull/10), head `1b986c3`, integrado à main. Esse PR não contém o backend nem o registro de alterações. Consulte o [parecer](revisao-pr-10.md) sobre suas inconsistências documentais e a atualização de correções em 01/12. Esta consolidação incorpora os RF dos POs e os casos de qualidade, preservando o catálogo único e a justificativa do ADR-001.
@@ -128,6 +132,6 @@ Uso de IA: Codex, sem consumo por tarefa mensurado e sem cota do Copilot. Não f
 | Impacto e rastreabilidade (A2) | Atualizados com funções, esquema e testes reais; lacunas específicas do histórico explicitadas. |
 | Arquitetura e ADR (A4) | Decisão aceita, contrato transacional, custos e edição de manutenção detalhados. |
 | A3 e A5 | Spec/casos/backlog corrigidos; 16 SP e inclusão na sprint confirmados por Lucas Betim em 01/12, com responsáveis e prazos registrados. A execução e o acompanhamento permanecem em andamento. |
-| Implementação da feature | Pendente: esta contribuição não implementa o histórico nem declara TH aprovado. |
+| Implementação da feature | Implementada e verificada localmente em 02/12, com 94 testes aprovados; revisão humana e integração na main pendentes. |
 
 O registro do apoio de IA está em [registro-ia.md](registro-ia.md). A branch reúne o backend já existente e esta atualização técnica, preservando as correções do professor na entrega anterior.
