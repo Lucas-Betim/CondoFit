@@ -8,12 +8,12 @@ Este registro foi elaborado após as integrações na branch `entrega-parcial-01
 
 ## Contribuições revisadas
 
-| Contribuição | Referência de integração |
-| --- | --- |
-| Arquitetura, ADR e configuração dos agentes Codex | [PR #1](https://github.com/Lucas-Betim/CondoFit/pull/1) |
-| Plano de testes, critérios e definição de pronto | [PR #5](https://github.com/Lucas-Betim/CondoFit/pull/5) |
-| Equipe, índice e convenção de versionamento | [PR #8](https://github.com/Lucas-Betim/CondoFit/pull/8) |
-| Requisitos, mini-spec, histórias e backlog | [PR #9](https://github.com/Lucas-Betim/CondoFit/pull/9) |
+| Contribuição | Referência de integração | Revisor |
+| --- | --- | --- |
+| Arquitetura, ADR e configuração dos agentes Codex | [PR #1](https://github.com/Lucas-Betim/CondoFit/pull/1) | Rafael Schultz Drzevieski |
+| Plano de testes, critérios e definição de pronto | [PR #5](https://github.com/Lucas-Betim/CondoFit/pull/5) | Gabriela Slonik da Silva |
+| Equipe, índice e convenção de versionamento | [PR #8](https://github.com/Lucas-Betim/CondoFit/pull/8) | Lucas Claro de Melo Almeida |
+| Requisitos, mini-spec, histórias e backlog | [PR #9](https://github.com/Lucas-Betim/CondoFit/pull/9) | Lavínia Borges da Silva |
 
 As referências identificam as contribuições revisadas e seus PRs de integração; não atribuem a revisão a pessoas ou datas específicas.
 
