@@ -2,10 +2,15 @@
 
 Projeto final de Engenharia de Software.
 
+## Executar o backend
+
+A implementação básica está disponível nesta branch. Veja o [passo a passo de instalação, banco, administrador e uso da API](docs/executar-backend.md). O histórico e a edição/encerramento de manutenção estão implementados e testados nesta branch; aguardam revisão e integração na main.
+
 ## Documentação
 
 - [Plano de Testes](docs/plano-de-teste.md)
 - [Backlog do Projeto](specs/backlog.md)
+- [Registro de revisão humana da entrega](docs/registro-revisao-humana.md)
 
 ## Equipe
 
@@ -19,8 +24,7 @@ Projeto final de Engenharia de Software.
 
 ### Justificativa dos papéis
 
-- **Product Owner:** Gabriela convive com as consequências do problema, então é a mais capaz de definir o que o projeto precisa entregar e em que ordem.
-- **Product Owner:** Lucas auxilia na organização dos requisitos e na priorização das funcionalidades, contribuindo para que o sistema atenda às necessidades dos moradores.
+- **Product Owner:** Gabriela convive com as consequências do problema e confirma a ordem final do backlog. Lucas Claro contribui na definição, organização e priorização dos requisitos.
 - **Scrum Master:** Facilita o processo do grupo e remove obstáculos, mantendo as entregas e o índice organizados.
 - **Arquiteto técnico:** Lucas Betim é o membro mais familiarizado com agentes de IA e banco de dados e tem assinatura Plus do Codex, o que o torna a melhor escolha para as decisões técnicas críticas.
 - **Qualidade e testes:** Cuida de que os critérios de aceitação sejam verificáveis e de que os testes validem as regras de reserva e cancelamento.
@@ -39,7 +43,7 @@ Antes de integrar, o autor deve conseguir explicar a mudança e os testes sem aj
 
 ### Cobertura das habilidades
 
-O grupo cobre as quatro frentes: negociar com o cliente (Gabriela, Lucas Claro), programar e decidir a arquitetura (Lucas), testar (Lavínia) e documentar (Rafael).
+O grupo cobre as quatro frentes: negociar com o cliente (Gabriela e Lucas Claro), programar e decidir a arquitetura (Lucas Betim), testar (Lavínia) e documentar (Rafael).
 
 ## Tema e escopo
 
@@ -60,3 +64,13 @@ Uma funcionalidade será considerada pronta quando atender a todos os seguintes 
 5. A implementação respeita a arquitetura e os padrões definidos no ADR.
 6. A documentação, as especificações e os testes relacionados à funcionalidade foram atualizados, quando necessário.
 7. O uso de ferramentas de IA durante o desenvolvimento foi registrado no documento de registro de uso de IA e, quando aplicável, na descrição do Pull Request.
+
+## Mudança surpresa - histórico de alterações
+
+- [Análise de impacto com arquivos e testes reais](docs/mudanca-historico.md).
+- [ADR-002 aceito em 30/11/2026](docs/adr/ADR-002-historico-alteracoes.md).
+- [Parecer técnico sobre o PR #10](docs/revisao-pr-10.md).
+
+A decisão arquitetural está aceita. Registro/consulta de eventos e edição/encerramento de manutenção foram implementados em 02/12. Consulte os [resultados técnicos e o TDD](docs/resultados-historico.md) e o [relatório da refatoração](docs/relatorio-smells.md). A implementação aguarda revisão humana antes da integração.
+
+A consolidação documental de 01/12 preserva as contribuições de produto e qualidade: [RF-10/RF-11 e RNF-05/06](specs/requisitos.md), [catálogo único](specs/historias.md), [backlog com proposta técnica de esforço](specs/backlog.md) e [casos de teste do histórico](docs/casos-de-testes-historico.md). O plano de 16 SP, responsáveis e prazos está registrado no backlog conforme confirmação de Lucas Betim em 01/12. Implementação e verificação técnica local concluídas em 02/12; revisão humana, validação final de qualidade/produto e integração na main permanecem pendentes.

@@ -1,6 +1,6 @@
 # Entrega parcial 01 - Contribuição do arquiteto técnico
 
-Projeto: **CondoFit**. Autor: **Lucas - Arquiteto técnico**. Versão: **16/11/2026**.
+Projeto: **CondoFit**. Autor: **Lucas - Arquiteto técnico**. Versão: **27/11/2026**.
 
 Apresento nesta contribuição os entregáveis E6 e E10, os requisitos não funcionais de arquitetura e minhas duas histórias de usuário. As decisões estão aprovadas. Elaborei a documentação com apoio de IA (Codex).
 
@@ -11,7 +11,7 @@ Apresento nesta contribuição os entregáveis E6 e E10, os requisitos não func
 | E6 | ADR aceito: contexto, decisão, status, consequências, dois RNF, desvantagem e mitigação, padrão Adapter | [ADR-001](adr/ADR-001-arquitetura.md) |
 | E6 | Diagrama de blocos, responsabilidades e limites do diagrama | [Arquitetura](arquitetura.md) |
 | Apoio a E3/E6 | Dois RNF mensuráveis com critérios de aceitação e verificação | [Requisitos de arquitetura](../specs/requisitos-arquitetura.md) |
-| Contribuição a E5 | Duas histórias com fluxos, critérios e rastreabilidade | [Histórias de usuário](../specs/historias-arquiteto.md) |
+| Contribuição a E5 | Histórias HU-01 e HU-02, consolidadas no catálogo único com autoria preservada | [Catálogo de histórias](../specs/historias.md) |
 | E10 | Instruções gerais, regra arquitetural, comandos e responsabilidade humana | [AGENTS.md](../AGENTS.md) |
 | E10 | Entradas, trabalho, conclusão e limites do implementador | [implementador.toml](../.codex/agents/implementador.toml) |
 | E10 | Checagens, formato do parecer e decisão humana após revisão | [revisor.toml](../.codex/agents/revisor.toml) |
@@ -25,7 +25,7 @@ Apresento nesta contribuição os entregáveis E6 e E10, os requisitos não func
 - Apartamentos diferentes podem reservar o mesmo período; não há limite de pessoas por horário.
 - Confirmação da reserva no banco antes da solicitação do e-mail; falha de envio mantém a reserva válida e é registrada.
 - Testes unitários isolados e verificação de concorrência com PostgreSQL.
-- Revisão humana obrigatória; quem aprova e integra o PR responde pelo código integrado.
+- Revisão humana obrigatória. O autor humano do PR responde pelo código integrado, inclusive quando há apoio de IA. O revisor humano responde pela qualidade da revisão.
 
 ## Escopo e formato de entrega
 
@@ -36,3 +36,14 @@ O formato de envio da atividade é o link da branch `entrega-parcial-01` no Clas
 ## Verificação documental
 
 Revisei a redação, os links internos, os identificadores, a consistência das regras arquiteturais e a sintaxe TOML dos agentes. Esta é uma entrega de planejamento: a execução dos agentes, os testes do backend e o CI pertencem à etapa de implementação.
+
+## Atualização técnica - B02E05 em 30/11/2026
+
+Concluí a [análise de impacto](mudanca-historico.md) com arquivos e testes reais, atualizei a [arquitetura](arquitetura.md) e registrei o [ADR-002 aceito](adr/ADR-002-historico-alteracoes.md), com a aprovação da equipe informada nesta data. A implementação básica está documentada no [guia do backend](executar-backend.md) e seus resultados no [registro de testes](resultados-teste.md).
+
+Em 01/12, consolidei a spec e os casos do histórico e registrei a proposta técnica de esforço no backlog; em seguida, confirmei a aceitação dos 16 SP e a inclusão na sprint atual e aprovei os responsáveis/prazos registrados no backlog. Naquela data, a feature ainda não estava implementada; a atualização de 02/12 está abaixo. O [parecer do PR #10](revisao-pr-10.md) registra os pontos encontrados, sem aprovar conteúdo com regressões ou simular revisão humana anterior.
+
+
+## Entrega técnica final - 02/12/2026
+
+Implementei o registro/consulta do histórico, a migração e a edição/encerramento de manutenção na branch existente, sem novas dependências. Os testes e o registro red/green estão em [resultados-historico.md](resultados-historico.md). A refatoração real está em [relatorio-smells.md](relatorio-smells.md). Atualizei arquitetura, requisitos e guia de execução para corresponder ao código. A implementação aguarda revisão de outro integrante e integração na main; não registrei aprovação humana em nome dos colegas.
