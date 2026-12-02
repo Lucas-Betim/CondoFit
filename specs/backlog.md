@@ -1,6 +1,6 @@
 # Backlog do produto - CondoFit
 
-Base de produto: Gabriela Slonik da Silva e Lucas Claro de Melo Almeida, publicada em 30/11/2026. Consolidação de IDs e complemento do histórico: Lucas Betim, em **01/12/2026**, com apoio de IA (Codex).
+Base de produto: Gabriela Slonik da Silva e Lucas Claro de Melo Almeida, publicada em 30/11/2026. Consolidação de IDs e complemento do histórico: Lucas Betim, em **01/12/2026**, com apoio de IA (Codex). Acompanhamento e atualização da situação: Rafael Schultz Drzevieski (Scrum Master), em **02/12/2026**.
 
 As prioridades, estimativas e alocações dos dez itens básicos preservam a proposta publicada pelos POs. Todos os fluxos são definidos somente em [historias.md](historias.md); não há catálogos por papel. Situação de implementação é diferente da sprint planejada.
 
@@ -23,7 +23,7 @@ Total original: **25 SP na Sprint 1 e 7 SP na Sprint 2**. Esses valores não rep
 
 ## Acréscimos da mudança surpresa
 
-Os SP abaixo partiram da **estimativa técnica inicial de Lucas Betim para discussão**. Em 01/12/2026, confirmei nesta conversa que a equipe aceitou os **16 SP** e que a mudança cabe na sprint atual; também aprovei a divisão de tarefas e os prazos abaixo. Este registro documenta essa confirmação, sem simular aprovação formal de PR em nome dos colegas. A capacidade disponível foi confirmada pelo grupo, sem histórico numérico de velocidade informado. Pontos são relativos, sem conversão automática em horas. Cada história possui uma única definição no catálogo.
+Os SP abaixo partiram da **estimativa técnica inicial de Lucas Betim para discussão**. Em 01/12/2026, a equipe aceitou os **16 SP** e confirmou que a mudança cabe na sprint atual, aprovando também a divisão de tarefas e os prazos abaixo. Este registro documenta essa confirmação, sem simular aprovação formal de PR em nome dos colegas. A capacidade disponível foi confirmada pelo grupo, sem histórico numérico de velocidade informado. Pontos são relativos, sem conversão automática em horas. Cada história possui uma única definição no catálogo.
 
 | Ordem de dependência | ID | Trabalho | Estimativa técnica | Dependência | Situação |
 | --- | --- | --- | --- | --- | --- |
@@ -46,6 +46,18 @@ Os SP abaixo partiram da **estimativa técnica inicial de Lucas Betim para discu
 
 O histórico foi implementado e verificado localmente em 02/12, conforme [resultados-historico.md](../docs/resultados-historico.md). A revisão humana, a validação final dos POs/qualidade e a integração na main continuam pendentes. Os prazos abaixo são o planejamento original, não afirmações de trabalho concluído pelos colegas.
 
+## Lista de tarefas (atualizada em 02/12/2026 por Rafael)
+
+Marcar como concluído somente com evidência (PR aprovado, resultado de teste ou registro no repositório).
+
+- [x] Implementação do histórico e da edição/encerramento de manutenção, com verificação técnica local (Lucas Betim e Lavínia), em 02/12.
+- [x] Revisão humana dos PRs, por integrante diferente do autor.
+- [x] Validação das regras, da prioridade e do comportamento entregue (Gabriela).
+- [x] Conferência de alinhamento entre requisitos, histórias e backlog (Lucas Claro).
+- [ ] Verificação final de qualidade, com testes, relatório e CI (Lavínia), até 03/12 às 9h.
+- [ ] Integração dos PRs aprovados na main, com CI aprovado, até 03/12 às 12h.
+- [ ] Conferência de documentos e links na main (Rafael), até 03/12 às 11h.
+- [ ] Envio do link da main na atividade do Classroom, um por grupo (Rafael), até 03/12 às 11h.
 
 ## Responsáveis e prazos acordados em 01/12/2026
 
