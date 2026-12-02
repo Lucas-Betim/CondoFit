@@ -18,19 +18,6 @@ O aceite integral ainda depende de três pontos. A API informou falha na notific
 
 Documentação consultada. [Requisitos](https://github.com/Lucas-Betim/CondoFit/blob/aa26b36f297927d6296230e8cc9a421b39455288/specs/requisitos.md), [plano de testes](https://github.com/Lucas-Betim/CondoFit/blob/aa26b36f297927d6296230e8cc9a421b39455288/docs/plano-de-teste.md), [casos de histórico](https://github.com/Lucas-Betim/CondoFit/blob/aa26b36f297927d6296230e8cc9a421b39455288/docs/casos-de-testes-historico.md) e [log do CI](https://github.com/Lucas-Betim/CondoFit/actions/runs/46920290247/job/143599529289).
 
-## Situação da branch da PO
-
-Product-Owner-Gabriela estava em 1b986c3, com 21 commits atrás de main (aa26b36) e nenhum commit exclusivo. O PR #12 já havia integrado o backend à main. A atualização da branch da PO admite avanço direto, sem resolver conflitos. [Integração do backend](https://github.com/Lucas-Betim/CondoFit/pull/12)
-
-Em uma cópia limpa, quem tem permissão de escrita pode executar os comandos abaixo. A opção --ff-only interrompe a atualização se as branches tiverem divergido desde a conferência.
-
-~~~sh
-git fetch origin
-git switch Product-Owner-Gabriela
-git merge --ff-only origin/main
-git push origin Product-Owner-Gabriela
-~~~
-
 ## Roteiro executado na API publicada
 
 A sessão usou dois horários inicialmente livres em 10/12/2026. Cada criação foi conferida pelo apartamento vinculado, data, duração e estado. As duas reservas criadas para o teste terminaram canceladas. A sessão foi encerrada.
