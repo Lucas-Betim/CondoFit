@@ -4,11 +4,13 @@
 
 Definir como serão verificados os requisitos funcionais e não funcionais do CondoFit, garantindo que as funcionalidades atendam aos critérios de aceitação das histórias priorizadas no backlog.
 
-## 2. O que será testado
+## 2. O que foi testado
 
-Serão testadas as funcionalidades de reserva, cancelamento e consulta de reservas por data, incluindo as regras de identificação do morador, limite de reservas por apartamento, duração das sessões, persistência dos dados e simultaneidade.
+Foram verificadas as funcionalidades de reserva, cancelamento e consulta de reservas por data, incluindo identificação do morador, limite de reservas por apartamento, duração das sessões, persistência dos dados e operações simultâneas.
 
-Também será verificada a latência das operações, conforme o requisito não funcional definido na mini-spec.
+Também foram verificados o gerenciamento de manutenção e o histórico de alterações, incluindo autoria dos eventos, consulta, filtros, isolamento entre apartamentos, integridade das operações e tratamento de falhas.
+
+Os requisitos não funcionais de arquitetura e latência foram avaliados por testes unitários, de integração e medições locais, conforme os resultados registrados em `docs/resultados-teste.md` e `docs/resultados-historico.md`.
 
 ## 3. Níveis de teste
 
@@ -19,11 +21,11 @@ Também será verificada a latência das operações, conforme o requisito não 
 
 ## 4. Item selecionado para TDD
 
-Será utilizada a HU-01 — Reservar horário na academia.
+Foi utilizado TDD na HU-01 — Reservar horário na academia. O teste da regra que impede mais de uma reserva ativa por apartamento na mesma data falhou antes da implementação, pois a segunda reserva chegava à operação de gravação. Após a implementação da regra, o teste passou.
 
-O desenvolvimento será iniciado pela regra que impede mais de uma reserva ativa por apartamento na mesma data. Primeiro será escrito um teste unitário que deverá falhar; em seguida, será implementada a regra até que o teste passe. Depois, o código poderá ser refatorado, mantendo os testes aprovados.
+A concorrência foi verificada separadamente por testes de integração com PostgreSQL, incluindo dez tentativas simultâneas de reserva.
 
-A situação de dez tentativas simultâneas será verificada separadamente por teste de integração com PostgreSQL, garantindo que apenas uma reserva seja persistida.
+Também foi registrado TDD para a consulta inicial do histórico (RF-11/HU-10): o teste falhou antes da criação da rota e passou após sua implementação. As evidências estão em `docs/resultados-historico.md`.
 
 ## 5. Registro dos resultados
 
@@ -33,17 +35,16 @@ Para cada teste, serão registrados a história ou requisito relacionado, o cen�
 
 Os testes automatizados ficarão no diretório `tests/`. Quando executados pelo GitHub Actions, seus logs e relatórios também poderão ser consultados na execução correspondente. Falhas deverão ser corrigidas e os testes executados novamente.
 
-## 6. Cronograma
+## 6. Etapas de teste realizadas
 
-O cronograma será organizado conforme as sprints definidas no backlog do projeto.
-
-| Sprint | Atividades |
+| Etapa | Atividades |
 |---|---|
-| Sprint 1 | Revisar critérios de aceitação e preparar os casos de teste das histórias HU-01, HU-07 e HU-02. |
-| Sprint 1 | Desenvolver a reserva utilizando TDD e executar testes unitários e de integração, incluindo concorrência. |
-| Sprint 1 | Executar testes de sistema e aceitação para reserva, consulta por data e cancelamento. |
-| Sprint 1 | Registrar os resultados, corrigir falhas e atualizar a documentação. |
-| Sprint 2 | Verificar os incrementos da HU-08 (edição/encerramento) e HU-09/HU-10 (histórico); seguir o plano aceito em 01/12: preparação com desenvolvimento em 02/12 e verificação final até 03/12 às 9h, conforme backlog. |
+| Sprint 1 | Preparação e execução dos testes das funcionalidades básicas: reserva, consulta por data, cancelamento, identificação, e-mail e manutenção. |
+| Sprint 1 | Verificação da regra de uma reserva diária por apartamento, incluindo TDD e concorrência com PostgreSQL. |
+| Sprint 2 | Automação e execução dos testes de histórico de alterações e edição/encerramento de manutenção. |
+| Sprint 2 | Regressão da suíte, verificações de lint e compilação, análise dos resultados e revisão da documentação. |
+
+As execuções e seus resultados estão detalhados em `docs/resultados-teste.md` e `docs/resultados-historico.md`.
 
 ## 7. Critérios de aceitação prioritários
 
@@ -83,3 +84,11 @@ A medição local não comprova desempenho sob qualquer carga e não inclui SMTP
 Os [16 casos CT-HIS](casos-de-testes-historico.md) cobrem RF-09/10/11, RNF-05/06 e os cenários TH-01 a TH-12. Incluem criação, edição de manutenção, exclusão lógica, consulta, isolamento entre apartamentos, campos seguros, recusas sem evento, rollback, concorrência, falha de e-mail, migração e medição p95.
 
 São casos documentados **não executados**. Os futuros `tests/test_historico.py` e `tests/test_historico_integracao.py` devem reaproveitar o banco isolado de `tests/conftest.py`; esses dois arquivos ainda não existem. O CI da base não comprova auditoria. Resultados devem distinguir teste aprovado, reprovado e não executado, com ambiente e referência do código.
+
+## Situação final da estratégia de testes
+
+A estratégia foi aplicada às funcionalidades básicas e aos incrementos de histórico e manutenção. Os relatórios registram 44 testes aprovados na regressão da base e, posteriormente, 94 testes aprovados após a implementação do histórico e da manutenção, sem falhas ou testes ignorados.
+
+As verificações técnicas registradas incluem testes unitários e de integração, TDD, Ruff, compilação e medições locais de latência. Os resultados são detalhados nos relatórios de execução.
+
+A execução local documentada não substitui a conferência do resultado do GitHub Actions no commit integrado à `main`, nem a revisão humana independente.
