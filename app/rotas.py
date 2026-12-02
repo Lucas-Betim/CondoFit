@@ -61,7 +61,8 @@ def minhas_reservas(usuario=Depends(usuario_atual)):
     return servicos.minhas_reservas(usuario)
 
 
-@router.get('/reservas', tags=['administração'], response_model=list[schemas.ReservaResposta],
+@router.get('/reservas', tags=['administração'],
+            response_model=list[schemas.ReservaAdministrativaResposta],
             response_model_exclude_none=True)
 def reservas_por_data(data: date = Query(...), usuario=Depends(usuario_atual)):
     return servicos.reservas_por_data(usuario, data)

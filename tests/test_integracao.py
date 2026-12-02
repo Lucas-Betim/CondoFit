@@ -88,16 +88,48 @@ def test_morador_nao_consulta_nem_cancela_reserva_de_outro_apartamento(cliente, 
 
 
 def test_consulta_admin_filtra_data_sem_alterar_registros(cliente, base, amanha):
-    reservar(cliente, base, amanha)
-    reservar(cliente, base, amanha, usuario='caio')
+    reserva_ana = reservar(cliente, base, amanha)
+    assert reserva_ana.status_code == 201
+    assert reservar(cliente, base, amanha, usuario='caio').status_code == 201
+    assert cliente.post(f"/reservas/{reserva_ana.json()['id']}/cancelar",
+                        headers=base['headers']['ana'], json={'confirmar': True}).status_code == 200
     params = {'data': amanha}
     assert cliente.get('/reservas', params=params, headers=base['headers']['ana']).status_code == 403
     resposta = cliente.get('/reservas', params=params, headers=base['headers']['admin'])
     assert resposta.status_code == 200 and len(resposta.json()) == 2
+    apartamentos = {r['apartamento_id']: (r['bloco'], r['numero'], r['situacao'])
+                    for r in resposta.json()}
+    assert apartamentos == {
+        base['apartamentos'][0]['id']: ('A', '101', 'cancelada'),
+        base['apartamentos'][1]['id']: ('B', '101', 'ativa'),
+    }
     outro_dia = (date.fromisoformat(amanha) + timedelta(days=1)).isoformat()
     assert cliente.get('/reservas', params={'data': outro_dia},
                        headers=base['headers']['admin']).json() == []
     assert len(dados.listar_reservas_data(date.fromisoformat(amanha))) == 2
+
+
+@pytest.mark.parametrize('usuario,bloco', [('ana', 'A'), ('caio', 'B')])
+def test_rf04_email_identifica_bloco_numero_na_criacao_e_cancelamento(
+    cliente, base, amanha, usuario, bloco
+):
+    resposta = reservar(cliente, base, amanha, usuario=usuario)
+    assert resposta.status_code == 201
+    cancelamento = cliente.post(f"/reservas/{resposta.json()['id']}/cancelar",
+                               headers=base['headers'][usuario], json={'confirmar': True})
+    assert cancelamento.status_code == 200
+    arquivos = list(config.EMAIL_DIR.glob('*.eml'))
+    assert len(arquivos) == 2
+    situacoes = set()
+    for arquivo in arquivos:
+        mensagem = BytesParser(policy=policy.default).parsebytes(arquivo.read_bytes())
+        conteudo = mensagem.get_content()
+        assert mensagem['To'] == base['usuarios'][usuario]['email']
+        assert f'Apartamento: Bloco {bloco}, número 101' in conteudo
+        assert amanha in conteudo
+        assert '10:00:00 às 11:00:00' in conteudo
+        situacoes.add(mensagem['Subject'])
+    assert situacoes == {'CondoFit - Reserva ativa', 'CondoFit - Reserva cancelada'}
 
 
 @pytest.mark.parametrize('entrada', [

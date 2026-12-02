@@ -86,8 +86,9 @@ def criar_reserva(usuario, data, inicio):
     fim = validar_horario(data, inicio)
     if dados.obter_reserva_ativa(apartamento_id, data):
         raise ErroNegocio(409, 'Apartamento já possui reserva ativa nessa data')
+    apartamento = dados.obter_apartamento(apartamento_id)
     reserva = dados.criar_reserva(usuario['id'], apartamento_id, data, inicio, fim)
-    reserva['notificacao'] = email_adapter.notificar(reserva, usuario)
+    reserva['notificacao'] = email_adapter.notificar(reserva, usuario, apartamento)
     return reserva
 
 
@@ -109,10 +110,13 @@ def cancelar_reserva(usuario, reserva_id):
         raise ErroNegocio(409, 'Reserva já cancelada')
     if datetime.combine(reserva['data'], reserva['hora_inicio'], config.FUSO) <= agora():
         raise ErroNegocio(409, 'Não é possível cancelar uma reserva que já começou')
+    apartamento = dados.obter_apartamento(apartamento_id)
     reserva_cancelada = dados.cancelar_reserva(reserva_id, apartamento_id, usuario['id'])
     if not reserva_cancelada:
         raise ErroNegocio(409, 'Reserva já cancelada por outra solicitação')
-    reserva_cancelada['notificacao'] = email_adapter.notificar(reserva_cancelada, usuario)
+    reserva_cancelada['notificacao'] = email_adapter.notificar(
+        reserva_cancelada, usuario, apartamento
+    )
     return reserva_cancelada
 
 

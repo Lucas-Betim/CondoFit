@@ -46,6 +46,7 @@ def test_duracao_calculada_e_uma_hora():
 def test_reserva_valida_notifica_depois_da_gravacao(monkeypatch):
     chamadas = []
     monkeypatch.setattr(dados, 'obter_reserva_ativa', lambda *args: None)
+    monkeypatch.setattr(dados, 'obter_apartamento', lambda *args: {'bloco': 'A', 'numero': '101'})
 
     def gravar(*args):
         chamadas.append('banco')
@@ -66,6 +67,7 @@ def test_reserva_valida_notifica_depois_da_gravacao(monkeypatch):
 
 def test_falha_no_banco_nao_notifica(monkeypatch):
     monkeypatch.setattr(dados, 'obter_reserva_ativa', lambda *args: None)
+    monkeypatch.setattr(dados, 'obter_apartamento', lambda *args: {'bloco': 'A', 'numero': '101'})
 
     def falhar(*args):
         raise ErroNegocio(409, 'conflito')
@@ -90,6 +92,7 @@ def test_cancelamento_isolado_do_banco_e_email(monkeypatch):
     reserva = {'id': 1, 'apartamento_id': 10, 'situacao': 'ativa',
                'data': date(2027, 1, 21), 'hora_inicio': time(10)}
     monkeypatch.setattr(dados, 'obter_reserva', lambda *args: reserva)
+    monkeypatch.setattr(dados, 'obter_apartamento', lambda *args: {'bloco': 'A', 'numero': '101'})
     monkeypatch.setattr(dados, 'cancelar_reserva', lambda *args: {**reserva, 'situacao': 'cancelada'})
     monkeypatch.setattr(email_adapter, 'notificar', lambda *args: 'enviado')
     resposta = servicos.cancelar_reserva({'id': 1, 'apartamento_id': 10, 'administrador': False}, 1)

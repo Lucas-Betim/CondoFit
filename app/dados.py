@@ -179,7 +179,11 @@ def listar_reservas_apartamento(apartamento_id):
 def listar_reservas_data(data):
     with conectar() as conexao:
         return conexao.execute(
-            'SELECT * FROM reservas WHERE data = %s ORDER BY hora_inicio, id', (data,)
+            '''SELECT reservas.*, apartamentos.bloco, apartamentos.numero
+               FROM reservas
+               JOIN apartamentos ON apartamentos.id = reservas.apartamento_id
+               WHERE reservas.data = %s ORDER BY reservas.hora_inicio, reservas.id''',
+            (data,),
         ).fetchall()
 
 
