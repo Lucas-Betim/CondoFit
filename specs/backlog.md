@@ -33,7 +33,7 @@ Cada história possui uma única definição no catálogo.
 | 2 | HU-09 | Registro central e transacional em cadastros, reserva, cancelamento e manutenção (RF-10/RNF-05), incluindo autoria do bootstrap. | 5 SP | ITEM-MIG-01 e identidade existente | Implementado, verificado localmente e integrado à `main` pelo PR #12. |
 | 3 | HU-08 (incremento) | Concluir apenas edição/encerramento de manutenção e registrar seus eventos (RF-09). | 2 SP restantes, aceitos no plano | HU-09 e manutenção existente | Implementado, verificado localmente e integrado à `main` pelo PR #12. Não somar novamente os 5 SP originais. |
 | 4 | HU-10 | Consulta autorizada, filtros, paginação e campos seguros (RF-11/RNF-06). | 3 SP | HU-09 | Implementado, verificado localmente e integrado à `main` pelo PR #12. |
-| 5 | ITEM-QUAL-01 | Automatizar casos do histórico e verificar migração, rollback, autorização, concorrência, p95 e regressão completa; registrar resultados. | 3 SP | RF-09/10/11 implementados | Testes técnicos locais executados em 02/12; conferência final independente de qualidade permanece pendente até haver evidência de conclusão. |
+| 5 | ITEM-QUAL-01 | Automatizar casos do histórico e verificar migração, rollback, autorização, concorrência, p95 e regressão completa; registrar resultados. | 3 SP | RF-09/10/11 implementados | Verificação técnica e documentação de qualidade concluídas: [resultados](../docs/resultados-teste.md) e [registro de qualidade](../docs/registro-revisao-qualidade.md), integrado pelo PR #13. A suíte atual tem 97 testes aprovados. A revisão independente do PR #17 é uma pendência separada abaixo. |
 
 **Esforço adicional aceito: 16 SP**, incluindo 2 SP restantes da edição de manutenção já prevista, sem reaplicar o total antigo à base já implementada. São 14 SP de novos itens e 2 SP da conclusão técnica da HU-08. Não somar 16 aos 7 SP antigos como se fossem demandas independentes.
 
@@ -44,41 +44,45 @@ Cada história possui uma única definição no catálogo.
 - **Fora do escopo:** frontend, pagamentos, controle físico, calendário externo, edição direta de reserva e exclusão física de registros de negócio.
 - **Decisão para a sprint atual:** incluir os cinco trabalhos acima (16 SP). Manter as funcionalidades básicas; nenhum item aprovado é retirado ou adiado por esta decisão. Os itens fora do escopo continuam fora.
 - **Acompanhamento:** Rafael acompanha tarefas, impedimentos e revisões; Gabriela confirma a prioridade de execução com os POs. A integração do backend ocorreu pelo **PR #12**, conforme o histórico do GitHub. A conclusão da integração não substitui a conferência documental, a revisão humana registrada nem a validação final independente de qualidade.
-- **Uso de IA:** Codex; consumo por tarefa não medido e sem uso da cota do Copilot. Não há orçamento numérico de créditos acordado registrado; não inventar esse valor.
+- **Uso de IA:** Codex, com consumo e limitações registrados em [registro-ia.md](../docs/registro-ia.md). O controle de orçamento e os riscos estão abaixo; não foi atribuído valor retroativo fictício a tokens ou assinaturas.
 
-O histórico foi implementado e verificado localmente em 02/12, conforme [resultados-historico.md](../docs/resultados-historico.md), e integrado à `main` pelo PR #12. A revisão humana deve ser documentada com os nomes reais dos revisores e as referências dos PRs revisados. A validação final dos POs/qualidade e a conferência documental devem permanecer com seus próprios estados e evidências.
+O histórico foi implementado e verificado em 02/12 e integrado pelo PR #12. Os PRs #17, #13 e #18 acrescentaram, respectivamente, as correções de bloco/número, a documentação de qualidade e o complemento de produto. A referência deste fechamento é [main 6aee6bb](https://github.com/Lucas-Betim/CondoFit/commit/6aee6bb8cb0335e2c6fcea1c3c760ddb7bc6c98e), com [CI aprovado](https://github.com/Lucas-Betim/CondoFit/actions/runs/46983509209). Revisão humana, validação técnica e envio ao Classroom têm estados separados.
 
 ## Riscos e acompanhamento de IA
 
 | Risco | Impacto | Ação de acompanhamento |
-|---|---|---|
-| Código gerado por IA conter erros | Alto | Revisão humana e execução de testes antes da integração. |
-| Dependência excessiva de ferramentas de IA | Médio | Garantir que os autores compreendam e expliquem o código entregue. |
-| Consumo de créditos não mensurado | Médio | Registrar o consumo quando a ferramenta disponibilizar os dados. |
-| Limitação de cota do Copilot | Médio | Não depender da revisão automatizada como única forma de revisão. |
+| --- | --- | --- |
+| Código gerado por IA conter erros | Alto | Executar os testes, conferir a spec e registrar revisão humana; o CI não substitui o revisor. |
+| Dependência excessiva de ferramentas de IA | Médio | Cada integrante deve conseguir explicar o fluxo, a arquitetura e os testes para a prova sem IA. |
+| Consumo de créditos não mensurado | Médio | Usar os recursos disponíveis e registrar os dados quando fornecidos pela ferramenta; não estimar cobrança retroativa sem evidência. |
+| Limitação de cota do Copilot | Médio | Não depender da revisão automática; os comentários de falta de cota não equivalem a aprovação. |
+| Revisão do PR #17 feita somente pelo autor | Alto | Obter e registrar conferência real de outro integrante, com data atual, sem simular aprovação anterior ao merge. |
+| Entrega real do RF-04 não demonstrada | Médio | Manter a limitação explícita. Lucas Betim decidiu manter a configuração atual sem provedor SMTP externo; arquivos e simulação não comprovam recebimento. |
+| Alterações posteriores modificarem uma atividade já enviada | Alto | Preservar `entrega-b02e05` no commit 8384647 e `entrega-parcial-01`; continuar o projeto final nas branches de trabalho e na `main`. |
 
 ### Orçamento e utilização
 
-- Ferramenta utilizada: Codex.
-- Consumo por tarefa: não mensurado.
-- Cota do GitHub Copilot: não utilizada.
-- Orçamento financeiro de IA: não há valor acordado registrado.
-- Responsável pelo acompanhamento: Scrum Master.
+- Ferramenta principal: Codex, com os recursos já disponíveis. Nas execuções técnicas registradas para esta etapa não houve contratação adicional.
+- Consumo em tokens/créditos por tarefa: não disponibilizado pela sessão. O [registro de IA](../docs/registro-ia.md) informa o trabalho observável, como sessões e execuções de testes.
+- Revisão automática do Copilot: houve tentativas sem sucesso por falta de cota; não foram tratadas como revisão humana nem como comprovação de gasto.
+- Orçamento financeiro acordado pelo grupo: não foi informado um valor. Não atribuímos custo zero às assinaturas existentes nem inventamos um orçamento aprovado.
+- Controle operacional: não há autorização nesta tarefa para novas compras, créditos ou planos pagos. Qualquer gasto adicional depende de decisão humana prévia, com valor e responsável registrados antes da contratação.
+- Responsável pelo acompanhamento: Rafael, como Scrum Master. A ausência de medição limita o cálculo do custo total; não limita o registro dos testes e das decisões tomadas.
 
-Não há dados suficientes para calcular o custo total
-ou estimar retroativamente o consumo de créditos.
+Esses dados registram o uso conhecido e a regra de controle desta etapa, não uma estimativa retroativa de cobrança.
 
 ## Lista de tarefas (atualizada em 02/12/2026 por Rafael)
 
 Marcar como concluído somente com evidência (PR aprovado, resultado de teste ou registro no repositório).
 
 - [x] Implementação do histórico e da edição/encerramento de manutenção, com verificação técnica local (Lucas Betim e Lavínia), em 02/12.
-- [x] Revisão humana dos PRs, por integrante diferente do autor.
+- [ ] Completar a evidência de revisão independente do PR #17 por outro integrante; a conferência do autor não substitui esse item. As revisões informadas dos PRs #13/#16 estão no [registro humano](../docs/registro-revisao-humana.md).
 - [x] Validação das regras, da prioridade e do comportamento entregue (Gabriela).
 - [x] Conferência de alinhamento entre requisitos, histórias e backlog (Lucas Claro).
-- [x] Verificação final de qualidade, com testes, relatório e CI (Lavínia), até 03/12 às 9h.
-- [x] Integração dos PRs aprovados na `main`, incluindo o backend pelo PR #12.
-- [x] Conferência de documentos e links na `main` (Rafael), até 03/12 às 11h.
+- [x] Verificação técnica e documentação de qualidade integradas pelo PR #13; resultados em [registro de qualidade](../docs/registro-revisao-qualidade.md) e [resultados dos testes](../docs/resultados-teste.md).
+- [x] Código e documentos dos PRs #12, #13, #16, #17 e #18 integrados à `main`; isso não declara aprovação independente onde ela não foi registrada.
+- [x] Documentos de fechamento e referências conferidos na versão preparada no PR #19; revisão humana final do PR continua no item seguinte.
+- [ ] Revisão e aprovação humana do PR #19, com CI do commit final aprovado, antes da integração.
 - [ ] Envio do link da `main` na atividade do Classroom, um por grupo (Rafael), até 03/12 às 11h.
 
 ## Responsáveis e prazos acordados em 01/12/2026
@@ -90,7 +94,7 @@ Horários de Brasília (America/Sao_Paulo). Os prazos são compromissos de plane
 | Lucas Betim — arquitetura/backend | Implementar migração, registro e consulta do histórico e edição/encerramento de manutenção (ITEM-MIG-01, HU-09, HU-10 e incremento HU-08), seguindo o ADR-002. Elaborar testes com Lavínia durante o desenvolvimento. | 02/12/2026, fim da tarde. | Código e testes no PR, com resultados reais. PR #12 integrado à `main`. |
 | Gabriela — Product Owner | Conferir regras e permissões do histórico, confirmar prioridade e validar o comportamento entregue. | Regras/prioridade até 02/12/2026 pela manhã; nova validação após implementação, antes da integração. | Verificação inicial no [relatório de produto](../docs/Relatório-Testes.md), PR #16. Complemento técnico solicitado por Lucas Betim: 25 chamadas HTTP locais na referência 590320e; envio SMTP externo ainda pendente. |
 | Lucas Claro — apoio ao PO | Conferir alinhamento entre requisitos, histórias e backlog; apoiar a validação de criação, edição, cancelamento e consulta. | 02/12/2026. | Conferência de consistência e fluxos complementares registrada no [relatório de produto](../docs/Relatório-Testes.md), a pedido de Lucas Betim; sem atribuir nova execução a Lucas Claro. |
-| Lavínia — qualidade | Preparar e automatizar testes com Lucas Betim, executar os casos do histórico e regressão, registrar resultados e apontar falhas. | Preparação durante 02/12/2026; verificação final até 03/12/2026 às 9h. | Testes, relatório e CI; distinguir aprovado, reprovado e não executado. |
-| Rafael — Scrum Master | Acompanhar este plano, cobrar pendências, coordenar revisões dos PRs e conferir documentos/links da entrega. Os autores integram somente após aprovação de outro integrante e CI aprovado. | Acompanhamento desde 01/12/2026; fechamento da entrega até 03/12/2026 às 11h. | Pendências e revisões acompanhadas; link final conferido. |
+| Lavínia — qualidade | Preparar e automatizar testes com Lucas Betim, executar os casos do histórico e regressão, registrar resultados e apontar falhas. | Preparação durante 02/12/2026; verificação final até 03/12/2026 às 9h. | Documentação integrada pelo PR #13, [registro de qualidade](../docs/registro-revisao-qualidade.md) e [97 testes](../docs/resultados-teste.md); revisão independente do PR #17 acompanhada separadamente. |
+| Rafael — Scrum Master | Acompanhar este plano, cobrar pendências, coordenar revisões dos PRs e conferir documentos/links da entrega. Os autores integram somente após aprovação de outro integrante e CI aprovado. | Acompanhamento desde 01/12/2026; fechamento da entrega até 03/12/2026 às 11h. | Riscos, orçamento e estados atualizados no PR #19; a versão corrigida com apoio do Codex, a pedido de Lucas Betim, aguarda revisão humana. O envio no Classroom continua pendente. |
 
 Até 03/12 às 9h, a verificação final deve deixar tempo para corrigir falhas e revisar antes do fechamento às 11h; o marco do professor é às 12h. Os testes acompanham a implementação e não ficam todos para o último dia. Reutilizar as branches existentes adequadas e preservar as correções documentais já consolidadas.

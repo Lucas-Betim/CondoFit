@@ -1,11 +1,9 @@
 # Executar o backend do CondoFit
 
-A mudança surpresa está integrada à main pelo PR #12:
-histórico transacional, consulta autorizada e
-edição/encerramento de manutenção.
+A aplicação utiliza funções em português, schemas Pydantic e SQL direto: rotas → serviços → dados → PostgreSQL. O envio de e-mail passa pelo Adapter.
 
-Consulte os resultados técnicos para conhecer os testes
-e as verificações realizados.
+O backend e a mudança surpresa estão integrados à `main`: histórico transacional, consulta autorizada e edição/encerramento de manutenção pelo PR #12, com as correções de bloco/número pelo PR #17. Consulte os [resultados técnicos](resultados-historico.md) e as [correções RF-04/RF-05](resultados-teste.md). Os registros de revisão e as pendências do fechamento estão no [backlog](../specs/backlog.md).
+
 ## 1. Preparar o Python
 
 Requisitos: Python 3.12 e PostgreSQL 18, versões usadas na verificação. Execute na raiz do repositório, pelo PowerShell:

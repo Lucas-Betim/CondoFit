@@ -4,12 +4,7 @@ Projeto final de Engenharia de Software.
 
 ## Executar o backend
 
-A implementação básica está disponível nesta branch. Veja o [passo a passo de instalação, banco, administrador e uso da API](docs/executar-backend.md). A implementação do backend está disponível na branch main.
-O histórico de alterações e a edição/encerramento de
-manutenção foram integrados pelo PR #12 em 02/12/2026.
-
-Consulte o passo a passo de instalação, configuração
-do banco de dados, administrador e utilização da API.
+O backend, o histórico de alterações e a edição/encerramento de manutenção estão implementados e integrados à `main`. Veja o [passo a passo de instalação, banco, administrador e uso da API](docs/executar-backend.md). O PR #12 integrou o histórico; o PR #17 acrescentou bloco e número do apartamento no e-mail e na consulta administrativa.
 
 ## Documentação
 
@@ -76,11 +71,13 @@ Uma funcionalidade será considerada pronta quando atender a todos os seguintes 
 - [ADR-002 aceito em 30/11/2026](docs/adr/ADR-002-historico-alteracoes.md).
 - [Parecer técnico sobre o PR #10](docs/revisao-pr-10.md).
 
-A decisão arquitetural está aceita. Registro/consulta de eventos e edição/encerramento de manutenção foram implementados em 02/12. Consulte os [resultados técnicos e o TDD](docs/resultados-historico.md) e o [relatório da refatoração](docs/relatorio-smells.md).
+A decisão arquitetural está aceita. Registro/consulta de eventos e edição/encerramento de manutenção foram implementados e integrados em 02/12. Consulte os [resultados técnicos e o TDD](docs/resultados-historico.md) e o [relatório da refatoração](docs/relatorio-smells.md).
 
 A consolidação documental de 01/12 preserva as contribuições de produto e qualidade: [RF-10/RF-11 e RNF-05/06](specs/requisitos.md), [catálogo único](specs/historias.md), [backlog com proposta técnica de esforço](specs/backlog.md) e [casos de teste do histórico](docs/casos-de-testes-historico.md). O plano de 16 SP, responsáveis e prazos está registrado no backlog conforme confirmação de Lucas Betim em 01/12. Implementação e verificação técnica local concluídas em 02/12.
 
 ## Status da integração
-O backend e as alterações relacionadas ao histórico de eventos e à edição/encerramento de manutenção foram integrados à branch main pelo PR #12.
+O backend e o histórico foram integrados pelo PR #12. As correções de RF-04/RF-05 entraram pelo PR #17; os documentos de qualidade, pelo PR #13; e o complemento de produto e das revisões informadas, pelo PR #18. A referência da `main` usada neste fechamento é `6aee6bb`, com CI aprovado e suíte de 97 testes.
 
-A integração do PR não substitui a conferência documental, o registro nominal das revisões humanas nem a validação final independente de qualidade. Consulte o [backlog do produto](specs/backlog.md) e o [registro de revisão humana](docs/registro-revisao-humana.md) para acompanhar essas evidências.
+A integração não substitui a revisão humana. A conferência de qualidade está em [registro-revisao-qualidade.md](docs/registro-revisao-qualidade.md) e a validação complementar de produto está no [relatório de testes](docs/Relatório-Testes.md). O [registro de revisão humana](docs/registro-revisao-humana.md) distingue revisões informadas de conferência do próprio autor: o PR #17 ainda precisa de registro independente. O [backlog](specs/backlog.md) mantém as pendências de fechamento.
+
+O envio de e-mail permanece em modo de arquivo ou SMTP configurável. Não foi configurado nem validado um provedor externo para esta entrega; o RF-04 não tem entrega real ao destinatário demonstrada. Essa limitação é mantida nos relatórios, sem alterar o requisito para considerá-lo integralmente atendido.
