@@ -60,13 +60,3 @@ A conta de demonstração fornecida é de morador. Para verificar os critérios 
 | **CT-HIS-15/16** | A migração preserva o acervo anterior sem criar autoria retroativa. O teste do histórico mede 100 consultas sobre 10.000 eventos e verifica p95 inferior a 2.000 ms. |
 
 Testes executáveis. [Integração da base](https://github.com/Lucas-Betim/CondoFit/blob/aa26b36f297927d6296230e8cc9a421b39455288/tests/test_integracao.py) e [integração do histórico](https://github.com/Lucas-Betim/CondoFit/blob/aa26b36f297927d6296230e8cc9a421b39455288/tests/test_historico_integracao.py).
-
-## Melhorias e critérios de reteste
-
-1. **Completar a listagem por data (RF-05).** O OpenAPI de GET /reservas retorna apartamento_id. O requisito pede bloco e número. A consulta atual lê só reservas e o teste confere a quantidade. Retestar com unidades de mesmo número em blocos diferentes e conferir a identificação em cada linha. [Contrato publicado](https://condofit-six.vercel.app/openapi.json)
-
-2. **Validar a entrega de e-mail (RF-04).** Usar caixa de homologação que receba mensagens. Conferir se chegam as confirmações de criação e cancelamento, com bloco, número, data, intervalo e estado. A resposta da API não identifica a causa da falha.
-
-3. **Medir o cancelamento (RNF-01).** A medição atual cobre criação e consulta. Cronometrar também cancelamentos confirmados de reservas independentes, registrar amostra e p95 e aplicar a meta de menos de 2.000 ms.
-
-4. **Conciliar o plano de qualidade.** O plano no PR #13, revisão b6005eb, descreve os testes de histórico como futuros e também registra 94 aprovações. Atualizar o texto com o commit e o CI corretos. Completar o roteiro da Vercel com administrador e dois apartamentos de teste. [PR de qualidade](https://github.com/Lucas-Betim/CondoFit/pull/13)
