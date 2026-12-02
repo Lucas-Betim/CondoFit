@@ -1,8 +1,8 @@
 # Executar o backend do CondoFit
 
-Esta branch implementa a base das histórias HU-01 a HU-08. A aplicação utiliza funções em português, schemas Pydantic e SQL direto: rotas → serviços → dados → PostgreSQL. O envio de e-mail passa pelo Adapter.
+A aplicação utiliza funções em português, schemas Pydantic e SQL direto: rotas → serviços → dados → PostgreSQL. O envio de e-mail passa pelo Adapter.
 
-A mudança surpresa está implementada nesta branch: histórico transacional, consulta autorizada e edição/encerramento de manutenção. A integração na main depende de revisão humana. Veja os [resultados técnicos](resultados-historico.md).
+O backend e a mudança surpresa estão integrados à `main`: histórico transacional, consulta autorizada e edição/encerramento de manutenção pelo PR #12, com as correções de bloco/número pelo PR #17. Consulte os [resultados técnicos](resultados-historico.md) e as [correções RF-04/RF-05](resultados-teste.md). Os registros de revisão e as pendências do fechamento estão no [backlog](../specs/backlog.md).
 
 ## 1. Preparar o Python
 
