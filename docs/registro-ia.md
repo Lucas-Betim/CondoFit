@@ -36,3 +36,10 @@ Confirmei nesta conversa que a equipe aceitou os 16 SP e que a mudança cabe na 
 **Consumo aproximado verificável:** uma sessão de implementação, aproximadamente 13 minutos desde o primeiro teste até este registro, com cinco execuções locais do pytest (red, green e três verificações completas, incluindo a primeira com defeito). Isso descreve trabalho observado, não cobrança de tokens. A sessão não fornece consumo por tarefa em tokens/créditos; não atribuí um número fictício. Não usei cota do Copilot nem contratei créditos ou dependências adicionais. Foram usadas as dependências já instaladas.
 
 **Responsabilidade e revisão:** eu, Lucas Betim, sou o responsável humano pela alteração; aceitação deste código pelo grupo ainda depende da revisão registrada no PR e da validação final de produto/qualidade. Esta execução automatizada não substitui a revisão dos integrantes.
+
+
+## Simplificação didática - 02/12/2026
+
+**Pedido:** aproximar a leitura dos exemplos pessoais de Lucas Betim, usando nomes didáticos e testar novamente. Usei Codex para expandir compreensões, lambda, expressões condicionais, geradores e passagem compacta de argumentos em quatro módulos existentes. Aceitei passos explícitos com `if`/`for` e nomes que descrevem o conteúdo das variáveis, mesmo aumentando o número de linhas. Mantive os mecanismos de segurança e consistência, pois removê-los mudaria os requisitos.
+
+**Resultado:** 94 testes aprovados sem alterar seus critérios, lint/compilação aprovados e 13 chamadas HTTP reais verificadas. A revisão está em relatorio-smells.md e resultados-historico.md. Consumo observável: uma sessão de simplificação, uma execução local da suíte completa e um fluxo HTTP; tokens/créditos por tarefa não são informados pela sessão. Sem dependências novas, cota do Copilot, aprovação humana simulada ou merge na main.

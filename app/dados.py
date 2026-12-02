@@ -57,8 +57,10 @@ def criar_usuario(nome, email, senha_hash, apartamento_id=None, administrador=Fa
                    RETURNING id, nome, email, apartamento_id, administrador''',
                 (nome, email, senha_hash, apartamento_id, administrador),
             ).fetchone()
-            autor = usuario['id'] if autor_id is None else autor_id
-            historico.registrar(conexao, 'usuario', usuario, autor,
+            autor_do_cadastro = autor_id
+            if autor_do_cadastro is None:
+                autor_do_cadastro = usuario['id']
+            historico.registrar(conexao, 'usuario', usuario, autor_do_cadastro,
                                'CRIACAO', origem=origem)
             return usuario
     except UniqueViolation:
@@ -219,30 +221,41 @@ def obter_bloqueio(bloqueio_id):
 
 def alterar_bloqueio(bloqueio_id, autor_id, motivo=None, hora_fim=None, encerrar=False):
     with conectar() as conexao:
-        dados_data = conexao.execute('SELECT data FROM bloqueios WHERE id = %s',
-                                    (bloqueio_id,)).fetchone()
-        if not dados_data:
+        informacoes_do_bloqueio = conexao.execute(
+            'SELECT data FROM bloqueios WHERE id = %s', (bloqueio_id,),
+        ).fetchone()
+        if not informacoes_do_bloqueio:
             return None
-        bloquear_dia(conexao, dados_data['data'])
-        anterior = conexao.execute(
+        bloquear_dia(conexao, informacoes_do_bloqueio['data'])
+        bloqueio_antes_da_alteracao = conexao.execute(
             '''SELECT * FROM bloqueios WHERE id = %s AND situacao = 'ativo'
                AND data + hora_fim > timezone(%s, clock_timestamp()) FOR UPDATE''',
             (bloqueio_id, config.FUSO.key),
         ).fetchone()
-        if not anterior:
+        if not bloqueio_antes_da_alteracao:
             return None
-        alterado = conexao.execute(
+
+        nova_situacao = 'ativo'
+        acao_no_historico = 'EDICAO'
+        if encerrar:
+            nova_situacao = 'encerrado'
+            acao_no_historico = 'EXCLUSAO_LOGICA'
+
+        # COALESCE mantém o valor atual quando o campo não foi enviado.
+        bloqueio_depois_da_alteracao = conexao.execute(
             '''UPDATE bloqueios SET motivo = COALESCE(%s, motivo),
                hora_fim = COALESCE(%s, hora_fim), situacao = %s
                WHERE id = %s AND COALESCE(%s, hora_fim) > hora_inicio
                AND COALESCE(%s, hora_fim) <= hora_fim RETURNING *''',
-            (motivo, hora_fim, 'encerrado' if encerrar else 'ativo', bloqueio_id,
+            (motivo, hora_fim, nova_situacao, bloqueio_id,
              hora_fim, hora_fim),
         ).fetchone()
-        if alterado:
-            historico.registrar(conexao, 'bloqueio', alterado, autor_id,
-                               'EXCLUSAO_LOGICA' if encerrar else 'EDICAO', anterior)
-        return alterado
+        if bloqueio_depois_da_alteracao:
+            historico.registrar(
+                conexao, 'bloqueio', bloqueio_depois_da_alteracao, autor_id,
+                acao_no_historico, bloqueio_antes_da_alteracao,
+            )
+        return bloqueio_depois_da_alteracao
 
 
 def consultar_historico(filtros, apartamento_id=None):

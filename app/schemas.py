@@ -121,10 +121,13 @@ class BloqueioEditar(Modelo):
 
     @model_validator(mode='after')
     def alteracao_informada(self):
-        if not self.model_fields_set or any(
-            getattr(self, campo) is None for campo in self.model_fields_set
-        ):
+        alteracoes_informadas = self.model_dump(exclude_unset=True)
+        if not alteracoes_informadas:
             raise ValueError('Informe motivo ou hora_fim com um valor válido')
+
+        for valor in alteracoes_informadas.values():
+            if valor is None:
+                raise ValueError('Informe motivo ou hora_fim com um valor válido')
         return self
 
 
@@ -149,7 +152,9 @@ class HistoricoFiltros(Modelo):
 
     @model_validator(mode='after')
     def intervalo_valido(self):
-        if self.inicio is not None and self.fim is not None and self.inicio > self.fim:
+        if self.inicio is None or self.fim is None:
+            return self
+        if self.inicio > self.fim:
             raise ValueError('O início não pode ser posterior ao fim')
         return self
 

@@ -50,3 +50,12 @@ RNF-06: **10.000 eventos sintéticos**, 100 consultas HTTP sequenciais via TestC
 Também iniciei o Uvicorn real em uma porta local temporária, apliquei a instalação em um schema exclusivo do banco de teste e executei **13 chamadas HTTP reais**: saúde, login de administrador, cadastro de apartamento/morador, login do morador, reserva, consulta de eventos, cancelamento, criação/edição/encerramento de manutenção, consulta administrativa e OpenAPI. O fluxo passou; o processo foi encerrado e o schema de teste removido. E-mail permaneceu em arquivo local, sem envio externo.
 
 Não executei envio SMTP externo, não fiz deploy nem integrei na main. Os testes e este registro não substituem a revisão de outro integrante, a validação dos POs ou a conferência final de qualidade da Lavínia. Scripts que alterem diretamente o banco ficam fora da auditoria da aplicação, conforme ADR-002.
+
+
+## Verificação após simplificação didática - 02/12/2026
+
+Depois de substituir expressões compactas por passos e nomes mais explícitos em histórico, serviços, schemas e dados, os mesmos **94 testes passaram**, zero falhas e zero ignorados; relatório com 62.96 s. Nenhum teste ou critério foi alterado nesta tarefa. `ruff check app tests`, `compileall -q app` e `git diff --check` passaram.
+
+RNF-06 foi medido novamente: p95 **158.426 ms**, com os mesmos 10.000 eventos, 100 requisições sequenciais e páginas de 20. Também repeti o fluxo de **13 chamadas HTTP ao Uvicorn real**, com sucesso, usando schema exclusivo do banco de teste e e-mail em arquivo local. O servidor temporário foi encerrado e o schema removido. O aviso de depreciação de Starlette/TestClient permanece sem causar falha.
+
+Esta revisão de legibilidade preserva o comportamento verificado. Revisão por outro integrante e integração na main continuam etapas separadas.
