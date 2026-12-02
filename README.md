@@ -73,4 +73,9 @@ Uma funcionalidade será considerada pronta quando atender a todos os seguintes 
 
 A decisão arquitetural está aceita. Registro/consulta de eventos e edição/encerramento de manutenção foram implementados em 02/12. Consulte os [resultados técnicos e o TDD](docs/resultados-historico.md) e o [relatório da refatoração](docs/relatorio-smells.md). A implementação aguarda revisão humana antes da integração.
 
-A consolidação documental de 01/12 preserva as contribuições de produto e qualidade: [RF-10/RF-11 e RNF-05/06](specs/requisitos.md), [catálogo único](specs/historias.md), [backlog com proposta técnica de esforço](specs/backlog.md) e [casos de teste do histórico](docs/casos-de-testes-historico.md). O plano de 16 SP, responsáveis e prazos está registrado no backlog conforme confirmação de Lucas Betim em 01/12. Implementação e verificação técnica local concluídas em 02/12; revisão humana, validação final de qualidade/produto e integração na main permanecem pendentes.
+A consolidação documental de 01/12 preserva as contribuições de produto e qualidade: [RF-10/RF-11 e RNF-05/06](specs/requisitos.md), [catálogo único](specs/historias.md), [backlog com proposta técnica de esforço](specs/backlog.md) e [casos de teste do histórico](docs/casos-de-testes-historico.md). O plano de 16 SP, responsáveis e prazos está registrado no backlog conforme confirmação de Lucas Betim em 01/12. Implementação e verificação técnica local concluídas em 02/12.
+
+## Status da integração
+O backend e as alterações relacionadas ao histórico de eventos e à edição/encerramento de manutenção foram integrados à branch main pelo PR #12.
+
+A integração do PR não substitui a conferência documental, o registro nominal das revisões humanas nem a validação final independente de qualidade. Consulte o [backlog do produto](specs/backlog.md) e o [registro de revisão humana](docs/registro-revisao-humana.md) para acompanhar essas evidências.
