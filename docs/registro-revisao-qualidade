@@ -15,7 +15,7 @@ Registrar a conferência final da documentação e das evidências de testes do 
 - [x] O documento de resultados dos testes preserva os registros já existentes na branch `main`.
 - [x] Os resultados dos testes de histórico e manutenção estão documentados.
 - [x] Os casos de teste documentados estão coerentes com os resultados apresentados.
-- [ ] Não existem informações desatualizadas afirmando que testes implementados e executados não existem ou não foram realizados.
+- [x] Não existem informações desatualizadas afirmando que testes implementados e executados não existem ou não foram realizados.
 - [x] Os documentos e links estão organizados e acessíveis.
 - [x] O resultado do GitHub Actions foi conferido no commit analisado.
 
