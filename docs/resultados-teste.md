@@ -1,85 +1,61 @@
-# Plano de Testes
+# Resultados técnicos do histórico e da manutenção
 
-## 1. Objetivo
+Autor: Lucas Betim. Execução local: **02/12/2026**. Código e testes com apoio do Codex; não é uma aprovação humana em nome dos colegas.
 
-Definir como serão verificados os requisitos funcionais e não funcionais do CondoFit, garantindo que as funcionalidades atendam aos critérios de aceitação das histórias priorizadas no backlog.
+## Execução e ambiente
 
-## 2. O que será testado
+- Python 3.12.16, Windows 10, processador AMD64; PostgreSQL 18 em 127.0.0.1:55439.
+- Banco exclusivo `condofit_teste`, schemas aleatórios por execução, removidos ao final. Não usei banco da aplicação nem enviei e-mail externo.
+- Comandos: `python -m compileall -q app`, `python -m ruff check app tests` e `python -m pytest -q --junitxml=resultados.xml`, com `TEST_DATABASE_URL` apontando para o banco isolado.
+- Dependências mantidas. Há um aviso de depreciação Starlette/TestClient referente ao httpx; os testes continuam executando. `junit_family = "xunit1"` permite registrar as métricas do pytest no relatório, sem desativar testes.
 
-Serão testadas as funcionalidades de reserva, cancelamento e consulta de reservas por data, incluindo as regras de identificação do morador, limite de reservas por apartamento, duração das sessões, persistência dos dados e simultaneidade.
+## TDD registrado antes da implementação
 
-Também será verificada a latência das operações, conforme o requisito não funcional definido na mini-spec.
+O commit [eb3503f](https://github.com/Lucas-Betim/CondoFit/commit/eb3503f) contém o teste RF-11/HU-10 antes da rota. Executei `test_RF11_HU10_consulta_inicial_do_morador_sem_eventos`: falhou com **404 != 200**, porque `/historico` ainda não existia. Após implementar rota, autorização, consulta e armazenamento, o mesmo teste passou (1 aprovado). Não retrodatei commits nem inventei uma execução anterior.
 
-## 3. Níveis de teste
+## Resultado completo e refatoração
 
-- **Teste unitário:** verifica regras e funções isoladamente, utilizando substitutos para o banco de dados e o serviço de e-mail.
-- **Teste de integração:** verifica a comunicação entre as camadas e a persistência no PostgreSQL, incluindo operações simultâneas.
-- **Teste de sistema:** verifica o funcionamento integrado das funcionalidades da aplicação.
-- **Teste de aceitação:** verifica se os critérios de aceitação das histórias priorizadas foram atendidos.
+Depois da implementação corrigida: **94 testes aprovados**, zero falhas e zero ignorados. Após extrair a consulta duplicada: **94 aprovados**, zero falhas e zero ignorados, relatório com 64.67 s. A refatoração está em [relatorio-smells.md](relatorio-smells.md).
 
-## 4. Item selecionado para TDD
+Os 44 testes da base foram preservados e atualizados somente onde a identidade do autor e o estado de manutenção passaram a fazer parte do contrato. Os novos testes identificam o RF/RNF no próprio nome. As evidências abaixo são locais; a aprovação do CI deve ser conferida no commit final da branch e, depois da integração, na main.
 
-Será utilizada a HU-01 — Reservar horário na academia.
+## Rastreabilidade da mudança e critérios verificados
 
-O desenvolvimento será iniciado pela regra que impede mais de uma reserva ativa por apartamento na mesma data. Primeiro será escrito um teste unitário que deverá falhar; em seguida, será implementada a regra até que o teste passe. Depois, o código poderá ser refatorado, mantendo os testes aprovados.
-
-A situação de dez tentativas simultâneas será verificada separadamente por teste de integração com PostgreSQL, garantindo que apenas uma reserva seja persistida.
-
-## 5. Registro dos resultados
-
-Os resultados das execuções serão documentados em `docs/resultados-teste.md`.
-
-Para cada teste, serão registrados a história ou requisito relacionado, o cenário, o resultado esperado, o resultado obtido, a situação (aprovado ou reprovado), a data da execução e eventuais observações.
-
-Os testes automatizados ficarão no diretório `tests/`. Quando executados pelo GitHub Actions, seus logs e relatórios também poderão ser consultados na execução correspondente. Falhas deverão ser corrigidas e os testes executados novamente.
-
-## 6. Cronograma
-
-O cronograma será organizado conforme as sprints definidas no backlog do projeto.
-
-| Sprint | Atividades |
-|---|---|
-| Sprint 1 | Revisar critérios de aceitação e preparar os casos de teste das histórias HU-01, HU-07 e HU-02. |
-| Sprint 1 | Desenvolver a reserva utilizando TDD e executar testes unitários e de integração, incluindo concorrência. |
-| Sprint 1 | Executar testes de sistema e aceitação para reserva, consulta por data e cancelamento. |
-| Sprint 1 | Registrar os resultados, corrigir falhas e atualizar a documentação. |
-| Sprint 2 | Verificar os incrementos da HU-08 (edição/encerramento) e HU-09/HU-10 (histórico); seguir o plano aceito em 01/12: preparação com desenvolvimento em 02/12 e verificação final até 03/12 às 9h, conforme backlog. |
-
-## 7. Critérios de aceitação prioritários
-
-A tabela apresenta critérios das três histórias básicas de maior prioridade no backlog consolidado: HU-05, HU-01 e HU-06. A regra de reserva da HU-01 permanece o item escolhido para TDD.
-
-| História | Critério de aceitação | Tipo de teste | Automatizável? |
+| Requisitos / casos | Teste executável | Código principal | Resultado |
 | --- | --- | --- | --- |
-| HU-05 | Validar login, expiração e logout; usar o vínculo do morador sem aceitar apartamento arbitrário. | Unitário/Integração | Sim |
-| HU-05 | Impedir cadastro administrativo por morador e acesso a reservas de outro apartamento. | Integração | Sim |
-| HU-01 | Criar uma reserva de uma hora e recusar outra ativa do mesmo apartamento/dia. | Unitário/Integração | Sim |
-| HU-01 | Dez tentativas simultâneas geram uma reserva; apartamentos diferentes podem reservar o mesmo horário. | Integração | Sim |
-| HU-06 | Solicitar e-mail após commit, com dados da reserva; falha do provedor não desfaz negócio nem afirma sucesso de envio. | Unitário/Integração | Sim |
-| HU-06 | Substituir o Adapter em testes unitários sem envio externo real. | Unitário | Sim |
+| RF-10; CT-HIS-01/04/05 | `test_RF10_CT01_criacao_tem_autor_instante_utc_e_estados` | `dados.criar_reserva`, `historico.registrar` | Aprovado. |
+| RF-03/10; CT-HIS-03 | `test_RF10_CT03_cancelamento_e_remarcacao_preservam_os_eventos` | `servicos.cancelar_reserva`, `dados.cancelar_reserva` | Aprovado. |
+| RF-09/10; CT-HIS-02/08 | `test_RF09_CT08_edicao_sem_diferenca_e_encerramento` | `servicos.alterar_bloqueio`, `dados.alterar_bloqueio` | Aprovado. |
+| RF-09/10; CT-HIS-10 | `test_RF09_CT10_edicoes_invalidas_nao_alteram_nem_auditam` e `test_RF10_CT10_recusas_e_autoria_forjada_nao_auditam` | Schemas, serviços e registro central | Aprovado. |
+| RF-11; CT-HIS-06/07 | `test_RF11_CT06_filtros_paginacao_ordem_e_consulta_sem_mutacao`, `test_RF11_CT07_isola_apartamentos_e_eventos_administrativos` e filtros inválidos | `schemas.HistoricoFiltros`, `servicos.consultar_historico`, `historico.consultar` | Aprovado. |
+| RNF-05; CT-HIS-09 | `test_RNF05_CT09_falha_real_no_insert_reverte_toda_mutacao` (sete operações) | Mesma conexão PostgreSQL em dados/histórico | Aprovado. |
+| RNF-05; CT-HIS-11 | `test_RNF05_CT11_dez_tentativas_um_evento` | Índice único diário e transação por data | Aprovado. |
+| RF-04/10; CT-HIS-12 | `test_RF10_CT12_email_falha_mas_reserva_e_eventos_permanecem` | Serviço e Adapter após commit | Aprovado. |
+| RF-09; CT-HIS-13 | Testes `test_RF09_CT13_*` de liberação e concorrência com reserva/novo bloqueio | Validação de serviço e transação por data | Aprovado. |
+| RF-10; CT-HIS-14 | `test_RF10_CT14_cadastros_bootstrap_sem_segredos`, `test_RF10_CT14_script_cria_admin_com_evento_de_bootstrap` | `dados.criar_usuario`, `app/criar_admin.py`, campos permitidos do histórico | Aprovado. |
+| RF-10; CT-HIS-15 | `test_RF10_CT15_migracao_preserva_base_antiga_sem_inventar_auditoria` e ausência de endpoints para alterar/apagar eventos | `dados.iniciar_banco`, `migrations/001_historico.sql`, rotas | Aprovado. |
+| RNF-01/06; CT-HIS-16 | `test_RNF06_CT16_p95_historico_com_dez_mil_eventos` e `test_latencia_consulta_p95_local` da base | Índices e consulta paginada; reserva com escrita de evento | Aprovado no cenário local. |
+| RNF-03/RNF-ARQ-01 | `tests/test_historico.py` e `tests/test_servicos.py` | Serviços com operações substituídas e conexão real proibida nos unitários | Aprovado. |
 
-HU-02 continua na regressão de cancelamento/remarcação e isolamento por apartamento; HU-07 continua na regressão de filtro por data e p95 inferior a 2.000 ms. Os testes existentes dessas histórias são preservados.
+Os nomes referem-se a [test_historico_integracao.py](../tests/test_historico_integracao.py), salvo quando indicado. Não são apenas casos escritos: foram executados contra PostgreSQL de teste. Os cenários documentados CT-HIS estão em [casos-de-testes-historico.md](casos-de-testes-historico.md).
 
-## Testes executáveis da base
+## Medição de consulta do histórico
 
-| História / requisito | Evidência no repositório |
-| --- | --- |
-| HU-01, RNF-ARQ-02 | [test_integracao.py](../tests/test_integracao.py): dez tentativas concorrentes, apartamentos diferentes no mesmo horário e restrições reais do PostgreSQL. |
-| HU-02, RNF-02 | [test_integracao.py](../tests/test_integracao.py): cancelamento, remarcação, preservação do histórico e recusa de outro apartamento. |
-| HU-03 e HU-04 | [test_integracao.py](../tests/test_integracao.py): disponibilidade sem bloqueio de outros apartamentos e consultas isoladas por apartamento. |
-| HU-05 | [test_integracao.py](../tests/test_integracao.py): login, expiração, logout e cadastros restritos ao administrador. |
-| HU-06 | [test_email_adapter.py](../tests/test_email_adapter.py) e [test_integracao.py](../tests/test_integracao.py): Adapter SMTP substituído em teste, arquivo .eml e falha de envio após a operação. |
-| HU-07 e RNF-01 | [test_integracao.py](../tests/test_integracao.py): consulta por data e p95 local de criação e consulta, com vinte requisições sequenciais por operação. |
-| HU-08 | [test_integracao.py](../tests/test_integracao.py): manutenção, intervalos sobrepostos e concorrência com reserva, sem cancelamento automático. |
-| RNF-ARQ-01 | [test_servicos.py](../tests/test_servicos.py): conexão real proibida nos testes unitários e operações externas substituídas. |
+RNF-06: **10.000 eventos sintéticos**, 100 consultas HTTP sequenciais via TestClient, sessão autenticada antes da medição, entidade `reserva`, intervalo UTC 2000-01-01 a 2100-01-01 e página de 20 resultados. O tempo inclui autenticação do token, serviço, consultas e resposta HTTP simulada pelo TestClient. Método: ordenar os 100 tempos e usar a 95ª observação (nearest rank).
 
-O primeiro teste da regra de uma reserva diária falhou antes da implementação porque a segunda reserva chegou à gravação. Após implementar a validação, ele passou. A proteção contra concorrência é verificada separadamente com PostgreSQL.
+**p95 obtido: 155.482 ms; meta: menor que 2.000 ms.** O valor está registrado em `RF11_RNF06_p95_ms` no JUnit. É medição local com essa carga e índices; não é prova de desempenho na internet, com SMTP real ou em qualquer volume de uso. Repetir no CI e conferir o ambiente final.
 
-A medição local não comprova desempenho sob qualquer carga e não inclui SMTP externo real. Os testes de integração exigem TEST_DATABASE_URL e usam schema exclusivo em banco de teste. O [guia de execução](executar-backend.md) explica os comandos e a distinção entre testes executados e testes ignorados por falta de configuração.
+## Limites e revisão
+
+Também iniciei o Uvicorn real em uma porta local temporária, apliquei a instalação em um schema exclusivo do banco de teste e executei **13 chamadas HTTP reais**: saúde, login de administrador, cadastro de apartamento/morador, login do morador, reserva, consulta de eventos, cancelamento, criação/edição/encerramento de manutenção, consulta administrativa e OpenAPI. O fluxo passou; o processo foi encerrado e o schema de teste removido. E-mail permaneceu em arquivo local, sem envio externo.
+
+Não executei envio SMTP externo, não fiz deploy nem integrei na main. Os testes e este registro não substituem a revisão de outro integrante, a validação dos POs ou a conferência final de qualidade da Lavínia. Scripts que alterem diretamente o banco ficam fora da auditoria da aplicação, conforme ADR-002.
 
 
-## Histórico de alterações - HU-09/HU-10 e incremento da HU-08
+## Verificação após simplificação didática - 02/12/2026
 
-Os [16 casos CT-HIS](casos-de-testes-historico.md) cobrem RF-09/10/11, RNF-05/06 e os cenários TH-01 a TH-12. Incluem criação, edição de manutenção, exclusão lógica, consulta, isolamento entre apartamentos, campos seguros, recusas sem evento, rollback, concorrência, falha de e-mail, migração e medição p95.
+Depois de substituir expressões compactas por passos e nomes mais explícitos em histórico, serviços, schemas e dados, os mesmos **94 testes passaram**, zero falhas e zero ignorados; relatório com 62.96 s. Nenhum teste ou critério foi alterado nesta tarefa. `ruff check app tests`, `compileall -q app` e `git diff --check` passaram.
 
-São casos documentados **não executados**. Os futuros `tests/test_historico.py` e `tests/test_historico_integracao.py` devem reaproveitar o banco isolado de `tests/conftest.py`; esses dois arquivos ainda não existem. O CI da base não comprova auditoria. Resultados devem distinguir teste aprovado, reprovado e não executado, com ambiente e referência do código.
+RNF-06 foi medido novamente: p95 **158.426 ms**, com os mesmos 10.000 eventos, 100 requisições sequenciais e páginas de 20. Também repeti o fluxo de **13 chamadas HTTP ao Uvicorn real**, com sucesso, usando schema exclusivo do banco de teste e e-mail em arquivo local. O servidor temporário foi encerrado e o schema removido. O aviso de depreciação de Starlette/TestClient permanece sem causar falha.
+
+Esta revisão de legibilidade preserva o comportamento verificado. Revisão por outro integrante e integração na main continuam etapas separadas.
