@@ -108,16 +108,18 @@ def bloquear_dia(conexao, data):
     conexao.execute('SELECT pg_advisory_xact_lock(28, %s)', (data.toordinal(),))
 
 
+def obter_bloqueio_sobreposto(conexao, data, inicio, fim):
+    return conexao.execute(
+        '''SELECT id FROM bloqueios WHERE data = %s AND situacao = 'ativo'
+           AND hora_inicio < %s AND hora_fim > %s LIMIT 1''', (data, fim, inicio)
+    ).fetchone()
+
+
 def criar_reserva(usuario_id, apartamento_id, data, inicio, fim):
     try:
         with conectar() as conexao:
             bloquear_dia(conexao, data)
-            bloqueio = conexao.execute(
-                '''SELECT id FROM bloqueios
-                   WHERE data = %s AND situacao = 'ativo'
-                   AND hora_inicio < %s AND hora_fim > %s''',
-                (data, fim, inicio),
-            ).fetchone()
+            bloqueio = obter_bloqueio_sobreposto(conexao, data, inicio, fim)
             if bloqueio:
                 raise ErroNegocio(409, 'Horário bloqueado para manutenção')
             reserva = conexao.execute(
@@ -197,10 +199,7 @@ def criar_bloqueio(data, inicio, fim, motivo, usuario_id):
         ).fetchone()
         if reserva:
             raise ErroNegocio(409, 'Existem reservas ativas no período; nenhuma foi cancelada')
-        bloqueio = conexao.execute(
-            '''SELECT id FROM bloqueios WHERE data = %s AND situacao = 'ativo'
-               AND hora_inicio < %s AND hora_fim > %s''', (data, fim, inicio)
-        ).fetchone()
+        bloqueio = obter_bloqueio_sobreposto(conexao, data, inicio, fim)
         if bloqueio:
             raise ErroNegocio(409, 'O período já possui bloqueio de manutenção')
         bloqueio = conexao.execute(
