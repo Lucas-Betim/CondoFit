@@ -96,3 +96,9 @@ A estratégia foi aplicada às funcionalidades básicas e aos incrementos de his
 As verificações técnicas registradas incluem testes unitários e de integração, TDD, Ruff, compilação e medições locais de latência. Os resultados são detalhados nos relatórios de execução.
 
 A execução local documentada não substitui a conferência do resultado do GitHub Actions no commit integrado à `main`, nem a revisão humana independente.
+
+## Atualização de referência - RF-04/RF-05
+
+A `main` passou a incluir as correções do PR #17 no commit [142977f](https://github.com/Lucas-Betim/CondoFit/commit/142977f4b1bf5694185cee646a2cd8b6353083ac). A suíte passou de 94 para **97 testes aprovados**, preservando os cenários anteriores. O registro de 94 testes acima permanece como resultado da versão anterior.
+
+Os e-mails de criação/cancelamento e a consulta administrativa identificam bloco e número, distinguindo A/101 de B/101. Os cenários e a execução local estão em [resultados-teste.md](resultados-teste.md), seção de RF-04/RF-05; o [CI da referência](https://github.com/Lucas-Betim/CondoFit/actions/runs/46966468344) passou. SMTP simulado e arquivo local não comprovam entrega externa. A revisão humana e o CI do commit final do PR devem ser conferidos separadamente.

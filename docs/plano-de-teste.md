@@ -1,51 +1,27 @@
-# Plano de Testes — CondoFit
+# Plano de testes — CondoFit
 
-## 1. Objetivo
+Responsável pela qualidade: Lavínia Borges da Silva. Atualização documental: 02/12/2026, com apoio do Codex solicitado por Lucas Betim.
 
-Verificar se as funcionalidades do CondoFit atendem aos requisitos funcionais e não funcionais e aos critérios de aceitação das histórias priorizadas.
+## Objetivo e prioridades
 
-## 2. Escopo
+Verificar os critérios de HU-05 (identificação), HU-01 (reserva) e HU-06 (confirmação), as três histórias básicas prioritárias. Preservar cancelamento/remarcação, consultas e manutenção; verificar HU-09/HU-10, histórico transacional e consulta autorizada. O detalhamento está no [plano completo](plano-de-teste-detalhado.md).
 
-Foram contemplados os testes de:
+## Estratégia e critérios
 
-- Reserva, cancelamento e consulta por data.
-- Identificação e autorização de moradores e administradores.
-- Limite de reservas por apartamento e data e operações simultâneas.
-- Edição e encerramento de manutenção.
-- Histórico de alterações, autoria, filtros e isolamento de dados.
-- Envio de e-mail e tratamento de falhas.
-- Integridade das operações e desempenho das consultas.
+- **Unitários:** regras e Adapter isolados, sem PostgreSQL ou envio externo.
+- **Integração:** PostgreSQL exclusivo de teste e chamadas HTTP via TestClient; verificar autenticação, permissões, limite diário, duração de uma hora e concorrência.
+- **Histórico:** verificar autoria, instante, estados, criação, edição, exclusão lógica e consulta; testar rollback, migração, paginação e isolamento entre apartamentos.
+- **Regressão e desempenho:** repetir a suíte e medir p95 nos cenários de RNF-01/RNF-06. Cobrir recusas, além de fluxos válidos.
+- **RF-04/RF-05:** distinguir A/101 de B/101 nos e-mails de criação/cancelamento e na consulta administrativa por data.
 
-## 3. Estratégia de testes
+## TDD e execução
 
-Foram utilizados os seguintes níveis:
+Os registros documentam falha antes da implementação da regra diária (HU-01) e da consulta inicial do histórico (HU-10). O teste anterior da consulta está no commit [eb3503f](https://github.com/Lucas-Betim/CondoFit/commit/eb3503f).
 
-- **Unitário:** verifica regras de negócio isoladamente, com dependências externas substituídas.
-- **Integração:** verifica a comunicação entre as camadas e a persistência no PostgreSQL, incluindo concorrência.
-- **Sistema:** verifica os fluxos integrados da aplicação.
-- **Aceitação:** verifica o atendimento aos critérios das histórias priorizadas.
-- **Regressão:** verifica se novas alterações preservam funcionalidades anteriores.
+Executar `python -m compileall -q app`, `python -m ruff check app tests` e `python -m pytest -q`, com `TEST_DATABASE_URL` de banco isolado. O CI deve executar lint e toda a suíte em cada PR e na `main`.
 
-## 4. TDD
+## Evidências e aceite
 
-O TDD foi aplicado à HU-01, referente à regra de uma reserva ativa por apartamento na mesma data, e à consulta inicial do histórico (RF-11/HU-10). Nos dois registros, o teste falhou antes da implementação e passou após sua conclusão.
+A suíte evoluiu de 44 para 94 e depois 97 testes aprovados. O [CI da main 142977f](https://github.com/Lucas-Betim/CondoFit/actions/runs/46966468344) passou. Resultados: [base e correções](resultados-teste.md), [histórico](resultados-historico.md) e [16 casos CT-HIS](casos-de-testes-historico.md).
 
-## 5. Resultados gerais
-
-Os relatórios registram:
-
-- 44 testes aprovados na regressão da base funcional.
-- 94 testes aprovados na execução posterior, incluindo histórico e manutenção.
-- Nenhuma falha ou teste ignorado na execução de 94 testes documentada.
-- Verificações de Ruff, compilação e medições locais de latência aprovadas.
-
-Os resultados são provenientes de execuções locais documentadas. A confirmação do CI deve ser consultada no GitHub Actions, no commit correspondente à versão final.
-
-## 6. Documentação e evidências
-
-- `docs/plano-de-teste-detalhado.md` — estratégia completa, critérios e evidências.
-- `docs/resultados-teste.md` — resultados dos testes da base funcional.
-- `docs/resultados-historico.md` — resultados de histórico e manutenção.
-- `docs/casos-de-testes-historico.md` — detalhamento dos 16 casos CT-HIS.
-- `tests/` — testes automatizados.
-- `.github/workflows/` — configuração do GitHub Actions.
+Registrar falhas, corrigir e repetir os testes afetados. Conferir o CI do commit final e obter revisão humana independente antes do merge. SMTP real não foi validado; testes simulados não comprovam entrega de e-mail.

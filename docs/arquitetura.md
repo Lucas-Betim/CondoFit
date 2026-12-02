@@ -14,7 +14,7 @@ flowchart TD
     A --> E[Provedor de e-mail]
 ```
 
-O cliente representa uma ferramenta que envia requisições HTTP à API. As setas indicam chamadas, e as respostas retornam pelo mesmo caminho. As consultas passam por rotas, serviços e dados, sem envio de e-mail. O backend básico está implementado nesta branch; a extensão de histórico está aprovada para implementação.
+O cliente representa uma ferramenta que envia requisições HTTP à API. As setas indicam chamadas, e as respostas retornam pelo mesmo caminho. As consultas passam por rotas, serviços e dados, sem envio de e-mail. O backend básico está implementado nesta branch; a extensão de histórico foi implementada em 02/12 conforme ADR-002, com integração ainda sujeita a revisão.
 
 ## Responsabilidades e organização da implementação
 
@@ -25,6 +25,7 @@ O cliente representa uma ferramenta que envia requisições HTTP à API. As seta
 | `app/schemas.py` | Definir formatos das entradas e saídas. |
 | `app/servicos.py` | Aplicar as regras e coordenar os casos de uso. |
 | `app/dados.py` | Consultas, persistência, conexão e transações PostgreSQL. |
+| `app/historico.py` | Registro/consulta de eventos na camada de dados, usando a conexão recebida. |
 | `app/email_adapter.py` | Traduzir a confirmação para o provedor de e-mail. |
 | `tests/` | Testes unitários e de integração. |
 
@@ -80,7 +81,7 @@ Reserva e bloqueio de manutenção usam um bloqueio transacional por data para i
 
 Horários, fuso e envio de e-mail são configuráveis. O envio em desenvolvimento gera arquivo .eml; SMTP só é utilizado quando configurado. O Adapter é chamado após a transação e falha de notificação não desfaz a reserva.
 
-Para execução e limites da verificação, consulte [Executar o backend](executar-backend.md). Esta implementação não contém o histórico de alterações da mudança surpresa.
+Para execução e limites da verificação, consulte [Executar o backend](executar-backend.md). Esta implementação contém o histórico da mudança surpresa; os testes e limites estão em [resultados-historico.md](resultados-historico.md).
 
 ## Histórico de alterações - decisão aceita
 
@@ -96,12 +97,21 @@ flowchart TD
     C --> E[E-mail após commit quando aplicável]
 ```
 
-O componente futuro `app/historico.py` pertence à camada de dados: centraliza formato, inserção e consulta; recebe a conexão de `app/dados.py` e não abre transação independente. Serviços autorizam a consulta antes de acessar os eventos. Nenhum endpoint poderá editar ou apagar eventos.
+O componente implementado `app/historico.py` pertence à camada de dados: centraliza formato, inserção e consulta; recebe a conexão de `app/dados.py` e não abre transação independente. Serviços autorizam a consulta antes de acessar os eventos. Nenhum endpoint poderá editar ou apagar eventos.
 
-O RF-09 dos POs acrescenta edição de motivo e término de manutenção. Essa operação deverá usar o bloqueio transacional por data já existente, verificar intervalos, preservar reservas e registrar antes/depois. Reduzir o término libera somente os horários descobertos. Não haverá edição direta de reserva: cancelar e criar outra produz dois eventos distintos.
+O RF-09 dos POs acrescenta edição de motivo e término de manutenção. Essa operação usa o bloqueio transacional por data já existente, verificar intervalos, preservar reservas e registrar antes/depois. Reduzir o término libera somente os horários descobertos. Não haverá edição direta de reserva: cancelar e criar outra produz dois eventos distintos.
 
-O inventário inclui cadastros de apartamentos e moradores, criação/cancelamento de reserva e criação/edição/encerramento de manutenção. Segredos de autenticação são excluídos do conteúdo dos eventos; RF-10.3 define o ID do administrador recém-criado e origem `bootstrap_local` para o bootstrap, sem atribuir uma sessão inexistente. Login/logout e limpeza de sessões são infraestrutura, sem cópia de tokens para auditoria de negócio.
+A implementação audita cadastros de apartamentos e moradores, criação/cancelamento de reserva e criação/edição/encerramento de manutenção. Segredos de autenticação são excluídos do conteúdo dos eventos; RF-10.3 define o ID do administrador recém-criado e origem `bootstrap_local` para o bootstrap, sem atribuir uma sessão inexistente. Login/logout e limpeza de sessões são infraestrutura, sem cópia de tokens para auditoria de negócio.
 
-A base utiliza `tabelas.sql`; o histórico precisa tanto de instalação nova quanto de migração preservando dados existentes. RF-10/RF-11 e RNF-05/06 definem o contrato; o backlog registra o plano de 16 SP aceito em 01/12 conforme confirmação de Lucas Betim, com inclusão na sprint atual, responsáveis e prazos. A aceitação do ADR não representa implementação do componente nem execução dos novos testes.
+A base utiliza `tabelas.sql`; a instalação nova e a migração de banco existente usam `app.iniciar_banco`, que aplica o esquema e `migrations/001_historico.sql` sem eventos retroativos. RF-10/RF-11 e RNF-05/06 definem o contrato; o backlog registra o plano de 16 SP aceito em 01/12 conforme confirmação de Lucas Betim, com inclusão na sprint atual, responsáveis e prazos. A aceitação do ADR não representa implementação do componente nem execução dos novos testes.
 
 Atualização documental em 01/12/2026: RF-10 cobre também cadastros e bootstrap, excluindo segredos e dados pessoais desnecessários; RF-11 limita moradores aos eventos de suas reservas. O componente central usa uma lista explícita dos campos permitidos por entidade. Não serializar indiscriminadamente a linha do banco, mesmo que o retorno atual não contenha senha. A decisão central × espalhado e o custo transacional permanecem aceitos.
+
+
+## Implementação verificada em 02/12/2026
+
+O módulo central de histórico possui lista explícita de campos permitidos por entidade. A tabela mantém entidade/ID do item e apartamento em dados próprios, sem depender de apagar o registro de negócio; o autor referencia a conta existente. UTC é usado na resposta e o instante é gerado no banco. Consulta usa filtros parametrizados, autorização do serviço e ordenação instante/ID.
+
+Todas as mutações de negócio chamam o registro antes de sair do contexto transacional. Falha PostgreSQL, incluindo falha na auditoria, retorna erro genérico sem conteúdo SQL e reverte a operação. E-mail permanece após commit. A seleção e atualização de manutenção/cancelamento preservam as condições sob o bloqueio transacional por data, inclusive após esperar outra operação terminar.
+
+A refatoração da consulta de sobreposição está em [relatorio-smells.md](relatorio-smells.md). A validação de atomicidade usou falha real no INSERT do evento em sete operações. Os [resultados](resultados-historico.md) não equivalem à aprovação humana nem à integração na main.

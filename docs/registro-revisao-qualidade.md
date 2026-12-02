@@ -1,34 +1,25 @@
-# Registro de Revisão de Qualidade — CondoFit
+# Registro de revisão de qualidade — CondoFit
 
-**Responsável:** Lavínia Borges da Silva
-**Data da conferência:** 02/12/2026
-**Pull Request analisado:** PR #13
-**Commit conferido:** [hash do commit analisado]
+Responsável pela qualidade: Lavínia Borges da Silva. Data do registro: **02/12/2026**. Alterações documentais propostas no [PR #13](https://github.com/Lucas-Betim/CondoFit/pull/13).
 
-## 1. Objetivo
+## Conferência documental registrada por Lavínia
 
-Registrar a conferência final da documentação e das evidências de testes do projeto CondoFit, verificando a organização, a consistência e a correspondência entre os resultados apresentados e os testes realizados.
+O registro inicial informa a conferência da organização dos planos e das evidências de testes, com ajustes documentais. Esse registro não identifica o hash originalmente conferido; esta atualização não atribui retroativamente a Lavínia a revisão de outro commit. O escopo declarado é documentação e evidências, sem revisão técnica do código ou aprovação formal de PR.
 
-## 2. Itens verificados
+## Complemento técnico de 02/12/2026
 
-- [x] O plano de testes está organizado e apresenta uma versão resumida de uma página.
-- [x] O documento de resultados dos testes preserva os registros já existentes na branch `main`.
-- [x] Os resultados dos testes de histórico e manutenção estão documentados.
-- [x] Os casos de teste documentados estão coerentes com os resultados apresentados.
-- [x] Não existem informações desatualizadas afirmando que testes implementados e executados não existem ou não foram realizados.
-- [x] Os documentos e links estão organizados e acessíveis.
-- [x] O resultado do GitHub Actions foi conferido no commit analisado.
+Eu, Lucas Betim, solicitei apoio do Codex para corrigir as inconsistências do PR e conciliá-lo com a `main`. Usei como referência o commit [142977f4b1bf5694185cee646a2cd8b6353083ac](https://github.com/Lucas-Betim/CondoFit/commit/142977f4b1bf5694185cee646a2cd8b6353083ac), que inclui as correções RF-04/RF-05 do PR #17. Esta é a referência da conferência técnica desta atualização, não uma aprovação humana em nome de Lavínia.
 
-## 3. Resultado da conferência
+| Item conferido | Resultado e evidência |
+| --- | --- |
+| Resultados anteriores e recentes | Preservados os registros da `main`: 44 testes da base, 94 do histórico e 97 após RF-04/RF-05, em [resultados-teste.md](resultados-teste.md) e [resultados-historico.md](resultados-historico.md). |
+| Histórico e manutenção | Preservados os 16 casos com aprovação técnica local e o mapeamento para testes executáveis. Não foram classificados novamente como não executados. |
+| Arquitetura | Preservada a versão da `main`, que descreve `app/historico.py` e os testes já implementados. |
+| Plano resumido e detalhado | Resumo em [plano-de-teste.md](plano-de-teste.md); critérios e estratégia em [plano-de-teste-detalhado.md](plano-de-teste-detalhado.md). |
+| CI da referência | [Execução 46966468344](https://github.com/Lucas-Betim/CondoFit/actions/runs/46966468344), commit `142977f`: compilação, Ruff e suíte aprovados. O resultado dessa referência não substitui o CI do novo commit do PR. |
 
-Os documentos estavam corretos, salvo algumas pequenas alterações como datas e testes que foram alteradas.
+## Resultado e limites
 
-## 4. Limites da revisão
+Os conflitos documentais foram conciliados na branch do PR, preservando o código, os testes e os resultados da `main`. Não executei novas operações na API pública nem envio SMTP externo nesta atualização.
 
-Esta conferência teve foco na qualidade da documentação e na verificação das evidências de testes. Não corresponde a uma revisão técnica do código do backend nem à aprovação formal do Pull Request.
-
-## 5. Situação final
-
-**Resultado:** Concluída
-
-**Pendências identificadas:** Nenhuma
+Antes da integração, outro integrante deve revisar a versão corrigida do PR e registrar o que conferiu, com data e referência reais. O CI do commit final deve passar. A conferência automatizada não constitui revisão humana independente, não aprova o próprio PR e não substitui o aceite dos POs.

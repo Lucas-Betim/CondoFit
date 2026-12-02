@@ -1,61 +1,68 @@
-# Resultados técnicos do histórico e da manutenção
+# Registro de resultados dos testes - Backend básico
 
-Autor: Lucas Betim. Execução local: **02/12/2026**. Código e testes com apoio do Codex; não é uma aprovação humana em nome dos colegas.
+Data: **28/11/2026**. Implementação e verificação com apoio de IA (Codex).
 
-## Execução e ambiente
+Ambiente: Windows, Python 3.12, PostgreSQL 18 em instância exclusiva de teste, sem conexão com o banco de uso real. Cada execução criou e removeu um schema próprio. O envio de e-mail em integração foi feito somente para arquivos locais; o transporte SMTP foi substituído no teste do Adapter.
 
-- Python 3.12.16, Windows 10, processador AMD64; PostgreSQL 18 em 127.0.0.1:55439.
-- Banco exclusivo `condofit_teste`, schemas aleatórios por execução, removidos ao final. Não usei banco da aplicação nem enviei e-mail externo.
-- Comandos: `python -m compileall -q app`, `python -m ruff check app tests` e `python -m pytest -q --junitxml=resultados.xml`, com `TEST_DATABASE_URL` apontando para o banco isolado.
-- Dependências mantidas. Há um aviso de depreciação Starlette/TestClient referente ao httpx; os testes continuam executando. `junit_family = "xunit1"` permite registrar as métricas do pytest no relatório, sem desativar testes.
+## Resultado da execução local
 
-## TDD registrado antes da implementação
+**44 testes aprovados, nenhum teste ignorado ou reprovado.** A execução final levou 21,06 segundos neste ambiente. Houve um aviso de depreciação do cliente HTTP de testes na dependência Starlette; não foi uma falha da aplicação ou de teste.
 
-O commit [eb3503f](https://github.com/Lucas-Betim/CondoFit/commit/eb3503f) contém o teste RF-11/HU-10 antes da rota. Executei `test_RF11_HU10_consulta_inicial_do_morador_sem_eventos`: falhou com **404 != 200**, porque `/historico` ainda não existia. Após implementar rota, autorização, consulta e armazenamento, o mesmo teste passou (1 aprovado). Não retrodatei commits nem inventei uma execução anterior.
-
-## Resultado completo e refatoração
-
-Depois da implementação corrigida: **94 testes aprovados**, zero falhas e zero ignorados. Após extrair a consulta duplicada: **94 aprovados**, zero falhas e zero ignorados, relatório com 64.67 s. A refatoração está em [relatorio-smells.md](relatorio-smells.md).
-
-Os 44 testes da base foram preservados e atualizados somente onde a identidade do autor e o estado de manutenção passaram a fazer parte do contrato. Os novos testes identificam o RF/RNF no próprio nome. As evidências abaixo são locais; a aprovação do CI deve ser conferida no commit final da branch e, depois da integração, na main.
-
-## Rastreabilidade da mudança e critérios verificados
-
-| Requisitos / casos | Teste executável | Código principal | Resultado |
+| História / requisito | Cenário e evidência | Resultado esperado | Resultado obtido |
 | --- | --- | --- | --- |
-| RF-10; CT-HIS-01/04/05 | `test_RF10_CT01_criacao_tem_autor_instante_utc_e_estados` | `dados.criar_reserva`, `historico.registrar` | Aprovado. |
-| RF-03/10; CT-HIS-03 | `test_RF10_CT03_cancelamento_e_remarcacao_preservam_os_eventos` | `servicos.cancelar_reserva`, `dados.cancelar_reserva` | Aprovado. |
-| RF-09/10; CT-HIS-02/08 | `test_RF09_CT08_edicao_sem_diferenca_e_encerramento` | `servicos.alterar_bloqueio`, `dados.alterar_bloqueio` | Aprovado. |
-| RF-09/10; CT-HIS-10 | `test_RF09_CT10_edicoes_invalidas_nao_alteram_nem_auditam` e `test_RF10_CT10_recusas_e_autoria_forjada_nao_auditam` | Schemas, serviços e registro central | Aprovado. |
-| RF-11; CT-HIS-06/07 | `test_RF11_CT06_filtros_paginacao_ordem_e_consulta_sem_mutacao`, `test_RF11_CT07_isola_apartamentos_e_eventos_administrativos` e filtros inválidos | `schemas.HistoricoFiltros`, `servicos.consultar_historico`, `historico.consultar` | Aprovado. |
-| RNF-05; CT-HIS-09 | `test_RNF05_CT09_falha_real_no_insert_reverte_toda_mutacao` (sete operações) | Mesma conexão PostgreSQL em dados/histórico | Aprovado. |
-| RNF-05; CT-HIS-11 | `test_RNF05_CT11_dez_tentativas_um_evento` | Índice único diário e transação por data | Aprovado. |
-| RF-04/10; CT-HIS-12 | `test_RF10_CT12_email_falha_mas_reserva_e_eventos_permanecem` | Serviço e Adapter após commit | Aprovado. |
-| RF-09; CT-HIS-13 | Testes `test_RF09_CT13_*` de liberação e concorrência com reserva/novo bloqueio | Validação de serviço e transação por data | Aprovado. |
-| RF-10; CT-HIS-14 | `test_RF10_CT14_cadastros_bootstrap_sem_segredos`, `test_RF10_CT14_script_cria_admin_com_evento_de_bootstrap` | `dados.criar_usuario`, `app/criar_admin.py`, campos permitidos do histórico | Aprovado. |
-| RF-10; CT-HIS-15 | `test_RF10_CT15_migracao_preserva_base_antiga_sem_inventar_auditoria` e ausência de endpoints para alterar/apagar eventos | `dados.iniciar_banco`, `migrations/001_historico.sql`, rotas | Aprovado. |
-| RNF-01/06; CT-HIS-16 | `test_RNF06_CT16_p95_historico_com_dez_mil_eventos` e `test_latencia_consulta_p95_local` da base | Índices e consulta paginada; reserva com escrita de evento | Aprovado no cenário local. |
-| RNF-03/RNF-ARQ-01 | `tests/test_historico.py` e `tests/test_servicos.py` | Serviços com operações substituídas e conexão real proibida nos unitários | Aprovado. |
+| HU-01, RNF-ARQ-02 | Dez tentativas concorrentes em test_dez_tentativas_concorrentes_resultam_em_uma_reserva | Uma criação, nove conflitos e uma reserva persistida | Aprovado |
+| HU-01 | Apartamentos diferentes reservam o mesmo horário | Duas reservas aceitas, sem lotação por período | Aprovado |
+| HU-01 | Inserção direta no banco e duração inválida | Índice e CHECK impedem violação mesmo sem passar pelo serviço | Aprovado |
+| HU-02, RNF-02 | Cancelar e remarcar, inclusive por outro morador do mesmo apartamento | Cancelada preservada e apenas uma nova reserva ativa | Aprovado |
+| HU-02 | Cancelar outro apartamento, repetir ou cancelar após o início | Operação recusada, sem alterar registro indevido | Aprovado |
+| HU-03, HU-04 | Disponibilidade e reservas do apartamento | Sem bloqueio por reservas alheias e sem vazamento entre apartamentos | Aprovado |
+| HU-05 | Login, token expirado, logout e cadastro administrativo | Sessão validada e autorização exigida | Aprovado |
+| HU-06 | Arquivo .eml, transporte SMTP substituído e falha de envio | Conteúdo válido; falha não desfaz reserva/cancelamento nem afirma envio | Aprovado |
+| HU-07 | Consulta administrativa por data | Somente a data solicitada, sem alterar registros | Aprovado |
+| RNF-01 | Vinte criações e vinte consultas sequenciais no ambiente local | p95 de cada operação inferior a dois segundos | Aprovado nesse cenário local |
+| HU-08 | Manutenção sobreposta e criação concorrente com reserva | Não confirmar estados incompatíveis nem cancelar reservas automaticamente | Aprovado |
+| RNF-ARQ-01 | Testes unitários proíbem conectar ao PostgreSQL | Regras verificadas com operações externas substituídas | Aprovado |
 
-Os nomes referem-se a [test_historico_integracao.py](../tests/test_historico_integracao.py), salvo quando indicado. Não são apenas casos escritos: foram executados contra PostgreSQL de teste. Os cenários documentados CT-HIS estão em [casos-de-testes-historico.md](casos-de-testes-historico.md).
+Os testes estão em [test_servicos.py](../tests/test_servicos.py), [test_email_adapter.py](../tests/test_email_adapter.py) e [test_integracao.py](../tests/test_integracao.py). A medição de latência não comprova comportamento sob qualquer volume ou com SMTP externo. O histórico de alterações da mudança surpresa ainda não é parte desta base.
 
-## Medição de consulta do histórico
+## Evidência do TDD
 
-RNF-06: **10.000 eventos sintéticos**, 100 consultas HTTP sequenciais via TestClient, sessão autenticada antes da medição, entidade `reserva`, intervalo UTC 2000-01-01 a 2100-01-01 e página de 20 resultados. O tempo inclui autenticação do token, serviço, consultas e resposta HTTP simulada pelo TestClient. Método: ordenar os 100 tempos e usar a 95ª observação (nearest rank).
+Antes de implementar a regra diária, o teste `test_apartamento_nao_pode_reservar_duas_vezes_no_dia` foi executado e falhou porque a segunda reserva chegou à operação de gravação. Após a implementação, o mesmo teste passou. A suíte foi ampliada com integração real para verificar a concorrência e o índice PostgreSQL.
 
-**p95 obtido: 155.482 ms; meta: menor que 2.000 ms.** O valor está registrado em `RF11_RNF06_p95_ms` no JUnit. É medição local com essa carga e índices; não é prova de desempenho na internet, com SMTP real ou em qualquer volume de uso. Repetir no CI e conferir o ambiente final.
+## Verificações de código
 
-## Limites e revisão
+- `python -m compileall -q app`: aprovado.
+- `python -m ruff check app tests`: aprovado.
+- `python -m pytest -q` com `TEST_DATABASE_URL` definido: 44 aprovados, zero ignorados.
 
-Também iniciei o Uvicorn real em uma porta local temporária, apliquei a instalação em um schema exclusivo do banco de teste e executei **13 chamadas HTTP reais**: saúde, login de administrador, cadastro de apartamento/morador, login do morador, reserva, consulta de eventos, cancelamento, criação/edição/encerramento de manutenção, consulta administrativa e OpenAPI. O fluxo passou; o processo foi encerrado e o schema de teste removido. E-mail permaneceu em arquivo local, sem envio externo.
-
-Não executei envio SMTP externo, não fiz deploy nem integrei na main. Os testes e este registro não substituem a revisão de outro integrante, a validação dos POs ou a conferência final de qualidade da Lavínia. Scripts que alterem diretamente o banco ficam fora da auditoria da aplicação, conforme ADR-002.
+O workflow de CI está configurado em `.github/workflows/testes.yml`; o resultado de uma execução remota deve ser consultado no GitHub Actions. Este registro descreve a execução local e não substitui revisão humana do PR.
 
 
-## Verificação após simplificação didática - 02/12/2026
+## Regressão após consolidação documental - 01/12/2026
 
-Depois de substituir expressões compactas por passos e nomes mais explícitos em histórico, serviços, schemas e dados, os mesmos **94 testes passaram**, zero falhas e zero ignorados; relatório com 62.96 s. Nenhum teste ou critério foi alterado nesta tarefa. `ruff check app tests`, `compileall -q app` e `git diff --check` passaram.
+Após incorporar a main e conciliar os documentos na branch existente `feat/backend-base`, executei novamente a suíte completa: **44 testes aprovados, zero falhas, zero testes ignorados, em 21,32 s**. PostgreSQL 18 de teste isolado em 127.0.0.1:55439, banco `condofit_teste`, schemas temporários; sem uso do banco da aplicação ou envio de e-mail externo. `ruff check app tests` e `compileall -q app` passaram.
 
-RNF-06 foi medido novamente: p95 **158.426 ms**, com os mesmos 10.000 eventos, 100 requisições sequenciais e páginas de 20. Também repeti o fluxo de **13 chamadas HTTP ao Uvicorn real**, com sucesso, usando schema exclusivo do banco de teste e e-mail em arquivo local. O servidor temporário foi encerrado e o schema removido. O aviso de depreciação de Starlette/TestClient permanece sem causar falha.
+Permanece o aviso de depreciação da dependência Starlette/TestClient sobre httpx; ele não causou falha. Nenhuma dependência foi alterada nesta consolidação.
 
-Esta revisão de legibilidade preserva o comportamento verificado. Revisão por outro integrante e integração na main continuam etapas separadas.
+A conferência documental validou links e âncoras locais, TOML, referências a funções/testes existentes, os IDs das dez histórias, backlog e três prioridades, RF-01 a RF-11, RNF-01 a RNF-06, os 12 cenários TH e os 16 casos CT-HIS. As alternativas Python/Node.js/Java, o catálogo único e a regra de responsabilidade foram preservados. `git diff --check` passou.
+
+Os 16 casos do histórico continuam **não executados**: os 44 testes são regressão do backend básico. Não comprovam RF-09 (edição/encerramento), RF-10/RF-11 ou RNF-05/RNF-06 implementados. Os arquivos de aplicação, SQL e testes executáveis não foram alterados neste trabalho.
+
+## Atualização técnica de 02/12/2026
+
+O histórico e a manutenção auditada foram implementados. A nova execução tem 94 testes aprovados, sem ignorados; os resultados anteriores de 44 testes permanecem como registro histórico. Consulte [resultados-historico.md](resultados-historico.md) para casos CT-HIS, TDD, desempenho, rollback e refatoração. A conferência final independente da qualidade continua pendente.
+
+## Correções de RF-04 e RF-05 - 02/12/2026
+
+Corrigi a identificação do apartamento nos e-mails de criação/cancelamento e na consulta administrativa por data. As mensagens agora apresentam bloco e número. A resposta de `GET /reservas` acrescenta `bloco` e `numero`, preservando o identificador e os demais campos existentes. Elaborei a correção e os testes com apoio do Codex.
+
+**Resultado local:** 97 testes aprovados, zero falhas e zero ignorados, em 73,72 s. Ambiente: Python 3.12, PostgreSQL 18 local exclusivo de teste em 127.0.0.1:55439, schemas temporários e e-mails em arquivos temporários ou SMTP simulado. Não usei o Neon da demonstração nem enviei e-mails reais. Ruff e compilação Python também passaram. Permanece o aviso de depreciação de Starlette/TestClient, sem falha da suíte.
+
+| Critério | Evidência | Resultado |
+| --- | --- | --- |
+| RF-04: bloco/número, data, início, término e situação na criação e no cancelamento | `test_rf04_email_identifica_bloco_numero_na_criacao_e_cancelamento`, em [test_integracao.py](../tests/test_integracao.py), com A/101 e B/101 | Aprovado para os dois apartamentos e as duas operações. |
+| RF-04: transporte SMTP com conteúdo completo, remetente, destinatário e TLS | `test_smtp_usa_tls_e_enviador_configurado`, em [test_email_adapter.py](../tests/test_email_adapter.py), parametrizado para ativa/cancelada | Aprovado com SMTP simulado; não comprova entrega externa. |
+| RF-05: consulta administrativa distingue apartamentos de mesmo número em blocos diferentes e conserva ativa/cancelada | `test_consulta_admin_filtra_data_sem_alterar_registros`, em [test_integracao.py](../tests/test_integracao.py) | Aprovado; morador recebe 403 e outra data sem reservas retorna lista vazia. |
+| Regressão: histórico, rollback, concorrência e falha de notificação | Suíte completa em `tests/` | 97 aprovados. |
+
+O envio real depende da configuração de um provedor SMTP. Esta correção não configura provedor, não modifica a publicação na Vercel e não representa aceite ou revisão humana independente. Os relatórios anteriores permanecem como evidência das versões que foram verificadas.

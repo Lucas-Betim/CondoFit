@@ -1,6 +1,6 @@
 # Casos de Teste — Histórico de Alterações
 
-Base: casos elaborados por Lavínia na branch `Responsavel_qualidade-Lavinia`, commit `86d61b2`. Em 01/12/2026, Lucas Betim consolidou os critérios e acrescentou os casos negativos/técnicos com apoio do Codex, a pedido de revisão. Todos os casos permanecem **não executados**; não são testes Python já implementados.
+Base: casos elaborados por Lavínia na branch `Responsavel_qualidade-Lavinia`, commit `86d61b2`. Em 01/12/2026, Lucas Betim consolidou os critérios e acrescentou os casos negativos/técnicos com apoio do Codex, a pedido de revisão. Em 02/12, Lucas Betim automatizou os casos e registrou a execução técnica em [resultados-historico.md](resultados-historico.md). A revisão final independente pela qualidade permanece pendente.
 
 ## 1. Objetivo
 
@@ -18,7 +18,7 @@ Validar o registro e a consulta do histórico de alterações dos registros de n
 | Resultado esperado | Exatamente um evento conforme RF-10, com ação CRIACAO, autor da sessão, instante UTC do servidor, identificação do registro, estado anterior vazio e estado posterior permitido. |
 | Tipo de teste | Integração |
 | Automatizável | Sim |
-| Status | Não executado |
+| Status | Aprovado na execução técnica local de 02/12; revisão final de qualidade pendente. |
 
 ### CT-HIS-02 — Registrar edição de um registro
 
@@ -30,7 +30,7 @@ Validar o registro e a consulta do histórico de alterações dos registros de n
 | Resultado esperado | O evento informa quais campos foram alterados, seus valores anteriores e posteriores, o autor e a data/hora da operação. |
 | Tipo de teste | Integração |
 | Automatizável | Sim |
-| Status | Não executado |
+| Status | Aprovado na execução técnica local de 02/12; revisão final de qualidade pendente. |
 
 ### CT-HIS-03 — Registrar exclusão lógica
 
@@ -42,7 +42,7 @@ Validar o registro e a consulta do histórico de alterações dos registros de n
 | Resultado esperado | O cancelamento conserva ativa → cancelada e o encerramento conserva ativo → encerrado, com autor e instante; nem o registro de negócio nem o evento são apagados fisicamente. |
 | Tipo de teste | Integração |
 | Automatizável | Sim |
-| Status | Não executado |
+| Status | Aprovado na execução técnica local de 02/12; revisão final de qualidade pendente. |
 
 ### CT-HIS-04 — Identificar o responsável pela alteração
 
@@ -54,7 +54,7 @@ Validar o registro e a consulta do histórico de alterações dos registros de n
 | Resultado esperado | Cada evento é atribuído ao usuário que efetivamente realizou a operação, sem troca ou atribuição incorreta de autoria. |
 | Tipo de teste | Integração |
 | Automatizável | Sim |
-| Status | Não executado |
+| Status | Aprovado na execução técnica local de 02/12; revisão final de qualidade pendente. |
 
 ### CT-HIS-05 — Registrar data e hora da alteração
 
@@ -66,7 +66,7 @@ Validar o registro e a consulta do histórico de alterações dos registros de n
 | Resultado esperado | Instante UTC gerado pelo servidor entre o início e o fim da operação; autor/instante forjados enviados pelo cliente não substituem a sessão nem o relógio do servidor. |
 | Tipo de teste | Integração |
 | Automatizável | Sim |
-| Status | Não executado |
+| Status | Aprovado na execução técnica local de 02/12; revisão final de qualidade pendente. |
 
 ### CT-HIS-06 — Consultar histórico de alterações
 
@@ -78,7 +78,7 @@ Validar o registro e a consulta do histórico de alterações dos registros de n
 | Resultado esperado | Retorna somente eventos autorizados e filtrados, com campos do RF-11, ordem crescente por instante/ID, página padrão de 20 e máximo de 100. Sem eventos retorna lista vazia; filtros inválidos retornam 422. A consulta não gera eventos. |
 | Tipo de teste | Integração |
 | Automatizável | Sim |
-| Status | Não executado |
+| Status | Aprovado na execução técnica local de 02/12; revisão final de qualidade pendente. |
 
 ### CT-HIS-07 — Respeitar permissões e isolar apartamentos
 
@@ -90,7 +90,7 @@ Validar o registro e a consulta do histórico de alterações dos registros de n
 | Resultado esperado | Cada morador recebe somente eventos das reservas do seu apartamento. Acesso a outro apartamento ou a eventos administrativos retorna 403; sem sessão retorna 401. Administrador consulta todos os registros de negócio. Nenhuma página expõe dados proibidos. |
 | Tipo de teste | Integração |
 | Automatizável | Sim |
-| Status | Não executado |
+| Status | Aprovado na execução técnica local de 02/12; revisão final de qualidade pendente. |
 
 ### CT-HIS-08 — Registrar edição de bloqueio de manutenção
 
@@ -102,7 +102,7 @@ Validar o registro e a consulta do histórico de alterações dos registros de n
 | Resultado esperado | A alteração gera um evento que identifica o responsável, a data/hora e os valores anteriores e posteriores modificados no bloqueio. |
 | Tipo de teste | Integração |
 | Automatizável | Sim |
-| Status | Não executado |
+| Status | Aprovado na execução técnica local de 02/12; revisão final de qualidade pendente. |
 
 ### CT-HIS-09 — Reverter operação quando o histórico falha
 
@@ -114,7 +114,7 @@ Validar o registro e a consulta do histórico de alterações dos registros de n
 | Resultado esperado | Nenhuma mutação ou evento fica confirmado; nenhum e-mail é solicitado. A resposta não informa sucesso. |
 | Tipo de teste | Integração |
 | Automatizável | Sim |
-| Status | Não executado |
+| Status | Aprovado na execução técnica local de 02/12; revisão final de qualidade pendente. |
 
 ### CT-HIS-10 — Recusar operações sem gerar eventos
 
@@ -126,7 +126,7 @@ Validar o registro e a consulta do histórico de alterações dos registros de n
 | Resultado esperado | Recusas não alteram o negócio nem geram eventos; edição sem diferença também não cria evento. |
 | Tipo de teste | Integração |
 | Automatizável | Sim |
-| Status | Não executado |
+| Status | Aprovado na execução técnica local de 02/12; revisão final de qualidade pendente. |
 
 ### CT-HIS-11 — Garantir evento único sob concorrência
 
@@ -138,7 +138,7 @@ Validar o registro e a consulta do histórico de alterações dos registros de n
 | Resultado esperado | Uma reserva ativa, um evento de criação e nove conflitos; nenhuma auditoria de mutação para as nove recusas. |
 | Tipo de teste | Integração |
 | Automatizável | Sim |
-| Status | Não executado |
+| Status | Aprovado na execução técnica local de 02/12; revisão final de qualidade pendente. |
 
 ### CT-HIS-12 — Preservar transação após falha só do e-mail
 
@@ -150,7 +150,7 @@ Validar o registro e a consulta do histórico de alterações dos registros de n
 | Resultado esperado | Negócio e evento continuam persistidos; resposta informa falha de notificação, sem afirmar entrega e sem duplicar reserva/evento. |
 | Tipo de teste | Integração |
 | Automatizável | Sim |
-| Status | Não executado |
+| Status | Aprovado na execução técnica local de 02/12; revisão final de qualidade pendente. |
 
 ### CT-HIS-13 — Liberar intervalos e preservar concorrência na edição
 
@@ -162,7 +162,7 @@ Validar o registro e a consulta do histórico de alterações dos registros de n
 | Resultado esperado | Libera somente horários descobertos; preserva outros bloqueios e limite diário. Estados incompatíveis não são confirmados; cada mutação efetiva produz um evento. Operações inválidas são recusadas. |
 | Tipo de teste | Integração |
 | Automatizável | Sim |
-| Status | Não executado |
+| Status | Aprovado na execução técnica local de 02/12; revisão final de qualidade pendente. |
 
 ### CT-HIS-14 — Auditar cadastros e bootstrap sem segredos
 
@@ -174,7 +174,7 @@ Validar o registro e a consulta do histórico de alterações dos registros de n
 | Resultado esperado | Eventos de cadastro usam autor validado; bootstrap usa ID da conta criada e origem bootstrap_local. Não há senha/hash/token, nome/e-mail do morador ou conteúdo de e-mail nos estados. Morador não acessa esses eventos. |
 | Tipo de teste | Integração |
 | Automatizável | Sim |
-| Status | Não executado |
+| Status | Aprovado na execução técnica local de 02/12; revisão final de qualidade pendente. |
 
 ### CT-HIS-15 — Migrar banco existente e proteger eventos
 
@@ -186,7 +186,7 @@ Validar o registro e a consulta do histórico de alterações dos registros de n
 | Resultado esperado | Preserva dados antigos, sem autoria/estados retroativos inventados. Operação nova é auditada; não existe endpoint para editar/apagar eventos. Banco novo também funciona. |
 | Tipo de teste | Integração |
 | Automatizável | Sim |
-| Status | Não executado |
+| Status | Aprovado na execução técnica local de 02/12; revisão final de qualidade pendente. |
 
 ### CT-HIS-16 — Medir desempenho da consulta e regressão
 
@@ -198,7 +198,7 @@ Validar o registro e a consulta do histórico de alterações dos registros de n
 | Resultado esperado | p95 menor que 2.000 ms no cenário especificado; registrar ambiente, carga, parâmetros, método e valores reais, inclusive falhas. Não afirmar aprovação sem execução. |
 | Tipo de teste | Desempenho |
 | Automatizável | Sim |
-| Status | Não executado |
+| Status | Aprovado na execução técnica local de 02/12; revisão final de qualidade pendente. |
 
 
 ## Rastreabilidade dos casos originais
@@ -214,4 +214,4 @@ Validar o registro e a consulta do histórico de alterações dos registros de n
 | CT-HIS-07 | RF-11.1/2/4/5/6 | TH-08 |
 | CT-HIS-08 | RF-09, RF-10 | TH-02/11 |
 
-Especificação: [requisitos](../specs/requisitos.md). Decisão: [ADR-002](adr/ADR-002-historico-alteracoes.md). Impacto: [TH-01 a TH-12](mudanca-historico.md). A execução e a automação ainda dependem da implementação da feature; manter os resultados reais em [resultados-teste.md](resultados-teste.md).
+Especificação: [requisitos](../specs/requisitos.md). Decisão: [ADR-002](adr/ADR-002-historico-alteracoes.md). Impacto: [TH-01 a TH-12](mudanca-historico.md). A automação e a execução técnica foram realizadas em 02/12 e estão mapeadas em [resultados-historico.md](resultados-historico.md); manter os resultados reais também em [resultados-teste.md](resultados-teste.md).
