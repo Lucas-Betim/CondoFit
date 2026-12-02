@@ -29,11 +29,11 @@ Também foi registrado TDD para a consulta inicial do histórico (RF-11/HU-10): 
 
 ## 5. Registro dos resultados
 
-Os resultados das execuções serão documentados em `docs/resultados-teste.md`.
+Os resultados das execuções estão documentados em `docs/resultados-teste.md` e `docs/resultados-historico.md`.
 
-Para cada teste, serão registrados a história ou requisito relacionado, o cenário, o resultado esperado, o resultado obtido, a situação (aprovado ou reprovado), a data da execução e eventuais observações.
+Os registros apresentam os requisitos relacionados, cenários, resultados obtidos, situação dos testes, ambiente de execução e observações relevantes.
 
-Os testes automatizados ficarão no diretório `tests/`. Quando executados pelo GitHub Actions, seus logs e relatórios também poderão ser consultados na execução correspondente. Falhas deverão ser corrigidas e os testes executados novamente.
+Os testes automatizados estão no diretório `tests/`. As execuções realizadas pelo GitHub Actions podem ser consultadas nos respectivos logs e relatórios. Falhas identificadas devem ser corrigidas e os testes executados novamente.
 
 ## 6. Etapas de teste realizadas
 
@@ -83,7 +83,11 @@ A medição local não comprova desempenho sob qualquer carga e não inclui SMTP
 
 Os [16 casos CT-HIS](casos-de-testes-historico.md) cobrem RF-09/10/11, RNF-05/06 e os cenários TH-01 a TH-12. Incluem criação, edição de manutenção, exclusão lógica, consulta, isolamento entre apartamentos, campos seguros, recusas sem evento, rollback, concorrência, falha de e-mail, migração e medição p95.
 
-São casos documentados **não executados**. Os futuros `tests/test_historico.py` e `tests/test_historico_integracao.py` devem reaproveitar o banco isolado de `tests/conftest.py`; esses dois arquivos ainda não existem. O CI da base não comprova auditoria. Resultados devem distinguir teste aprovado, reprovado e não executado, com ambiente e referência do código.
+Os 16 casos CT-HIS estão documentados em `casos-de-testes-historico.md` e possuem testes automatizados implementados. Os testes foram executados contra PostgreSQL de teste, conforme registrado em `resultados-historico.md`.
+
+A execução posterior à implementação e à refatoração registrou 94 testes aprovados, sem falhas ou testes ignorados. A cobertura inclui criação e consulta de eventos, manutenção, autorização, isolamento, rollback, concorrência, migração e desempenho.
+
+As evidências são de execução local. A confirmação do GitHub Actions deve ser feita separadamente, no commit correspondente à versão final.
 
 ## Situação final da estratégia de testes
 
