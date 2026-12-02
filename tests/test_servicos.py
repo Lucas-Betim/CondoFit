@@ -92,20 +92,20 @@ def test_cancelamento_isolado_do_banco_e_email(monkeypatch):
     monkeypatch.setattr(dados, 'obter_reserva', lambda *args: reserva)
     monkeypatch.setattr(dados, 'cancelar_reserva', lambda *args: {**reserva, 'situacao': 'cancelada'})
     monkeypatch.setattr(email_adapter, 'notificar', lambda *args: 'enviado')
-    resposta = servicos.cancelar_reserva({'apartamento_id': 10, 'administrador': False}, 1)
+    resposta = servicos.cancelar_reserva({'id': 1, 'apartamento_id': 10, 'administrador': False}, 1)
     assert resposta['situacao'] == 'cancelada'
 
 
 def test_disponibilidade_nao_usa_ocupacao_de_outro_apartamento(monkeypatch):
     monkeypatch.setattr(dados, 'obter_reserva_ativa', lambda *args: None)
-    monkeypatch.setattr(dados, 'listar_bloqueios', lambda *args: [])
+    monkeypatch.setattr(dados, 'listar_bloqueios', lambda *args, **kwargs: [])
     horarios = servicos.consultar_horarios({'apartamento_id': 10}, date(2027, 1, 21))
     assert horarios and all(h['disponivel'] for h in horarios)
 
 
 def test_disponibilidade_bloqueia_todo_o_dia_para_apartamento_com_reserva(monkeypatch):
     monkeypatch.setattr(dados, 'obter_reserva_ativa', lambda *args: {'id': 1})
-    monkeypatch.setattr(dados, 'listar_bloqueios', lambda *args: [])
+    monkeypatch.setattr(dados, 'listar_bloqueios', lambda *args, **kwargs: [])
     horarios = servicos.consultar_horarios({'apartamento_id': 10}, date(2027, 1, 21))
     assert all(not h['disponivel'] for h in horarios)
 

@@ -1,4 +1,5 @@
 from datetime import date
+from typing import Annotated
 
 from fastapi import APIRouter, Depends, HTTPException, Query, Response
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
@@ -92,3 +93,21 @@ def criar_bloqueio(entrada: schemas.BloqueioCriar, usuario=Depends(usuario_atual
 @router.get('/bloqueios', tags=['reservas'], response_model=list[schemas.BloqueioResposta])
 def listar_bloqueios(data: date = Query(...), usuario=Depends(usuario_atual)):
     return servicos.listar_bloqueios(usuario, data)
+
+
+@router.patch('/bloqueios/{bloqueio_id}', tags=['administração'],
+              response_model=schemas.BloqueioResposta)
+def editar_bloqueio(bloqueio_id: int, entrada: schemas.BloqueioEditar, usuario=Depends(usuario_atual)):
+    return servicos.alterar_bloqueio(usuario, bloqueio_id, entrada)
+
+
+@router.post('/bloqueios/{bloqueio_id}/encerrar', tags=['administração'],
+             response_model=schemas.BloqueioResposta)
+def encerrar_bloqueio(bloqueio_id: int, entrada: schemas.Cancelamento, usuario=Depends(usuario_atual)):
+    return servicos.alterar_bloqueio(usuario, bloqueio_id, encerrar=True)
+
+
+@router.get('/historico', tags=['histórico'], response_model=list[schemas.HistoricoResposta])
+def consultar_historico(filtros: Annotated[schemas.HistoricoFiltros, Query()],
+                       usuario=Depends(usuario_atual)):
+    return servicos.consultar_historico(usuario, filtros)

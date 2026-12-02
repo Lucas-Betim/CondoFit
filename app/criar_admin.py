@@ -14,7 +14,8 @@ def main():
         raise SystemExit('Informe nome com pelo menos 2 caracteres e senha com 8 a 128 caracteres')
     if senha != getpass('Confirme a senha: '):
         raise SystemExit('Senhas diferentes')
-    usuario = dados.criar_usuario(nome, email, seguranca.gerar_hash_senha(senha), administrador=True)
+    usuario = dados.criar_usuario(nome, email, seguranca.gerar_hash_senha(senha),
+                                  administrador=True, origem='bootstrap_local')
     print(f"Administrador criado: {usuario['id']}. Use /login para obter seu token.")
 
 

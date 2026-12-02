@@ -44,6 +44,7 @@ CREATE TABLE IF NOT EXISTS bloqueios (
     hora_inicio time NOT NULL,
     hora_fim time NOT NULL,
     motivo varchar(300) NOT NULL,
+    situacao varchar(10) NOT NULL DEFAULT 'ativo' CHECK (situacao IN ('ativo', 'encerrado')),
     criado_por bigint NOT NULL REFERENCES usuarios(id),
     criado_em timestamptz NOT NULL DEFAULT now(),
     CHECK (hora_fim > hora_inicio)

@@ -1,7 +1,15 @@
-from datetime import date, datetime, time
-from typing import Literal
+from datetime import date, datetime, time, timezone
+from typing import Any, Literal
 
-from pydantic import BaseModel, ConfigDict, EmailStr, Field, SecretStr, field_validator
+from pydantic import (
+    BaseModel,
+    ConfigDict,
+    EmailStr,
+    Field,
+    SecretStr,
+    field_validator,
+    model_validator,
+)
 
 
 class Modelo(BaseModel):
@@ -97,6 +105,70 @@ class BloqueioResposta(BloqueioCriar):
     id: int
     criado_por: int
     criado_em: datetime
+    situacao: Literal['ativo', 'encerrado']
+
+
+class BloqueioEditar(Modelo):
+    motivo: str | None = Field(default=None, min_length=3, max_length=300)
+    hora_fim: time | None = None
+
+    @field_validator('hora_fim')
+    @classmethod
+    def fim_local(cls, valor):
+        if valor is not None and valor.tzinfo is not None:
+            raise ValueError('Informe somente a hora local, sem fuso')
+        return valor
+
+    @model_validator(mode='after')
+    def alteracao_informada(self):
+        if not self.model_fields_set or any(
+            getattr(self, campo) is None for campo in self.model_fields_set
+        ):
+            raise ValueError('Informe motivo ou hora_fim com um valor válido')
+        return self
+
+
+class HistoricoFiltros(Modelo):
+    entidade: Literal['apartamento', 'usuario', 'reserva', 'bloqueio'] | None = None
+    registro_id: int | None = Field(default=None, gt=0)
+    apartamento_id: int | None = Field(default=None, gt=0)
+    acao: Literal['CRIACAO', 'EDICAO', 'EXCLUSAO_LOGICA'] | None = None
+    inicio: datetime | None = None
+    fim: datetime | None = None
+    pagina: int = Field(default=1, ge=1)
+    limite: int = Field(default=20, ge=1, le=100)
+
+    @field_validator('inicio', 'fim')
+    @classmethod
+    def instante_com_fuso(cls, valor):
+        if valor is not None:
+            if valor.tzinfo is None or valor.utcoffset() is None:
+                raise ValueError('Informe o instante com fuso, por exemplo 2026-12-02T10:00:00Z')
+            return valor.astimezone(timezone.utc)
+        return valor
+
+    @model_validator(mode='after')
+    def intervalo_valido(self):
+        if self.inicio is not None and self.fim is not None and self.inicio > self.fim:
+            raise ValueError('O início não pode ser posterior ao fim')
+        return self
+
+
+class HistoricoResposta(Modelo):
+    id: int
+    entidade: Literal['apartamento', 'usuario', 'reserva', 'bloqueio']
+    registro_id: int
+    autor_id: int
+    instante: datetime
+    acao: Literal['CRIACAO', 'EDICAO', 'EXCLUSAO_LOGICA']
+    origem: Literal['api', 'bootstrap_local']
+    anterior: dict[str, Any] | None
+    posterior: dict[str, Any]
+
+    @field_validator('instante')
+    @classmethod
+    def instante_utc(cls, valor):
+        return valor.astimezone(timezone.utc)
 
 
 class HorarioResposta(Modelo):

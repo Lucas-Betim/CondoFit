@@ -2,7 +2,7 @@ import psycopg
 from psycopg.errors import UniqueViolation
 from psycopg.rows import dict_row
 
-from app import config
+from app import config, historico
 from app.erros import ErroNegocio
 
 
@@ -16,15 +16,19 @@ def iniciar_banco():
     sql = (config.RAIZ / 'tabelas.sql').read_text(encoding='utf-8')
     with conectar() as conexao:
         conexao.execute(sql)
+        for migracao in sorted((config.RAIZ / 'migrations').glob('*.sql')):
+            conexao.execute(migracao.read_text(encoding='utf-8'))
 
 
-def criar_apartamento(bloco, numero):
+def criar_apartamento(bloco, numero, autor_id):
     try:
         with conectar() as conexao:
-            return conexao.execute(
+            apartamento = conexao.execute(
                 'INSERT INTO apartamentos (bloco, numero) VALUES (%s, %s) RETURNING *',
                 (bloco, numero),
             ).fetchone()
+            historico.registrar(conexao, 'apartamento', apartamento, autor_id, 'CRIACAO')
+            return apartamento
     except UniqueViolation:
         raise ErroNegocio(409, 'Apartamento já cadastrado nesse bloco') from None
 
@@ -41,15 +45,22 @@ def obter_apartamento(apartamento_id):
         ).fetchone()
 
 
-def criar_usuario(nome, email, senha_hash, apartamento_id=None, administrador=False):
+def criar_usuario(nome, email, senha_hash, apartamento_id=None, administrador=False,
+                  *, autor_id=None, origem='api'):
+    if autor_id is None and not (administrador and origem == 'bootstrap_local'):
+        raise ValueError('Informe o autor validado do cadastro')
     try:
         with conectar() as conexao:
-            return conexao.execute(
+            usuario = conexao.execute(
                 '''INSERT INTO usuarios (nome, email, senha_hash, apartamento_id, administrador)
                    VALUES (%s, %s, %s, %s, %s)
                    RETURNING id, nome, email, apartamento_id, administrador''',
                 (nome, email, senha_hash, apartamento_id, administrador),
             ).fetchone()
+            autor = usuario['id'] if autor_id is None else autor_id
+            historico.registrar(conexao, 'usuario', usuario, autor,
+                               'CRIACAO', origem=origem)
+            return usuario
     except UniqueViolation:
         raise ErroNegocio(409, 'E-mail já cadastrado') from None
 
@@ -103,16 +114,19 @@ def criar_reserva(usuario_id, apartamento_id, data, inicio, fim):
             bloquear_dia(conexao, data)
             bloqueio = conexao.execute(
                 '''SELECT id FROM bloqueios
-                   WHERE data = %s AND hora_inicio < %s AND hora_fim > %s''',
+                   WHERE data = %s AND situacao = 'ativo'
+                   AND hora_inicio < %s AND hora_fim > %s''',
                 (data, fim, inicio),
             ).fetchone()
             if bloqueio:
                 raise ErroNegocio(409, 'Horário bloqueado para manutenção')
-            return conexao.execute(
+            reserva = conexao.execute(
                 '''INSERT INTO reservas (morador_id, apartamento_id, data, hora_inicio, hora_fim)
                    VALUES (%s, %s, %s, %s, %s) RETURNING *''',
                 (usuario_id, apartamento_id, data, inicio, fim),
             ).fetchone()
+            historico.registrar(conexao, 'reserva', reserva, usuario_id, 'CRIACAO')
+            return reserva
     except UniqueViolation as erro:
         if erro.diag.constraint_name == 'uma_reserva_ativa_por_dia':
             raise ErroNegocio(409, 'Apartamento já possui reserva ativa nessa data') from None
@@ -124,7 +138,7 @@ def obter_reserva(reserva_id):
         return conexao.execute('SELECT * FROM reservas WHERE id = %s', (reserva_id,)).fetchone()
 
 
-def cancelar_reserva(reserva_id, apartamento_id):
+def cancelar_reserva(reserva_id, apartamento_id, autor_id):
     with conectar() as conexao:
         reserva = conexao.execute(
             'SELECT data FROM reservas WHERE id = %s AND apartamento_id = %s',
@@ -133,11 +147,21 @@ def cancelar_reserva(reserva_id, apartamento_id):
         if not reserva:
             return None
         bloquear_dia(conexao, reserva['data'])
-        return conexao.execute(
+        anterior = conexao.execute(
+            '''SELECT * FROM reservas WHERE id = %s AND apartamento_id = %s
+               AND situacao = 'ativa' AND data + hora_inicio > timezone(%s, clock_timestamp())
+               FOR UPDATE''', (reserva_id, apartamento_id, config.FUSO.key),
+        ).fetchone()
+        if not anterior:
+            return None
+        cancelada = conexao.execute(
             '''UPDATE reservas SET situacao = 'cancelada'
                WHERE id = %s AND apartamento_id = %s AND situacao = 'ativa' RETURNING *''',
             (reserva_id, apartamento_id),
         ).fetchone()
+        historico.registrar(conexao, 'reserva', cancelada, autor_id,
+                           'EXCLUSAO_LOGICA', anterior)
+        return cancelada
 
 
 def listar_reservas_apartamento(apartamento_id):
@@ -155,10 +179,12 @@ def listar_reservas_data(data):
         ).fetchall()
 
 
-def listar_bloqueios(data):
+def listar_bloqueios(data, somente_ativos=False):
     with conectar() as conexao:
         return conexao.execute(
-            'SELECT * FROM bloqueios WHERE data = %s ORDER BY hora_inicio, id', (data,)
+            '''SELECT * FROM bloqueios WHERE data = %s
+               AND (NOT %s OR situacao = 'ativo') ORDER BY hora_inicio, id''',
+            (data, somente_ativos),
         ).fetchall()
 
 
@@ -172,13 +198,54 @@ def criar_bloqueio(data, inicio, fim, motivo, usuario_id):
         if reserva:
             raise ErroNegocio(409, 'Existem reservas ativas no período; nenhuma foi cancelada')
         bloqueio = conexao.execute(
-            '''SELECT id FROM bloqueios WHERE data = %s
+            '''SELECT id FROM bloqueios WHERE data = %s AND situacao = 'ativo'
                AND hora_inicio < %s AND hora_fim > %s''', (data, fim, inicio)
         ).fetchone()
         if bloqueio:
             raise ErroNegocio(409, 'O período já possui bloqueio de manutenção')
-        return conexao.execute(
+        bloqueio = conexao.execute(
             '''INSERT INTO bloqueios (data, hora_inicio, hora_fim, motivo, criado_por)
                VALUES (%s, %s, %s, %s, %s) RETURNING *''',
             (data, inicio, fim, motivo, usuario_id),
         ).fetchone()
+        historico.registrar(conexao, 'bloqueio', bloqueio, usuario_id, 'CRIACAO')
+        return bloqueio
+
+
+def obter_bloqueio(bloqueio_id):
+    with conectar() as conexao:
+        return conexao.execute('SELECT * FROM bloqueios WHERE id = %s',
+                               (bloqueio_id,)).fetchone()
+
+
+def alterar_bloqueio(bloqueio_id, autor_id, motivo=None, hora_fim=None, encerrar=False):
+    with conectar() as conexao:
+        dados_data = conexao.execute('SELECT data FROM bloqueios WHERE id = %s',
+                                    (bloqueio_id,)).fetchone()
+        if not dados_data:
+            return None
+        bloquear_dia(conexao, dados_data['data'])
+        anterior = conexao.execute(
+            '''SELECT * FROM bloqueios WHERE id = %s AND situacao = 'ativo'
+               AND data + hora_fim > timezone(%s, clock_timestamp()) FOR UPDATE''',
+            (bloqueio_id, config.FUSO.key),
+        ).fetchone()
+        if not anterior:
+            return None
+        alterado = conexao.execute(
+            '''UPDATE bloqueios SET motivo = COALESCE(%s, motivo),
+               hora_fim = COALESCE(%s, hora_fim), situacao = %s
+               WHERE id = %s AND COALESCE(%s, hora_fim) > hora_inicio
+               AND COALESCE(%s, hora_fim) <= hora_fim RETURNING *''',
+            (motivo, hora_fim, 'encerrado' if encerrar else 'ativo', bloqueio_id,
+             hora_fim, hora_fim),
+        ).fetchone()
+        if alterado:
+            historico.registrar(conexao, 'bloqueio', alterado, autor_id,
+                               'EXCLUSAO_LOGICA' if encerrar else 'EDICAO', anterior)
+        return alterado
+
+
+def consultar_historico(filtros, apartamento_id=None):
+    with conectar() as conexao:
+        return historico.consultar(conexao, filtros, apartamento_id)

@@ -41,17 +41,21 @@ def senha_hash_teste():
 def base(banco_teste, senha_hash_teste, monkeypatch, tmp_path):
     with dados.conectar() as conexao:
         conexao.execute(
-            'TRUNCATE sessoes, reservas, bloqueios, usuarios, apartamentos RESTART IDENTITY CASCADE'
+            '''TRUNCATE historico, sessoes, reservas, bloqueios, usuarios, apartamentos
+               RESTART IDENTITY CASCADE'''
         )
     monkeypatch.setattr(config, 'EMAIL_MODO', 'arquivo')
     monkeypatch.setattr(config, 'EMAIL_DIR', tmp_path / 'emails')
-    apt1 = dados.criar_apartamento('A', '101')
-    apt2 = dados.criar_apartamento('B', '101')
     admin = dados.criar_usuario('Administrador', 'admin@example.com', senha_hash_teste,
-                                administrador=True)
-    ana = dados.criar_usuario('Ana', 'ana@example.com', senha_hash_teste, apt1['id'])
-    bia = dados.criar_usuario('Bia', 'bia@example.com', senha_hash_teste, apt1['id'])
-    caio = dados.criar_usuario('Caio', 'caio@example.com', senha_hash_teste, apt2['id'])
+                                administrador=True, origem='bootstrap_local')
+    apt1 = dados.criar_apartamento('A', '101', admin['id'])
+    apt2 = dados.criar_apartamento('B', '101', admin['id'])
+    ana = dados.criar_usuario('Ana', 'ana@example.com', senha_hash_teste, apt1['id'],
+                             autor_id=admin['id'])
+    bia = dados.criar_usuario('Bia', 'bia@example.com', senha_hash_teste, apt1['id'],
+                             autor_id=admin['id'])
+    caio = dados.criar_usuario('Caio', 'caio@example.com', senha_hash_teste, apt2['id'],
+                              autor_id=admin['id'])
     usuarios = {'admin': admin, 'ana': ana, 'bia': bia, 'caio': caio}
     headers = {}
     for nome, usuario in usuarios.items():

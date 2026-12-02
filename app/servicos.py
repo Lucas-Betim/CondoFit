@@ -21,7 +21,7 @@ def exigir_apartamento(usuario):
 
 def criar_apartamento(usuario, bloco, numero):
     exigir_admin(usuario)
-    return dados.criar_apartamento(bloco, numero)
+    return dados.criar_apartamento(bloco, numero, usuario['id'])
 
 
 def cadastrar_morador(usuario, entrada):
@@ -31,6 +31,7 @@ def cadastrar_morador(usuario, entrada):
     return dados.criar_usuario(
         entrada.nome, str(entrada.email),
         seguranca.gerar_hash_senha(entrada.senha.get_secret_value()), entrada.apartamento_id,
+        autor_id=usuario['id'],
     )
 
 
@@ -105,7 +106,7 @@ def cancelar_reserva(usuario, reserva_id):
         raise ErroNegocio(409, 'Reserva já cancelada')
     if datetime.combine(reserva['data'], reserva['hora_inicio'], config.FUSO) <= agora():
         raise ErroNegocio(409, 'Não é possível cancelar uma reserva que já começou')
-    cancelada = dados.cancelar_reserva(reserva_id, apartamento_id)
+    cancelada = dados.cancelar_reserva(reserva_id, apartamento_id, usuario['id'])
     if not cancelada:
         raise ErroNegocio(409, 'Reserva já cancelada por outra solicitação')
     cancelada['notificacao'] = email_adapter.notificar(cancelada, usuario)
@@ -124,7 +125,7 @@ def reservas_por_data(usuario, data):
 def consultar_horarios(usuario, data):
     apartamento_id = exigir_apartamento(usuario)
     reserva_ativa = dados.obter_reserva_ativa(apartamento_id, data)
-    bloqueios = dados.listar_bloqueios(data)
+    bloqueios = dados.listar_bloqueios(data, somente_ativos=True)
     horarios = []
     for hora in range(config.HORA_ABERTURA, config.HORA_FECHAMENTO):
         inicio, fim = time(hora), time(hora + 1)
@@ -150,3 +151,37 @@ def criar_bloqueio(usuario, entrada):
     return dados.criar_bloqueio(
         entrada.data, entrada.hora_inicio, entrada.hora_fim, entrada.motivo, usuario['id'],
     )
+
+
+def alterar_bloqueio(usuario, bloqueio_id, entrada=None, encerrar=False):
+    exigir_admin(usuario)
+    bloqueio = dados.obter_bloqueio(bloqueio_id)
+    if not bloqueio:
+        raise ErroNegocio(404, 'Bloqueio não encontrado')
+    if (bloqueio['situacao'] != 'ativo'
+            or datetime.combine(bloqueio['data'], bloqueio['hora_fim'], config.FUSO) <= agora()):
+        raise ErroNegocio(409, 'Bloqueio já encerrado')
+    alteracoes = entrada.model_dump(exclude_unset=True) if entrada is not None else {}
+    novo_fim = alteracoes.get('hora_fim', bloqueio['hora_fim'])
+    if not bloqueio['hora_inicio'] < novo_fim <= bloqueio['hora_fim']:
+        raise ErroNegocio(400, 'O novo término deve reduzir o período sem ultrapassar o início')
+    alterado = dados.alterar_bloqueio(bloqueio_id, usuario['id'], **alteracoes, encerrar=encerrar)
+    if not alterado:
+        raise ErroNegocio(409, 'Bloqueio alterado ou encerrado por outra solicitação')
+    return alterado
+
+
+def consultar_historico(usuario, filtros):
+    valores = filtros.model_dump()
+    apartamento_id = None
+    if not usuario['administrador']:
+        apartamento_id = exigir_apartamento(usuario)
+        if valores['entidade'] not in (None, 'reserva'):
+            raise ErroNegocio(403, 'Morador consulta somente eventos de suas reservas')
+        if valores['apartamento_id'] not in (None, apartamento_id):
+            raise ErroNegocio(403, 'Histórico pertence a outro apartamento')
+        if valores['registro_id'] is not None:
+            reserva = dados.obter_reserva(valores['registro_id'])
+            if reserva and reserva['apartamento_id'] != apartamento_id:
+                raise ErroNegocio(403, 'Histórico pertence a outro apartamento')
+    return dados.consultar_historico(valores, apartamento_id)

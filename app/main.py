@@ -2,12 +2,12 @@ import logging
 
 from fastapi import FastAPI, Request
 from fastapi.responses import JSONResponse
-from psycopg import OperationalError
+from psycopg import Error
 
 from app.erros import ErroNegocio
 from app.rotas import router
 
-app = FastAPI(title='CondoFit', version='0.1.0', description='Reservas da academia do condomínio')
+app = FastAPI(title='CondoFit', version='0.2.0', description='Reservas da academia do condomínio')
 app.include_router(router)
 
 
@@ -17,10 +17,10 @@ def erro_negocio(request: Request, erro: ErroNegocio):
     return JSONResponse(status_code=erro.status, content={'detail': erro.mensagem}, headers=headers)
 
 
-@app.exception_handler(OperationalError)
-def erro_banco(request: Request, erro: OperationalError):
-    logging.getLogger(__name__).warning('Banco indisponível durante a operação')
-    return JSONResponse(status_code=503, content={'detail': 'Banco de dados indisponível'})
+@app.exception_handler(Error)
+def erro_banco(request: Request, erro: Error):
+    logging.getLogger(__name__).warning('Operação no banco não confirmada')
+    return JSONResponse(status_code=503, content={'detail': 'Operação no banco não confirmada'})
 
 
 @app.get('/saude', tags=['sistema'])
