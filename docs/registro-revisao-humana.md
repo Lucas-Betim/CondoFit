@@ -26,8 +26,11 @@ Eu, Lucas Betim, confirmei nesta conversa que revisei os últimos PRs discutidos
 | [PR #13](https://github.com/Lucas-Betim/CondoFit/pull/13), aberto por Lavínia | Plano resumido/detalhado, registro de qualidade e conciliação dos documentos com a `main` | Revisão informada por Lucas Betim. A correção documental contou também com sua participação e apoio do Codex; isso fica explícito. |
 | [PR #16](https://github.com/Lucas-Betim/CondoFit/pull/16), aberto por Gabriela | Relatório de testes da API e limites do aceite | Revisão informada por Lucas Betim, integrante diferente da autora do PR. |
 | [PR #17](https://github.com/Lucas-Betim/CondoFit/pull/17), aberto por Lucas Betim | Bloco/número no e-mail e na consulta administrativa; testes relacionados | Conferência do próprio autor. Não equivale à revisão independente de outro integrante exigida pela convenção. |
+| [PR #19](https://github.com/Lucas-Betim/CondoFit/pull/19), aberto por Rafael | README, guia de execução, riscos, orçamento e estados do backlog | Revisão e aprovação confirmadas por Lucas Betim nesta conversa. Lucas também participou da correção documental com apoio do Codex; essa participação permanece explícita. Registro documental atualizado após a integração, sem criar aprovação formal retroativa no GitHub. |
 
 Esse registro documenta o relato humano recebido agora. A análise e os testes executados pelo Codex são evidências técnicas separadas e não são aprovações humanas. O PR #17 ainda precisa de conferência registrada por outro integrante para completar essa evidência; não é necessário fingir que ela ocorreu antes do merge.
+
+O PR #19 foi integrado à `main` no commit [ddc9270](https://github.com/Lucas-Betim/CondoFit/commit/ddc9270e1a9be5f4e58aaa5eceb192cc49b1ec1c). O [CI desse merge](https://github.com/Lucas-Betim/CondoFit/actions/runs/46999246180) passou. A data deste complemento é 02/12/2026, quando Lucas confirmou o registro da revisão; não atribuímos uma data ou um comentário de aprovação que não esteja no histórico do GitHub.
 
 ## Responsabilidade
 
